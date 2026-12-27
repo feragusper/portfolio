@@ -6,8 +6,9 @@ const es = {
     home: { title: "Fernando Pérez: una persona, muchas vidas", description: "Software engineer con más de 20 años de productos, música, viajes y proyectos propios. Elige una puerta." },
     work: { title: "Trabajo. Fernando Pérez", description: "La historia profesional de Fernando Pérez, contada como un viaje." },
     life: { title: "Vida. Fernando Pérez", description: "La casa de Fernando Pérez: piano, taller, parrilla, bicicleta, viajes y aprender a ser padre." },
+    summary: { title: "Resumen. Fernando Pérez", description: "La carrera de Fernando Pérez en una pantalla: experiencia, tecnologías, contacto y CV." },
   },
-  nav: { quick: "Accesos rápidos", write: "Escríbeme", other: "English" },
+  nav: { hurry: "Tengo prisa", skip: "Saltar al contenido", quick: "Accesos rápidos", write: "Escríbeme", other: "English" },
   home: {
     title: ["Una persona,", "muchas vidas"],
     work: "Trabajo", life: "Vida",
@@ -79,6 +80,13 @@ const es = {
     tricks: ["Brazos", "Canción", "Pañal", "Biberón"], group: "Qué probar", again: "Otra noche",
     crying: "Llora. ¿Qué será?", nope: "No era eso.", asleep: "Se durmió. No hagas ruido.",
   },
+  summary: {
+    role: "Software Engineer, especialista en Android", now: "Hoy", today: "hoy",
+    route: "Recorrido", luggage: "Equipaje", contact: "Hablemos", write: "Escríbeme",
+    cvs: "CV en inglés (PDF)", cv: { short: ["Corto", "Una página"], full: ["Completo", "Toda la historia"], ats: ["Texto simple", "Para sistemas de selección"] },
+    languages: "Idiomas", spoken: "Español nativo, inglés profesional", studies: "Estudios", degree: "Ingeniería en sistemas",
+    story: "Tengo tiempo, quiero la historia",
+  },
   notFound: { title: "Página no encontrada", line: "Esta puerta no existe, pero hay otras.", back: "Volver al inicio" },
 };
 
@@ -89,8 +97,9 @@ const en: Ui = {
     home: { title: "Fernando Pérez: one person, many lives", description: "Software engineer with 20+ years of products, music, travel and side projects. Pick a door." },
     work: { title: "Work. Fernando Pérez", description: "Fernando Pérez's career, told as a journey." },
     life: { title: "Life. Fernando Pérez", description: "Fernando Pérez's house: piano, workshop, grill, bike, travel and learning to be a dad." },
+    summary: { title: "Summary. Fernando Pérez", description: "Fernando Pérez's career on one screen: experience, skills, contact and CV." },
   },
-  nav: { quick: "Quick links", write: "Email me", other: "Español" },
+  nav: { hurry: "In a hurry?", skip: "Skip to content", quick: "Quick links", write: "Email me", other: "Español" },
   home: {
     title: ["One person,", "many lives"],
     work: "Work", life: "Life",
@@ -161,6 +170,13 @@ const en: Ui = {
   nursery: {
     tricks: ["Cuddle", "Song", "Nappy", "Bottle"], group: "What to try", again: "Another night",
     crying: "Crying. What could it be?", nope: "That wasn't it.", asleep: "Asleep. Not a sound.",
+  },
+  summary: {
+    role: "Software Engineer, Android specialist", now: "Now", today: "today",
+    route: "Route", luggage: "Luggage", contact: "Let's talk", write: "Email me",
+    cvs: "CV (PDF)", cv: { short: ["Short", "One page"], full: ["Full", "The whole story"], ats: ["Plain text", "For hiring systems"] },
+    languages: "Languages", spoken: "Native Spanish, professional English", studies: "Education", degree: "Computer Systems Engineering",
+    story: "I have time, show me the story",
   },
   notFound: { title: "I got lost", line: "This door doesn't exist.", back: "Back to the start" },
 };

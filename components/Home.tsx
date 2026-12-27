@@ -58,7 +58,7 @@ export default function Home() {
   });
 
   return (
-    <main ref={stage} className="home" data-near={near ?? "none"} onPointerMove={(e) => look(e.clientX)}>
+    <main id="main" tabIndex={-1} ref={stage} className="home" data-near={near ?? "none"} onPointerMove={(e) => look(e.clientX)}>
       <div className="home__wall home__wall--work" aria-hidden />
       <div className="home__wall home__wall--life" aria-hidden />
 

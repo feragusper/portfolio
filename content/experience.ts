@@ -174,7 +174,7 @@ export const EXPERIENCE: Job[] = [
     location: "Buenos Aires (+ 3 months NYC on-site)",
     bullets: [
       "Led development of SwiftKey first versions (team of 3) — later acquired by Microsoft.",
-      "Defjam Rapstar social portal built on-site in NYC (Rockstar Games / 4mm).",
+      "Def Jam Rapstar social portal built on-site in NYC (Rockstar Games / 4mm).",
       "Built one of the first 100 Android apps ever published. 9 projects across PHP, Java, and Android.",
     ],
     tags: ["PHP", "Java", "Android SDK", "Symfony", "JNI"],

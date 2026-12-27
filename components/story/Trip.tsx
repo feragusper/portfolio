@@ -207,7 +207,6 @@ export default function Trip({ scene }: { scene: ChapterScene }) {
   return (
     <section
       ref={section} id={id} data-chapter={id} data-live={live} className="trip"
-      aria-label={getChapter(id).name[lang]}
       style={{ height: `${count * STOP_VH + (next ? TAIL_VH : 0)}vh`, marginTop: first ? 0 : `-${TAIL_VH}vh` }}
     >
       <div ref={walk} className="trip__walk" style={{ height: `${count * STOP_VH}vh` }} aria-hidden />
@@ -224,7 +223,7 @@ export default function Trip({ scene }: { scene: ChapterScene }) {
           <Avatar age={id} />
         </motion.div>
 
-        <nav className="route" aria-label={copy.stops}>
+        <nav className="route" aria-label={`${copy.stops}: ${getChapter(id).name[lang]}`}>
           {prev && <a href={`#${prev}`} aria-label={copy.prev}><Arrow back /></a>}
           {stops.map((s, i) => (
             <button key={s.id} type="button" aria-current={active === i ? "step" : undefined} onClick={() => goTo(i)}>

@@ -5,14 +5,14 @@ import { UI } from "@/content/ui";
 export const SITE_URL = "https://feragusper.vercel.app";
 
 /** Path of each page after the language prefix. */
-export const PATHS = { home: "", work: "/trabajo", life: "/vida" } as const;
+export const PATHS = { home: "", work: "/trabajo", life: "/vida", summary: "/resumen" } as const;
 export type PageId = keyof typeof PATHS;
 
 export const href = (lang: Lang, page: PageId) => `/${lang}${PATHS[page]}`;
 
 export function pageMetadata(lang: Lang, page: PageId): Metadata {
   const { title, description } = UI[lang].meta[page];
-  const image = { url: "/opengraph-image", width: 1200, height: 630, alt: "Fernando Pérez" };
+  const image = { url: `/share/${lang}.png`, width: 1200, height: 630, alt: UI[lang].meta.home.title };
   return {
     title,
     description,

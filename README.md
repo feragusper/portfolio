@@ -9,8 +9,9 @@ Personal portfolio of Fernando Pérez, told as an illustrated story: one charact
 ## What it does
 
 - **Two doors**: the home page leads to work (`/trabajo`) and life (`/vida`).
-- **Work**: four chapters (kid, lead, nomad, dad) told as one scroll-driven walk with a toy at each stop. Between lead and nomad, the org chart flies off.
+- **Work**: four chapters (apprentice, lead, nomad, dad) told as one scroll-driven walk with a toy at each stop. Between lead and nomad, the org chart flies off.
 - **Life**: a house with six rooms, each with something to play with: piano, workshop (personal projects), grill, sports, travel map with a drawing sheet, and nursery. The piano is silent until the visitor turns the sound on.
+- **In a hurry** (`/resumen`): the whole career on one screen, as a boarding pass, with contact links and the three CVs.
 - **Languages in the URL**: every page exists under `/es` and `/en`. [`proxy.ts`](proxy.ts) redirects URLs without a language, using the saved choice first and then the browser's preference. `/projects` redirects to the workshop.
 - **One content source**: [`content/`](content) feeds both the site and the CVs.
 - **Reduced motion**: visitors who ask for less motion get the same stops stacked, without the moving world.
@@ -38,15 +39,17 @@ Personal portfolio of Fernando Pérez, told as an illustrated story: one charact
 
 ```
 proxy.ts             Redirects to /es or /en
-app/[lang]/          Root layout and pages (home, trabajo, vida)
+app/[lang]/          Root layout and pages (home, trabajo, vida, resumen)
 app/global-not-found.tsx   404 page, in both languages
-components/          Avatar, Home, TopBar, Analytics
+components/          Avatar, Home, Summary, TopBar, Analytics
 components/story/    Work story: shared engine (Trip), flying board (Flip), one file per chapter
 components/life/     The house (Life), shared room (Room), one file per room, piano sound (music)
 content/             Profile, experience, products, projects, skills, stories, UI copy
 lib/                 Language and motion hooks, routes and metadata, fonts, Umami
 scripts/             generate-cv.tsx builds the PDF CVs from content/
+                     generate-share.tsx draws the share images and icons with the avatar
 public/cv/           Output PDFs (full / short / ATS)
+public/share/        Output share images, one per language
 ```
 
 ---
@@ -71,6 +74,7 @@ Open http://localhost:3000.
 | `npm run start` | Serve the production build |
 | `npm run lint` | Run ESLint |
 | `npm run generate-cv` | Regenerate the PDF CVs into `public/cv/` |
+| `npm run generate-share` | Redraw share images and icons (needs Google Chrome and a network connection for the fonts) |
 
 ---
 
@@ -87,7 +91,7 @@ No environment variables are required to run or build the site — it is fully s
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami website ID. If unset, no analytics script is rendered. |
 | `NEXT_PUBLIC_UMAMI_SRC` | Optional script URL override for self-hosted Umami (defaults to Umami Cloud). |
 
-Tracking lives in `components/Analytics.tsx` (script, scroll depth, `data-section` views) and `lib/umami.ts` (typed `track()` helper). Events: `scroll-depth`, `section-view`, `door`, `toy`, `postcard`, `project-link`, `cv-download`, `social-click`, `language-toggle`.
+Tracking lives in `components/Analytics.tsx` (script, scroll depth, `data-section` views) and `lib/umami.ts` (typed `track()` helper). Events: `scroll-depth`, `section-view`, `door`, `toy`, `postcard`, `project-link`, `cv-download`, `hurry`, `social-click`, `language-toggle`.
 
 `.env*` files are gitignored, so any future secrets stay out of version control.
 

@@ -44,7 +44,7 @@ export default function Life() {
   const current = useCurrentRoom();
   const name = (id: RoomId) => ROOMS.find((r) => r.id === id)!.name[lang];
   return (
-    <main className="life">
+    <main id="main" tabIndex={-1} className="life">
       <section id="casa" className="house" aria-labelledby="casa-title">
         <div className="house__grass" aria-hidden />
         <div className="house__copy">

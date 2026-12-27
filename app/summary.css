@@ -1,0 +1,45 @@
+/* The one-screen summary: a boarding pass for people in a hurry. */
+
+.hurry { position: relative; min-height: 100svh; overflow: clip; display: grid; place-items: center end; padding: 74px clamp(14px, 4vw, 70px) 26px; background: linear-gradient(var(--yellow) 0 82%, #ff7b3d 82%); outline: none; }
+.hurry__run { position: absolute; left: clamp(4px, 2.5vw, 60px); bottom: 7svh; height: clamp(240px, 46svh, 460px); aspect-ratio: 190 / 388; rotate: 5deg; animation: walk .55s linear infinite; }
+.ticket { position: relative; width: min(100%, 1040px); max-width: calc(100vw - clamp(190px, 25vw, 380px)); display: grid; grid-template-columns: minmax(0, 1fr) 270px; background: var(--cream); border-radius: 20px; box-shadow: 0 12px 0 rgb(20 33 61 / .22); }
+.ticket__head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 20px; background: var(--ink); color: var(--cream); padding: 16px 26px; border-radius: 20px 20px 0 0; }
+.ticket__head h1 { font-size: clamp(26px, 3vw, 40px); }
+.ticket__head p { font-weight: 600; margin-top: 4px; }
+.ticket__now { text-align: right; } .ticket__now span { display: block; font-size: 14px; color: var(--yellow); } .ticket__now b { font-size: 17px; }
+.ticket h2 { font-family: var(--font-body); font-weight: 800; font-size: 17px; margin-bottom: 7px; }
+.ticket__main { padding: 18px 26px 22px; }
+.ticket__facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+.ticket__facts b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2.3vw, 32px); line-height: 1.1; color: #c22a30; }
+.ticket__facts span { font-size: 15px; font-weight: 500; line-height: 1.25; display: block; }
+.ticket__jobs { margin-bottom: 14px; }
+.ticket__jobs li { display: grid; grid-template-columns: 104px minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px; padding: 4.5px 0; font-size: 15px; border-top: 1px solid rgb(20 33 61 / .16); }
+.ticket__when { font-variant-numeric: tabular-nums; }
+.ticket__jobs i { font-style: normal; font-weight: 500; } .ticket__jobs i::before { content: " / "; }
+.ticket__skills { display: flex; flex-wrap: wrap; gap: 5px; }
+.ticket__skills li { background: var(--mint); padding: 3px 10px; border-radius: 6px; font-weight: 600; font-size: 14px; }
+/* The tear line, with a bite at each end. */
+.ticket__stub { position: relative; padding: 18px 22px 20px; border-left: 3px dashed rgb(20 33 61 / .35); display: flex; flex-direction: column; }
+.ticket__stub::before { content: ""; position: absolute; left: -14px; bottom: -13px; width: 26px; height: 26px; border-radius: 50%; background: #ff7b3d; }
+.ticket__stub .press { width: 100%; text-align: center; margin-bottom: 14px; }
+.ticket__links { display: flex; gap: 8px; margin-bottom: 14px; }
+.ticket__links a { flex: 1; text-align: center; padding: 8px; font-weight: 700; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--ink); }
+.ticket__cvs a { display: block; padding: 6px 12px; border-radius: 8px; background: var(--yellow); margin-bottom: 6px; line-height: 1.25; transition: translate .15s; }
+.ticket__cvs a:hover { translate: 5px 0; } .ticket__cvs span { display: block; font-size: 14px; }
+.ticket__links a:hover { background: var(--ink); color: var(--cream); }
+.ticket__stub dl { font-size: 14px; margin-top: 8px; } .ticket__stub dt { font-weight: 800; } .ticket__stub dd { margin-bottom: 6px; line-height: 1.3; }
+.ticket__story { margin-top: auto; font-weight: 800; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+
+@media (max-width: 960px) {
+  .hurry { place-items: start center; padding: 66px 12px 24px; }
+  .hurry__run { display: none; }
+  .ticket { max-width: 100%; }
+}
+@media (max-width: 720px) {
+  .ticket { grid-template-columns: minmax(0, 1fr); }
+  .ticket__head { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 18px; } .ticket__now { text-align: left; }
+  .ticket__main { padding: 16px 18px; } .ticket__facts { gap: 10px; } .ticket__facts b { font-size: 21px; } .ticket__facts span { font-size: 14px; }
+  .ticket__jobs li { grid-template-columns: 92px minmax(0, 1fr); gap: 0 10px; } .ticket__jobs li > span:last-child { grid-column: 2; }
+  .ticket__stub { border-left: 0; border-top: 3px dashed rgb(20 33 61 / .35); padding: 18px; } .ticket__stub::before { left: -13px; top: -14px; bottom: auto; background: var(--yellow); }
+  .ticket__story { margin-top: 10px; }
+}

@@ -1,6 +1,6 @@
 import React from "react";
 import ReactPDF, {
-  Document, Page, View, Text, StyleSheet, Font, Link,
+  Document, Page, View, Text, StyleSheet,
 } from "@react-pdf/renderer";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -13,24 +13,21 @@ const OUT = path.join(__dirname, "../public/cv");
 
 // ─── Palette ─────────────────────────────────────────────────────────────────
 const C = {
-  purple:    "#6c63ff",
-  purpleD:   "#4e46e5",
-  purpleFaint:"#f0effe",
-  green:     "#2dc653",
-  orange:    "#f4a261",
-  dark:      "#0f0f1a",
-  darkMid:   "#1a1a2e",
-  mutedText: "#6e6e8a",
-  bodyText:  "#2a2a3e",
-  lightBg:   "#f8f8fc",
+  accent:    "#b3262c",
+  accentFaint:"#fbe9e4",
+  onDark:    "#ffd23f",
+  dark:      "#14213d",
+  mutedText: "#5b6275",
+  bodyText:  "#14213d",
+  lightBg:   "#eef1f6",
   white:     "#ffffff",
-  border:    "#e2e2f0",
+  border:    "#d5dae4",
 };
 
 // ─── Shared styles ─────────────────────────────────────────────────────────────
 const shared = StyleSheet.create({
   page: { fontFamily: "Helvetica", fontSize: 9, color: C.bodyText, backgroundColor: C.white },
-  sectionTitle: { fontSize: 8, fontFamily: "Helvetica-Bold", letterSpacing: 1.2, textTransform: "uppercase", color: C.purple, marginBottom: 5, marginTop: 12 },
+  sectionTitle: { fontSize: 8, fontFamily: "Helvetica-Bold", letterSpacing: 1.2, textTransform: "uppercase", color: C.accent, marginBottom: 5, marginTop: 12 },
   divider: { borderBottomWidth: 0.5, borderBottomColor: C.border, marginBottom: 6 },
 });
 
@@ -41,31 +38,33 @@ const shortStyles = StyleSheet.create({
   main: { width: "67%", backgroundColor: C.white, padding: 24, flexDirection: "column" },
 
   // Sidebar
-  avatar: { width: 60, height: 60, borderRadius: 30, backgroundColor: C.purple, alignItems: "center", justifyContent: "center", marginBottom: 10, alignSelf: "center" },
+  avatar: { width: 60, height: 60, borderRadius: 30, backgroundColor: "#e5383b", alignItems: "center", justifyContent: "center", marginBottom: 10, alignSelf: "center" },
   avatarText: { color: C.white, fontSize: 20, fontFamily: "Helvetica-Bold" },
   sidebarName: { color: C.white, fontSize: 14, fontFamily: "Helvetica-Bold", textAlign: "center", marginBottom: 2 },
-  sidebarTitle: { color: C.purple, fontSize: 8.5, textAlign: "center", letterSpacing: 0.5, marginBottom: 16 },
-  sidebarSectionTitle: { color: C.purple, fontSize: 7, fontFamily: "Helvetica-Bold", letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 5, marginTop: 12 },
-  sidebarText: { color: "#a0a0b8", fontSize: 7.5, lineHeight: 1.5, marginBottom: 2 },
-  sidebarLink: { color: "#a0a0b8", fontSize: 7, lineHeight: 1.5, marginBottom: 2 },
-  chip: { backgroundColor: "#1e1e3a", borderRadius: 3, paddingHorizontal: 5, paddingVertical: 2, marginBottom: 3, marginRight: 3 },
-  chipText: { color: "#a0a0b8", fontSize: 6.5 },
+  sidebarTitle: { color: C.onDark, fontSize: 8.5, textAlign: "center", letterSpacing: 0.5, marginBottom: 16 },
+  sidebarSectionTitle: { color: C.onDark, fontSize: 7, fontFamily: "Helvetica-Bold", letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 5, marginTop: 12 },
+  sidebarText: { color: "#d3d9e6", fontSize: 7.5, lineHeight: 1.5, marginBottom: 2 },
+  sidebarLink: { color: "#d3d9e6", fontSize: 7, lineHeight: 1.5, marginBottom: 2 },
+  chip: { backgroundColor: "#27395f", borderRadius: 3, paddingHorizontal: 5, paddingVertical: 2, marginBottom: 3, marginRight: 3 },
+  chipText: { color: "#d3d9e6", fontSize: 6.5 },
   chipsRow: { flexDirection: "row", flexWrap: "wrap" },
 
   // Main
   mainName: { color: C.bodyText, fontSize: 20, fontFamily: "Helvetica-Bold", marginBottom: 2 },
-  mainTitle: { color: C.purple, fontSize: 10, letterSpacing: 0.5, marginBottom: 10 },
+  mainTitle: { color: C.accent, fontSize: 10, letterSpacing: 0.5, marginBottom: 10 },
   sectionTitle: { ...shared.sectionTitle },
   divider: { ...shared.divider },
 
   // Experience
   expHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 2 },
   expCompany: { fontSize: 9, fontFamily: "Helvetica-Bold", color: C.bodyText },
-  expRole: { color: C.purple, fontSize: 7.5, marginBottom: 3 },
+  expRole: { color: C.accent, fontSize: 7.5, marginBottom: 3 },
   expMeta: { color: C.mutedText, fontSize: 7, textAlign: "right" },
   bullet: { color: C.bodyText, fontSize: 7.5, lineHeight: 1.5, marginBottom: 1.5, paddingLeft: 8 },
   expBlock: { marginBottom: 10 },
   aboutText: { fontSize: 8, color: C.bodyText, lineHeight: 1.6, marginBottom: 10 },
+  early: { marginBottom: 7 },
+  earlyHead: { flexDirection: "row", justifyContent: "space-between" },
 });
 
 const SidebarSection = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -97,8 +96,8 @@ const ShortCV = () => (
         <Text style={shortStyles.sidebarTitle}>{ME.title}</Text>
 
         <SidebarSection title="Contact">
-          <Text style={shortStyles.sidebarText}>📍 {ME.location}</Text>
-          <Text style={shortStyles.sidebarText}>✉ {ME.email}</Text>
+          <Text style={shortStyles.sidebarText}>{ME.location}</Text>
+          <Text style={shortStyles.sidebarText}>{ME.email}</Text>
           <Text style={shortStyles.sidebarLink}>{ME.linkedin}</Text>
           <Text style={shortStyles.sidebarLink}>{ME.github}</Text>
         </SidebarSection>
@@ -113,6 +112,10 @@ const ShortCV = () => (
 
         <SidebarSection title="CI/CD & Tools">
           <SkillChips skills={["Git", "GitHub Actions", "GitLab CI", "CircleCI", "Gradle", "Firebase", "Bugsnag"]} />
+        </SidebarSection>
+
+        <SidebarSection title="AI">
+          <SkillChips skills={["Claude", "GitHub Copilot", "Codex", "MCP Development"]} />
         </SidebarSection>
 
         <SidebarSection title="Education">
@@ -145,7 +148,7 @@ const ShortCV = () => (
             <View style={shortStyles.expHeader}>
               <View>
                 <Text style={shortStyles.expCompany}>{e.company}</Text>
-                <Text style={shortStyles.expRole}>{e.role}</Text>
+                <Text style={shortStyles.expRole}>{e.role.replaceAll("→", "to")}</Text>
               </View>
               <View>
                 <Text style={shortStyles.expMeta}>{e.period}</Text>
@@ -157,6 +160,19 @@ const ShortCV = () => (
             ))}
           </View>
         ))}
+
+        <Text style={shortStyles.sectionTitle}>Earlier Experience</Text>
+        <View style={shortStyles.divider} />
+        {EXPERIENCE.slice(4).map((e) => (
+          <View key={e.company} style={shortStyles.early}>
+            <View style={shortStyles.earlyHead}>
+              <Text style={shortStyles.expCompany}>{e.company}</Text>
+              <Text style={shortStyles.expMeta}>{e.period}</Text>
+            </View>
+            <Text style={shortStyles.expRole}>{e.role.replaceAll("→", "to")}</Text>
+            <Text style={shortStyles.bullet}>• {e.bullets[0]}</Text>
+          </View>
+        ))}
       </View>
     </Page>
   </Document>
@@ -165,12 +181,12 @@ const ShortCV = () => (
 // ─── FULL CV (multi-page, same design) ────────────────────────────────────────
 const fullStyles = StyleSheet.create({
   page: { ...shared.page, padding: 36 },
-  header: { flexDirection: "row", alignItems: "center", marginBottom: 18, paddingBottom: 14, borderBottomWidth: 1.5, borderBottomColor: C.purple },
-  avatar: { width: 52, height: 52, borderRadius: 26, backgroundColor: C.purple, alignItems: "center", justifyContent: "center", marginRight: 16 },
+  header: { flexDirection: "row", alignItems: "center", marginBottom: 18, paddingBottom: 14, borderBottomWidth: 1.5, borderBottomColor: C.accent },
+  avatar: { width: 52, height: 52, borderRadius: 26, backgroundColor: C.accent, alignItems: "center", justifyContent: "center", marginRight: 16 },
   avatarText: { color: C.white, fontSize: 18, fontFamily: "Helvetica-Bold" },
   headerInfo: { flex: 1 },
   headerName: { fontSize: 20, fontFamily: "Helvetica-Bold", color: C.bodyText, marginBottom: 2 },
-  headerTitle: { fontSize: 9, color: C.purple, letterSpacing: 0.5, marginBottom: 4 },
+  headerTitle: { fontSize: 9, color: C.accent, letterSpacing: 0.5, marginBottom: 4 },
   headerContact: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   headerContactItem: { fontSize: 7, color: C.mutedText },
 
@@ -184,20 +200,20 @@ const fullStyles = StyleSheet.create({
   expBlock: { marginBottom: 11 },
   expHeader: { flexDirection: "row", justifyContent: "space-between", marginBottom: 2 },
   expCompany: { fontSize: 9, fontFamily: "Helvetica-Bold", color: C.bodyText },
-  expRole: { color: C.purple, fontSize: 8, marginBottom: 3 },
+  expRole: { color: C.accent, fontSize: 8, marginBottom: 3 },
   expMeta: { color: C.mutedText, fontSize: 7, textAlign: "right" },
   bullet: { color: C.bodyText, fontSize: 7.5, lineHeight: 1.55, marginBottom: 1.5, paddingLeft: 7 },
   aboutText: { fontSize: 8, color: C.bodyText, lineHeight: 1.65, marginBottom: 12 },
 
   skillGroup: { marginBottom: 8 },
   skillGroupTitle: { fontSize: 7.5, fontFamily: "Helvetica-Bold", color: C.bodyText, marginBottom: 3 },
-  chip: { backgroundColor: C.purpleFaint, borderRadius: 3, paddingHorizontal: 4, paddingVertical: 1.5, marginBottom: 2.5, marginRight: 2 },
-  chipText: { color: C.purple, fontSize: 6.5 },
+  chip: { backgroundColor: C.accentFaint, borderRadius: 3, paddingHorizontal: 4, paddingVertical: 1.5, marginBottom: 2.5, marginRight: 2 },
+  chipText: { color: C.accent, fontSize: 6.5 },
   chipsRow: { flexDirection: "row", flexWrap: "wrap" },
 
   eduBlock: { marginBottom: 6 },
   eduDegree: { fontSize: 8, fontFamily: "Helvetica-Bold", color: C.bodyText },
-  eduSchool: { fontSize: 7.5, color: C.purple },
+  eduSchool: { fontSize: 7.5, color: C.accent },
   eduPeriod: { fontSize: 7, color: C.mutedText },
   langItem: { fontSize: 8, color: C.bodyText, marginBottom: 2 },
   tagChip: { backgroundColor: C.lightBg, borderRadius: 3, paddingHorizontal: 4, paddingVertical: 1.5, marginRight: 2, marginBottom: 2 },
@@ -217,8 +233,8 @@ const FullCV = () => (
           <Text style={fullStyles.headerName}>{ME.name}</Text>
           <Text style={fullStyles.headerTitle}>{ME.title.toUpperCase()}</Text>
           <View style={fullStyles.headerContact}>
-            <Text style={fullStyles.headerContactItem}>📍 {ME.location}</Text>
-            <Text style={fullStyles.headerContactItem}>✉ {ME.email}</Text>
+            <Text style={fullStyles.headerContactItem}>{ME.location}</Text>
+            <Text style={fullStyles.headerContactItem}>{ME.email}</Text>
             <Text style={fullStyles.headerContactItem}>{ME.linkedin}</Text>
             <Text style={fullStyles.headerContactItem}>{ME.github}</Text>
           </View>
@@ -242,7 +258,7 @@ const FullCV = () => (
               <View style={fullStyles.expHeader}>
                 <View>
                   <Text style={fullStyles.expCompany}>{e.company}</Text>
-                  <Text style={fullStyles.expRole}>{e.role}</Text>
+                  <Text style={fullStyles.expRole}>{e.role.replaceAll("→", "to")}</Text>
                 </View>
                 <View>
                   <Text style={fullStyles.expMeta}>{e.period}</Text>
@@ -334,7 +350,7 @@ const FullCV = () => (
           <View style={fullStyles.expHeader}>
             <View>
               <Text style={fullStyles.expCompany}>{e.company}</Text>
-              <Text style={fullStyles.expRole}>{e.role}</Text>
+              <Text style={fullStyles.expRole}>{e.role.replaceAll("→", "to")}</Text>
             </View>
             <View>
               <Text style={fullStyles.expMeta}>{e.period}</Text>
@@ -410,7 +426,7 @@ const ATSCV = () => (
       {EXPERIENCE.map((e) => (
         <View key={e.company} style={atsStyles.expBlock}>
           <Text style={atsStyles.expCompany}>{e.company}</Text>
-          <Text style={atsStyles.expRole}>{e.role}</Text>
+          <Text style={atsStyles.expRole}>{e.role.replaceAll("→", "to")}</Text>
           <Text style={atsStyles.expMeta}>{e.period} | {e.location}</Text>
           {e.bullets.map((b, i) => (
             <Text key={i} style={atsStyles.bullet}>- {b}</Text>

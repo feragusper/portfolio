@@ -17,7 +17,7 @@ export default function Story() {
   const { home } = useUi();
   const Chapter = useCalm() ? CalmTrip : Trip;
   return (
-    <main className="story">
+    <main id="main" tabIndex={-1} className="story">
       <h1 className="sr-only">{home.work}</h1>
       <Chapter scene={APRENDIZ} />
       <Chapter scene={LIDER} />

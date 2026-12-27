@@ -9,7 +9,7 @@ Personal portfolio of Fernando Pérez, told as an illustrated story: one charact
 ## What it does
 
 - **Two doors**: the home page leads to work (`/laburo`) and life (`/vida`).
-- **Work**: the nomad chapter is a scroll-driven trip with a toy at each stop. The other three chapters are pending.
+- **Work**: four chapters (kid, lead, nomad, dad) told as one scroll-driven walk with a toy at each stop. Between lead and nomad, the org chart flies off.
 - **Life**: for now, the workshop with the personal projects. The other rooms are pending.
 - **Languages in the URL**: every page exists under `/es` and `/en`. [`proxy.ts`](proxy.ts) redirects URLs without a language, using the saved choice first and then the browser's preference. `/projects` redirects to the workshop.
 - **One content source**: [`content/`](content) feeds both the site and the CVs.
@@ -41,7 +41,7 @@ proxy.ts             Redirects to /es or /en
 app/[lang]/          Root layout and pages (home, laburo, vida)
 app/global-not-found.tsx   404 page, in both languages
 components/          Avatar, Home, Life, TopBar, Analytics
-components/nomad/    Nomad chapter and its toys
+components/story/    Work story: shared engine (Trip), flying board (Flip), one file per chapter
 content/             Profile, experience, products, projects, skills, stories, UI copy
 lib/                 Language and motion hooks, routes and metadata, fonts, Umami
 scripts/             generate-cv.tsx builds the PDF CVs from content/

@@ -1,26 +1,15 @@
-import type { ProductId } from "./products";
-import type { Text } from "./types";
+import type { Stop } from "./stop";
 
-export type StopId = "board" | "tv" | "wallet" | "table" | "door" | "home";
-
-export type Stop = {
-  id: StopId;
-  label: Text;
-  title: Text;
-  line: Text;
-  /** Dates, stack and store link come from the product. */
-  card?: { product: ProductId; role: Text; body: Text };
-};
+export type NomadaStop = "laptop" | "tv" | "wallet" | "table" | "door" | "home";
 
 /** Stops of the nomad chapter. */
-export const STOPS: Stop[] = [
+export const NOMADA_STOPS: Stop<NomadaStop>[] = [
   {
-    id: "board",
+    id: "laptop",
     label: { es: "Salida", en: "Start" },
-    title: { es: "El nómada", en: "The nomad" },
     line: {
-      es: "Lideraba equipos. Extrañaba el código. Así que tiré el tablero y me fui a viajar con la laptop.",
-      en: "I was leading teams. I missed the code. So I flipped the board and hit the road with my laptop.",
+      es: "Extrañaba el código. Me quedé con la laptop, una mochila y proyectos por el mundo.",
+      en: "I missed the code. I kept the laptop, a backpack and projects around the world.",
     },
   },
   {
@@ -32,7 +21,7 @@ export const STOPS: Stop[] = [
       en: "Streaming for CBS on phones, tablets and TVs. Change the channel.",
     },
     card: {
-      product: "smithsonian",
+      source: { product: "smithsonian" },
       role: { es: "Senior Android, vía Coorva", en: "Senior Android, via Coorva" },
       body: {
         es: "Una app tipo Netflix para Android TV, Fire TV, teléfonos y tablets. Éramos cuatro. También hice una app con realidad aumentada para el Cleveland Museum of Art.",
@@ -49,7 +38,7 @@ export const STOPS: Stop[] = [
       en: "A digital wallet from Argentina. Pay with your fingerprint.",
     },
     card: {
-      product: "nubi",
+      source: { product: "nubi" },
       role: { es: "Senior Android, vía intive", en: "Senior Android, via intive" },
       body: {
         es: "Biometría, transacciones y notificaciones en tiempo real para una fintech argentina.",
@@ -66,7 +55,7 @@ export const STOPS: Stop[] = [
       en: "Two and a half years helping Europe eat out. Book your table.",
     },
     card: {
-      product: "thefork",
+      source: { product: "thefork" },
       role: { es: "Senior Android, contractor", en: "Senior Android, contractor" },
       body: {
         es: "Pruebas A/B a gran escala, GraphQL y la migración a Compose. Acá empecé a trabajar con IA todos los días.",
@@ -83,7 +72,7 @@ export const STOPS: Stop[] = [
       en: "Buildings that open from your phone. Tap the intercom.",
     },
     card: {
-      product: "latch",
+      source: { product: "latch" },
       role: { es: "Senior Android, contractor", en: "Senior Android, contractor" },
       body: {
         es: "Cerraduras, porteros y gestión de edificios conectados. Software que se nota cuando no abre.",

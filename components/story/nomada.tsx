@@ -1,55 +1,33 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useTransform } from "framer-motion";
 import { useState } from "react";
-import { track } from "@/lib/umami";
-import { CHAPTERS } from "@/content/chapters";
-import { useCalm, useLang, useUi } from "@/lib/client";
+import { getChapter } from "@/content/chapters";
+import { NOMADA_STOPS, type NomadaStop } from "@/content/stops-nomada";
+import { useLang, useUi } from "@/lib/client";
+import { CREAM, INK, type BackdropProps, type ChapterScene } from "./Trip";
+import { play } from "./play";
 
-const play = (toy: string) => track("toy", { toy });
 
-/* ── Flip the org chart ───────────────────────────────── */
-const BOXES = [
-  { x: 40, y: 14, w: 20, c: "#e5383b", to: [30, -160, 220] },
-  { x: 14, y: 44, w: 20, c: "#27406f", to: [-190, -90, -260] },
-  { x: 40, y: 44, w: 20, c: "#27406f", to: [90, -230, 310] },
-  { x: 66, y: 44, w: 20, c: "#27406f", to: [210, -120, 190] },
-  { x: 4, y: 72, w: 16, c: "#2f9e8f", to: [-230, 20, -190] },
-  { x: 24, y: 72, w: 16, c: "#2f9e8f", to: [-110, -210, 240] },
-  { x: 60, y: 72, w: 16, c: "#2f9e8f", to: [160, -230, -280] },
-  { x: 80, y: 72, w: 16, c: "#2f9e8f", to: [260, 0, 170] },
-];
-
-export function Board() {
+/* ── The laptop that takes off ────────────────────────── */
+function Laptop() {
   const { toys } = useUi();
-  const calm = useCalm();
-  const [flipped, setFlipped] = useState(false);
+  const [trips, setTrips] = useState(0);
   return (
-    <div className="toy board">
-      <motion.div className="board__panel" animate={{ rotate: flipped ? -9 : 0 }} transition={{ type: "spring", stiffness: 260, damping: 9 }}>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden className="board__lines" data-gone={flipped}>
-          <path d="M50 26 V44 M24 44 V36 H76 V44 M24 56 V64 M12 72 V64 H32 V72 M76 56 V64 M68 72 V64 H88 V72" fill="none" stroke="#14213d" strokeWidth="4" vectorEffect="non-scaling-stroke" />
-        </svg>
-        {BOXES.map((b, i) => (
-          <motion.span
-            key={i} aria-hidden className="board__box"
-            style={{ left: `${b.x}%`, top: `${b.y}%`, width: `${b.w}%`, background: b.c }}
-            animate={flipped
-              ? calm
-                ? { opacity: 0 }
-                : { x: [0, b.to[0] * 0.6, b.to[0]], y: [0, b.to[1], 420], rotate: b.to[2], opacity: [1, 1, 0] }
-              : { x: 0, y: 0, rotate: 0, opacity: 1 }}
-            transition={{ duration: flipped ? 1.1 : 0.45, times: flipped && !calm ? [0, 0.4, 1] : undefined, ease: "easeOut" }}
-          />
-        ))}
-        <span className="board__code" data-on={flipped} aria-hidden>{"fun main() {"}<br />&nbsp;&nbsp;{toys.travel}<br />{"}"}</span>
-      </motion.div>
-      <div className="board__legs" aria-hidden />
-      <button type="button" className="press" onClick={() => { setFlipped(!flipped); play("board"); }}>
-        {flipped ? toys.unflip : toys.flip}
-      </button>
+    <div className="toy laptop">
+      <div className="laptop__screen">
+        <code>{"fun main() {"}<br />&nbsp;&nbsp;{toys.travel}<br />{"}"}</code>
+        <output>{trips > 0 && `> ${toys.output}`}</output>
+      </div>
+      <div className="laptop__base" aria-hidden />
+      {trips > 0 && <div key={trips} className="laptop__plane" aria-hidden><Plane /></div>}
+      <button type="button" className="press" onClick={() => { setTrips(trips + 1); play("laptop"); }}>{toys.run}</button>
     </div>
   );
+}
+
+function Plane() {
+  return <svg viewBox="0 0 120 50"><path d="M8 26 q50 -16 104 0 q-50 12 -104 0z" fill="#fff" /><path d="M56 22 l-20 -20 h12 l28 20 z M56 30 l-20 18 h12 l28 -18 z M14 24 l-10 -14 h9 l12 13 z" fill="#e5383b" /></svg>;
 }
 
 /* ── Giant TV ─────────────────────────────────────────── */
@@ -66,7 +44,7 @@ const CHANNELS = [
         <g className="tv-walk" fill="#27406f"><rect x="42" y="30" width="56" height="34" rx="16" /><circle cx="102" cy="36" r="15" /><path d="M112 38 q12 8 8 28" stroke="#27406f" strokeWidth="7" fill="none" strokeLinecap="round" /><rect x="48" y="56" width="10" height="20" /><rect x="80" y="56" width="10" height="20" /><ellipse cx="96" cy="36" rx="8" ry="11" fill="#3f5fa8" /><circle cx="108" cy="33" r="1.8" fill="#fff" /></g></svg>,
 ];
 
-export function Tv() {
+function Tv() {
   const { toys } = useUi();
   const [channel, setChannel] = useState(0);
   const next = () => { setChannel((channel + 1) % CHANNELS.length); play("tv"); };
@@ -86,7 +64,7 @@ export function Tv() {
 }
 
 /* ── Fingerprint payment ──────────────────────────────── */
-export function Wallet() {
+function Wallet() {
   const { toys } = useUi();
   const [paid, setPaid] = useState(0);
   return (
@@ -113,7 +91,7 @@ export function Wallet() {
 }
 
 /* ── Restaurant booking ───────────────────────────────── */
-export function Table() {
+function Table() {
   const { toys } = useUi();
   const [slot, setSlot] = useState<string | null>(null);
   return (
@@ -149,7 +127,7 @@ export function Table() {
 }
 
 /* ── Smart building ───────────────────────────────────── */
-export function Building() {
+function Building() {
   const { toys } = useUi();
   const [open, setOpen] = useState(false);
   return (
@@ -173,7 +151,7 @@ export function Building() {
 }
 
 /* ── Málaga ───────────────────────────────────────────── */
-export function Malaga() {
+function Malaga() {
   const lang = useLang();
   const { toys } = useUi();
   return (
@@ -188,7 +166,41 @@ export function Malaga() {
         <path d="M60 340 v-120" stroke="#7a4526" strokeWidth="9" /><path d="M10 206 h96 l18 20 l-18 20 h-96 z" fill="#ffd23f" />
         <text x="61" y="232" textAnchor="middle" fontSize="17" fill="#14213d" className="sign-text">MÁLAGA</text>
       </svg>
-      <p className="malaga__next">{toys.next + CHAPTERS.find((c) => c.id === "padre")!.name[lang]}</p>
+      <a href="#padre" className="malaga__next">{toys.next + getChapter("padre").name[lang]}</a>
     </div>
   );
 }
+
+/** The trip is also one full day: morning, noon, afternoon, sunset, night, dawn. */
+function Backdrop({ pos }: BackdropProps) {
+  const farX = useTransform(pos, (p) => `${-p * 7}%`);
+  const midX = useTransform(pos, (p) => `${-p * 12}%`);
+  const sunX = useTransform(pos, [0, 3.6], ["53%", "61%"]);
+  const sunY = useTransform(pos, [0, 1.3, 2.4, 3.7], ["34%", "10%", "18%", "88%"]);
+  const moonY = useTransform(pos, [3.3, 4, 4.4, 5], ["90%", "13%", "13%", "-30%"]);
+  const stars = useTransform(pos, [3.4, 4, 4.3, 4.8], [0, 1, 1, 0]);
+  return (
+    <div aria-hidden>
+      <motion.div className="trip__stars" style={{ opacity: stars }} />
+      <motion.div className="trip__sun" style={{ left: sunX, top: sunY }} />
+      <motion.div className="trip__moon" style={{ top: moonY }} />
+      <div className="trip__plane"><Plane /></div>
+      <motion.svg className="trip__far" style={{ x: farX }} viewBox="0 0 1200 260" preserveAspectRatio="none">
+        <path d="M0 200 L120 70 L190 140 L290 30 L420 170 L520 90 L640 200 L760 110 L860 180 L980 60 L1110 190 L1200 200 V260 H0 Z" />
+      </motion.svg>
+      <motion.svg className="trip__mid" style={{ x: midX }} viewBox="0 0 1200 260" preserveAspectRatio="none">
+        <path d="M0 260 V200 h60 v-60 h50 v30 h40 v-90 l20 -30 l20 30 v90 h70 q50 -70 100 0 h40 v-50 h60 v50 h50 v-110 h14 v-20 h10 v20 h14 v110 h80 q90 -90 180 0 h60 v-70 l35 -28 l35 28 v70 h60 v-40 h70 v40 h52 V260 H0 Z" />
+      </motion.svg>
+    </div>
+  );
+}
+
+export const NOMADA: ChapterScene<NomadaStop> = {
+  id: "nomada",
+  stops: NOMADA_STOPS,
+  toys: { laptop: Laptop, tv: Tv, wallet: Wallet, table: Table, door: Building, home: Malaga },
+  sky: ["#8fe3dc", "#5cc3f0", "#ffd23f", "#ff8a4c", "#1d2a63", "#ffb59e"],
+  ground: ["#ff7b3d", "#f2c14e", "#2f9e8f", "#a8324a", "#111a40", "#f2c14e"],
+  text: [INK, INK, INK, INK, CREAM, INK],
+  Backdrop,
+};

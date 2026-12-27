@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import NomadChapter from "@/components/nomad/NomadChapter";
+import Story from "@/components/story/Story";
 import { isLang } from "@/content/types";
 import { pageMetadata } from "@/lib/routes";
 
@@ -11,5 +11,5 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/laburo">):
 }
 
 export default function Page() {
-  return <NomadChapter />;
+  return <Story />;
 }

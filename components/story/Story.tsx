@@ -1,0 +1,29 @@
+"use client";
+
+import { useCalm, useUi } from "@/lib/client";
+import Flip from "./Flip";
+import { LIDER } from "./lider";
+import { NOMADA } from "./nomada";
+import { PADRE } from "./padre";
+import { PIBE } from "./pibe";
+import Trip, { CalmTrip } from "./Trip";
+
+const end = LIDER.stops.length - 1;
+const FROM = { sky: LIDER.sky[end], ground: LIDER.ground[end] };
+const TO = { sky: NOMADA.sky[0], ground: NOMADA.ground[0] };
+
+/** The whole career as one walk: four chapters and the moment the board flies. */
+export default function Story() {
+  const { home } = useUi();
+  const Chapter = useCalm() ? CalmTrip : Trip;
+  return (
+    <main className="story">
+      <h1 className="sr-only">{home.work}</h1>
+      <Chapter scene={PIBE} />
+      <Chapter scene={LIDER} />
+      <Flip from={FROM} to={TO} />
+      <Chapter scene={NOMADA} />
+      <Chapter scene={PADRE} />
+    </main>
+  );
+}

@@ -1,0 +1,91 @@
+import type { Stop } from "./stop";
+
+export type PibeStop = "crt" | "billboard" | "hundred" | "keyboard" | "stage";
+
+export const PIBE_STOPS: Stop<PibeStop>[] = [
+  {
+    id: "crt",
+    label: { es: "TeraCode", en: "TeraCode" },
+    line: {
+      es: "Buenos Aires, TeraCode. Rodeado de gente muy buena, mirando todo y queriendo hacerlo igual de bien.",
+      en: "Buenos Aires, TeraCode. Surrounded by great people, watching everything and trying to match them.",
+    },
+    card: {
+      source: { job: "teracode" },
+      when: { es: "2007 — 2012", en: "2007 — 2012" },
+      role: { es: "De junior PHP a líder técnico Android", en: "From PHP junior to Android tech lead" },
+      body: {
+        es: "Cinco años y nueve proyectos. Entré haciendo PHP, me crucé con Android cuando recién nacía y no lo solté más.",
+        en: "Five years and nine projects. I came in writing PHP, met Android when it was brand new and never let go.",
+      },
+    },
+  },
+  {
+    id: "billboard",
+    label: { es: "Jumptap", en: "Jumptap" },
+    title: { es: "Jumptap", en: "Jumptap" },
+    line: {
+      es: "Publicidad móvil antes de los smartphones de hoy. Ofertá por el cartel.",
+      en: "Mobile ads before today's smartphones. Bid for the billboard.",
+    },
+    card: {
+      source: { product: "jumptap" },
+      role: { es: "Desarrollador Java, vía TeraCode", en: "Java developer, via TeraCode" },
+      body: {
+        es: "La herramienta interna de una red de publicidad móvil: ofertas, campañas y reportes.",
+        en: "The internal tool of a mobile ad network: bids, campaigns and reports.",
+      },
+    },
+  },
+  {
+    id: "hundred",
+    label: { es: "BuzzD", en: "BuzzD" },
+    title: { es: "Una de las primeras 100", en: "One of the first 100" },
+    line: {
+      es: "BuzzD salió cuando en Android casi no había apps. Encontrala.",
+      en: "BuzzD came out when Android had almost no apps. Find it.",
+    },
+    card: {
+      source: { product: "buzzd" },
+      role: { es: "Desarrollador, vía TeraCode", en: "Developer, via TeraCode" },
+      body: {
+        es: "Un buscador de eventos para web, SMS y Android. Una de las primeras cien aplicaciones publicadas.",
+        en: "An event finder for web, SMS and Android. One of the first hundred apps ever published.",
+      },
+    },
+  },
+  {
+    id: "keyboard",
+    label: { es: "SwiftKey", en: "SwiftKey" },
+    title: { es: "SwiftKey", en: "SwiftKey" },
+    line: {
+      es: "El teclado que adivina lo que vas a decir. Dejalo contar mi historia.",
+      en: "The keyboard that guesses your next word. Let it tell my story.",
+    },
+    card: {
+      source: { product: "swiftkey" },
+      role: { es: "Líder técnico Android, vía TeraCode", en: "Android tech lead, via TeraCode" },
+      body: {
+        es: "Lideré un equipo de tres en las primeras versiones para Android. Años después lo compró Microsoft.",
+        en: "I led a team of three on the first Android versions. Years later, Microsoft bought it.",
+      },
+    },
+  },
+  {
+    id: "stage",
+    label: { es: "Nueva York", en: "New York" },
+    title: { es: "Def Jam Rapstar", en: "Def Jam Rapstar" },
+    line: {
+      es: "Tres meses en Nueva York, haciendo el portal de un juego de rap. Tu turno.",
+      en: "Three months in New York, building the site for a rap game. Your turn.",
+    },
+    card: {
+      source: { product: "defjam" },
+      role: { es: "Desarrollador PHP, en Nueva York", en: "PHP developer, on-site in New York" },
+      body: {
+        es: "La comunidad del juego: subías tu video rapeando, lo compartías y batallabas con otros.",
+        en: "The game's community: upload your rap video, share it and battle other players.",
+      },
+    },
+  },
+];

@@ -4,6 +4,9 @@ import ReactPDF, {
 } from "@react-pdf/renderer";
 import path from "path";
 import { fileURLToPath } from "url";
+import { EXPERIENCE } from "../content/experience";
+import { ABOUT_FULL, ABOUT_SHORT, EDUCATION, LANGUAGES, ME } from "../content/profile";
+import { SKILLS } from "../content/skills";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(__dirname, "../public/cv");
@@ -23,156 +26,6 @@ const C = {
   white:     "#ffffff",
   border:    "#e2e2f0",
 };
-
-// ─── Data ─────────────────────────────────────────────────────────────────────
-const ME = {
-  name: "Fernando Pérez",
-  title: "Software Engineer",
-  email: "feragusper@gmail.com",
-  linkedin: "linkedin.com/in/fernandoagustinperez",
-  github: "github.com/feragusper",
-  location: "Málaga, Spain",
-  initials: "FP",
-};
-
-const ABOUT_SHORT =
-  "Software Engineer with 20+ years in the industry — since 2002. Focused on mobile development (particularly Android), delivering products across fintech, e-commerce, aviation, streaming, IoT, and retail. Collaborative, proactive, and committed to clean code and agile practices.";
-
-const ABOUT_FULL =
-  "Software Engineer with 20+ years in the industry — since 2002. Throughout my career I focused on mobile development, particularly Android, delivering products across fintech, e-commerce, aviation, streaming, IoT, and retail. What drives me is the craft itself: software that works well, scales cleanly, and makes a genuine difference. I love collaborating proactively with teams of all sizes — startups, large tech companies, distributed squads across different countries and cultures. I believe in agile ways of working, clean code, and a real commitment to the product. Whether I'm engineering, leading, or advising — I bring the same passion to every role.";
-
-const SKILLS = {
-  core: ["Kotlin", "Android SDK", "Jetpack Compose", "Coroutines & Flow", "Hilt / Dagger", "Room", "Retrofit / OkHttp", "Ktor", "RxJava", "ExoPlayer", "React Native"],
-  arch: ["Clean Architecture", "MVP", "MVVM", "MVI", "TDD", "Code Review", "REST", "GraphQL", "Agile / Scrum"],
-  test: ["JUnit", "Mockk", "Mockito", "Turbine", "Espresso", "Robolectric"],
-  cicd: ["Git", "GitHub Actions", "GitLab CI/CD", "CircleCI", "Bitrise", "Jenkins", "Gradle", "Firebase", "Bugsnag", "Datadog"],
-  tools: ["Jira", "Confluence", "Figma", "Zeplin", "Linear", "Trello", "Swagger"],
-  ai:   ["Claude", "Gemini / Google AI Studio", "GitHub Copilot", "MS Copilot", "Codex", "Lovable", "MCP Development"],
-  earlier: ["Java", "PHP", "Symfony", "Laravel", "MySQL", "Node.js", "JavaScript", "Perl"],
-};
-
-type ExpEntry = {
-  company: string; role: string; period: string; location: string; bullets: string[]; tags: string[];
-};
-
-const EXPERIENCE: ExpEntry[] = [
-  {
-    company: "REWE digital",
-    role: "Senior Android Engineer",
-    period: "Apr 2025 — Present",
-    location: "Málaga, Spain · Hybrid",
-    bullets: [
-      "Building internal tools and customer-facing Android solutions for one of Germany's largest grocery retail platforms.",
-      "Clean Architecture (MVI), Jetpack Compose, REWE Design System (RDS) integration.",
-      "Led technical investigations and architectural documentation for hardware integrations and legacy refactors.",
-      "Close collaboration with UX, Product, and Backend across multiple squads.",
-    ],
-    tags: ["Kotlin", "Compose", "MVI", "Hilt", "Coroutines", "Flow", "GitLab CI/CD"],
-  },
-  {
-    company: "Latch",
-    role: "Senior Android Engineer (Contract)",
-    period: "Nov 2023 — Apr 2025",
-    location: "Spain · Remote",
-    bullets: [
-      "Smart building & IoT platform — intercom integrations, access control, residential and commercial building management.",
-      "Clean Architecture (MVI/VIPER), Jetpack Compose, Ktor, Coroutines, Flow.",
-      "Integrated testing (JUnit, Mockk, Turbine) and monitoring (Bugsnag, Datadog). Streamlined CI/CD with GitHub Actions, CircleCI, Bitrise.",
-    ],
-    tags: ["Kotlin", "Compose", "Ktor", "MVI", "Coroutines", "Datadog"],
-  },
-  {
-    company: "TheFork (TripAdvisor)",
-    role: "Senior Android Engineer (Contract)",
-    period: "Sep 2021 — Feb 2024",
-    location: "Spain · Remote",
-    bullets: [
-      "2.5 years on one of Europe's largest restaurant reservation platforms.",
-      "A/B testing at scale with Firebase, Apollo GraphQL, Jetpack Compose migration, MVP & Clean Architecture.",
-      "CI/CD via GitHub Workflows and Jenkins. Automated testing with JUnit, Mockito, Spek.",
-    ],
-    tags: ["Kotlin", "Compose", "Apollo GraphQL", "RxJava", "Firebase"],
-  },
-  {
-    company: "intive",
-    role: "Senior Android Engineer (Contract)",
-    period: "Nov 2019 — Sep 2021",
-    location: "Argentina · Hybrid",
-    bullets: [
-      "Built Nubi, a digital wallet for Argentine fintech: biometric auth, transactions, real-time notifications.",
-      "MVVM + Clean Architecture, RxJava, Retrofit, Biometrics, Firebase (Crashlytics, Analytics, Remote Config).",
-    ],
-    tags: ["Kotlin", "MVVM", "Biometrics", "RxJava", "Firebase", "Facephi"],
-  },
-  {
-    company: "Coorva",
-    role: "Senior Android Engineer (Contract)",
-    period: "Sep 2018 — Sep 2021",
-    location: "Digital Nomad (Europe & Americas)",
-    bullets: [
-      "Smithsonian Channel (CBS): Netflix-like streaming across Android TV, Amazon Fire TV, phones, and tablets (ExoPlayer, Google/Amazon IAP).",
-      "Cleveland Museum of Art: AR collection explorer using Vuforia and visual recognition.",
-    ],
-    tags: ["Kotlin", "ExoPlayer", "Android TV", "Vuforia", "MVVM"],
-  },
-  {
-    company: "Cardumen (Co-Founder)",
-    role: "Co-Founder & Technical Lead",
-    period: "Apr 2016 — Apr 2019",
-    location: "Buenos Aires · Hybrid",
-    bullets: [
-      "Co-founded a software consultancy delivering web and Android products for multiple clients.",
-      "Wore every hat: technical direction, client relationships, presales, hiring, and budgeting.",
-    ],
-    tags: ["Java", "PHP", "Android SDK", "Laravel", "Symfony"],
-  },
-  {
-    company: "Mercado Libre",
-    role: "Mobile Project Leader",
-    period: "Oct 2017 — Sep 2018",
-    location: "Buenos Aires · On-site",
-    bullets: [
-      "Scrum Master leading the team maintaining View Item Page, Shopping Cart, and Home — three critical modules of LatAm's largest marketplace.",
-      "Agile management, roadmap ownership, developer career plans, CircleCI CI/CD.",
-    ],
-    tags: ["Java", "Android SDK", "Node.js", "CircleCI", "Agile Leadership"],
-  },
-  {
-    company: "GlobalLogic",
-    role: "Android Technical Leader → Practice Leader → Technical Manager",
-    period: "Apr 2012 — Oct 2017",
-    location: "Buenos Aires",
-    bullets: [
-      "Technical Leader on Gulfstream private jet Android apps (3 years, 20+ person team): cabin entertainment, ambiance, and system control.",
-      "Android Practice Leader: managed PoCs and presales across LatAm for 4.5 years.",
-      "Technical Manager: designed Career Plan / Skills Matrix for the entire LatAm region.",
-    ],
-    tags: ["Java", "Android SDK", "RxJava", "Dagger 2", "Agile", "Recruiting"],
-  },
-  {
-    company: "TeraCode",
-    role: "PHP Jr → Android Technical Leader",
-    period: "Apr 2007 — Apr 2012",
-    location: "Buenos Aires (+ 3 months NYC on-site)",
-    bullets: [
-      "Led development of SwiftKey first versions (team of 3) — later acquired by Microsoft.",
-      "Defjam Rapstar social portal built on-site in NYC (Rockstar Games / 4mm).",
-      "Built one of the first 100 Android apps ever published. 9 projects across PHP, Java, and Android.",
-    ],
-    tags: ["PHP", "Java", "Android SDK", "Symfony", "JNI"],
-  },
-];
-
-const EDUCATION = {
-  degree: "Computer Systems Engineering",
-  school: "Universidad Argentina de la Empresa (UADE)",
-  period: "2002 — 2016",
-};
-
-const LANGUAGES = [
-  { lang: "Spanish", level: "Native" },
-  { lang: "English", level: "Professional" },
-];
 
 // ─── Shared styles ─────────────────────────────────────────────────────────────
 const shared = StyleSheet.create({
@@ -416,11 +269,11 @@ const FullCV = () => (
           <View style={fullStyles.divider} />
 
           {[
-            { label: "Android & Mobile", skills: SKILLS.core },
-            { label: "Architecture", skills: SKILLS.arch },
-            { label: "Testing", skills: SKILLS.test },
-            { label: "CI/CD & DevOps", skills: SKILLS.cicd },
-            { label: "AI & Productivity", skills: SKILLS.ai },
+            { label: "Android & Mobile", skills: SKILLS.core.cv },
+            { label: "Architecture", skills: SKILLS.arch.cv },
+            { label: "Testing", skills: SKILLS.test.cv },
+            { label: "CI/CD & DevOps", skills: SKILLS.cicd.cv },
+            { label: "AI & Productivity", skills: SKILLS.ai.cv },
           ].map(({ label, skills }) => (
             <View key={label} style={fullStyles.skillGroup}>
               <Text style={fullStyles.skillGroupTitle}>{label}</Text>
@@ -451,7 +304,7 @@ const FullCV = () => (
           <Text style={[fullStyles.sectionTitle, { marginTop: 8 }]}>Earlier Stack</Text>
           <View style={fullStyles.divider} />
           <View style={fullStyles.chipsRow}>
-            {SKILLS.earlier.map((s) => (
+            {SKILLS.earlier.cv.map((s) => (
               <View key={s} style={fullStyles.chip}>
                 <Text style={fullStyles.chipText}>{s}</Text>
               </View>
@@ -504,7 +357,7 @@ const FullCV = () => (
       <Text style={[fullStyles.sectionTitle, { marginTop: 14 }]}>Tools & Collaboration</Text>
       <View style={fullStyles.divider} />
       <View style={fullStyles.chipsRow}>
-        {SKILLS.tools.map((s) => (
+        {SKILLS.tools.cv.map((s) => (
           <View key={s} style={fullStyles.chip}>
             <Text style={fullStyles.chipText}>{s}</Text>
           </View>
@@ -567,13 +420,13 @@ const ATSCV = () => (
       ))}
 
       <AtsSection title="Technical Skills" />
-      <Text style={atsStyles.skillLine}><Text style={{ fontFamily: "Helvetica-Bold" }}>Android & Mobile: </Text>{SKILLS.core.join(", ")}</Text>
-      <Text style={atsStyles.skillLine}><Text style={{ fontFamily: "Helvetica-Bold" }}>Architecture & Practices: </Text>{SKILLS.arch.join(", ")}</Text>
-      <Text style={atsStyles.skillLine}><Text style={{ fontFamily: "Helvetica-Bold" }}>Testing: </Text>{SKILLS.test.join(", ")}</Text>
-      <Text style={atsStyles.skillLine}><Text style={{ fontFamily: "Helvetica-Bold" }}>CI/CD & Infrastructure: </Text>{SKILLS.cicd.join(", ")}</Text>
-      <Text style={atsStyles.skillLine}><Text style={{ fontFamily: "Helvetica-Bold" }}>Tools & Collaboration: </Text>{SKILLS.tools.join(", ")}</Text>
-      <Text style={atsStyles.skillLine}><Text style={{ fontFamily: "Helvetica-Bold" }}>AI & Productivity: </Text>{SKILLS.ai.join(", ")}</Text>
-      <Text style={atsStyles.skillLine}><Text style={{ fontFamily: "Helvetica-Bold" }}>Earlier Stack: </Text>{SKILLS.earlier.join(", ")}</Text>
+      <Text style={atsStyles.skillLine}><Text style={{ fontFamily: "Helvetica-Bold" }}>Android & Mobile: </Text>{SKILLS.core.cv.join(", ")}</Text>
+      <Text style={atsStyles.skillLine}><Text style={{ fontFamily: "Helvetica-Bold" }}>Architecture & Practices: </Text>{SKILLS.arch.cv.join(", ")}</Text>
+      <Text style={atsStyles.skillLine}><Text style={{ fontFamily: "Helvetica-Bold" }}>Testing: </Text>{SKILLS.test.cv.join(", ")}</Text>
+      <Text style={atsStyles.skillLine}><Text style={{ fontFamily: "Helvetica-Bold" }}>CI/CD & Infrastructure: </Text>{SKILLS.cicd.cv.join(", ")}</Text>
+      <Text style={atsStyles.skillLine}><Text style={{ fontFamily: "Helvetica-Bold" }}>Tools & Collaboration: </Text>{SKILLS.tools.cv.join(", ")}</Text>
+      <Text style={atsStyles.skillLine}><Text style={{ fontFamily: "Helvetica-Bold" }}>AI & Productivity: </Text>{SKILLS.ai.cv.join(", ")}</Text>
+      <Text style={atsStyles.skillLine}><Text style={{ fontFamily: "Helvetica-Bold" }}>Earlier Stack: </Text>{SKILLS.earlier.cv.join(", ")}</Text>
 
       <AtsSection title="Education" />
       <Text style={atsStyles.eduDegree}>{EDUCATION.degree}</Text>

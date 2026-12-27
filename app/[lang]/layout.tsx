@@ -8,6 +8,7 @@ import { fontVars } from "@/lib/fonts";
 import { SITE_URL } from "@/lib/routes";
 import "../globals.css";
 import "../chapters.css";
+import "../life.css";
 
 export const metadata: Metadata = { metadataBase: new URL(SITE_URL) };
 

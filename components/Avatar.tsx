@@ -242,9 +242,13 @@ function HandProp({ age }: { age: Age }) {
   return null;
 }
 
+/** Just the head, in the rig's own coordinates, for scenes that draw another body. */
+export const AvatarHead = ({ age }: { age: Age }) => <Head age={age} look={LOOKS[age]} />;
+
+/** `solo` leaves the baby out, for when he needs both hands. */
 export default function Avatar({
-  age, title, className = "", style,
-}: { age: Age; title?: string; className?: string; style?: CSSProperties }) {
+  age, title, solo = false, className = "", style,
+}: { age: Age; title?: string; solo?: boolean; className?: string; style?: CSSProperties }) {
   const look = LOOKS[age];
   return (
     <svg
@@ -263,7 +267,7 @@ export default function Avatar({
         <Back age={age} />
         <Torso age={age} look={look} />
         <Head age={age} look={look} />
-        {age === "padre" && <BabyCarrier />}
+        {age === "padre" && !solo && <BabyCarrier />}
         <Arm look={look} side="near"><HandProp age={age} /></Arm>
       </g>
     </svg>

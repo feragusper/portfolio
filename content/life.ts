@@ -1,81 +1,72 @@
 import type { Text } from "./types";
 
-type Story = { title: Text; text: Text };
+export type RoomId = "living" | "taller" | "cocina" | "afuera" | "pasillo" | "cuarto";
 
-/** Personal side. Source copy for the rooms of the house. */
-export const LIFE = {
-  music: {
-    title: {
-      en: "Music",
-      es: "Música",
-    },
-    text: {
-      en: "Music has been part of my life for a long time. I studied classical piano and still love the discipline it demands. More recently I've been using Suno, Moises, and Udio to experiment with composition and production.",
-      es: "La música es parte de mi vida desde hace mucho. Estudié piano clásico y sigo disfrutando de la disciplina que exige. Últimamente uso Suno, Moises y Udio para experimentar con composición y producción.",
-    },
-  },
-  travel: {
-    title: {
-      en: "Travel",
-      es: "Viajes",
-    },
-    text: {
-      en: "Lived and worked in Spain, Argentina, and the US. Being somewhere else changes how you see problems.",
-      es: "Viví y trabajé en España, Argentina y Estados Unidos. Estar en otro lugar cambia cómo ves los problemas.",
-    },
-  },
-  cycling: {
-    title: {
-      en: "Cycling",
-      es: "Ciclismo",
-    },
-    text: {
-      en: "Long rides are where I clear my head. The rhythm of pedaling and the quiet of the road.",
-      es: "Los paseos largos son donde despejo mi cabeza. El ritmo del pedaleo y la quietud del camino.",
-    },
-  },
-  cooking: {
-    title: {
-      en: "Cooking",
-      es: "Cocina",
-    },
-    text: {
-      en: "Good food needs patience, good ingredients, and iteration. Same as code, honestly.",
-      es: "La buena comida necesita paciencia, buenos ingredientes e iteración. Igual que el código, en serio.",
-    },
-  },
-} satisfies Record<string, Story>;
+/** `id` is the anchor in the URL, `section` the name in the statistics. */
+export type RoomInfo = { id: RoomId; section: string; name: Text; title: Text; line: Text };
 
-/** How I work with AI. Source copy for the REWE chapter. */
-export const AI = {
-  built: {
-    title: {
-      en: "Built, not just used",
-      es: "Construido, no solo usado",
-    },
-    text: {
-      en: "Built a custom MCP (Model Context Protocol) server that extends AI assistants with domain-specific tools, enabling workflows that standard integrations don't support.",
-      es: "Construí un servidor MCP (Model Context Protocol) propio que extiende asistentes de IA con herramientas de dominio específico, habilitando flujos que las integraciones estándar no soportan.",
-    },
+export const ROOMS: RoomInfo[] = [
+  {
+    id: "living", section: "living",
+    name: { es: "Living", en: "Living room" },
+    title: { es: "El piano", en: "The piano" },
+    line: { es: "Está conmigo desde chico. Tocalo vos, cambia según el estilo.", en: "It's been with me since I was a kid. Have a go, it changes with the style." },
   },
-  rewe: {
-    title: {
-      en: "AI Architecture at REWE",
-      es: "Arquitectura de IA en REWE",
-    },
-    text: {
-      en: "Part of the architecture group at REWE digital evaluating AI tools, setting standards, and helping engineers actually use them in day-to-day delivery.",
-      es: "Parte del grupo de arquitectura en REWE digital evaluando herramientas de IA, definiendo estándares y ayudando a los ingenieros a usarlas en la entrega diaria.",
-    },
+  {
+    id: "taller", section: "workshop",
+    name: { es: "Taller", en: "Workshop" },
+    title: { es: "El taller", en: "The workshop" },
+    line: { es: "Cosas que hago por gusto, para aprender y para usarlas en casa. Descolgá una.", en: "Things I build for fun, to learn, and to use at home. Take one down." },
   },
-  creative: {
-    title: {
-      en: "Creative use too",
-      es: "También creativo",
-    },
-    text: {
-      en: "I use Suno, Moises, and Udio to compose, separate stems, and experiment with production. Same curiosity, different medium.",
-      es: "Uso Suno, Moises y Udio para componer, separar stems y experimentar con producción. La misma curiosidad, otro medio.",
-    },
+  {
+    id: "cocina", section: "kitchen",
+    name: { es: "Patio", en: "Patio" },
+    title: { es: "La parrilla", en: "The grill" },
+    line: { es: "Hice cursos y cocino de todo, pero soy argentino. Dalos vuelta a tiempo.", en: "I took courses and cook a bit of everything, but I'm Argentine. Flip them in time." },
   },
-} satisfies Record<string, Story>;
+  {
+    id: "afuera", section: "outside",
+    name: { es: "Afuera", en: "Outside" },
+    title: { es: "A moverse", en: "Get moving" },
+    line: { es: "Bici ante todo. También pádel, fútbol y muchísima caminata.", en: "Cycling above all. Also padel, football and a whole lot of walking." },
+  },
+  {
+    id: "pasillo", section: "hallway",
+    name: { es: "Pasillo", en: "Hallway" },
+    title: { es: "Viajes y dibujos", en: "Trips and drawings" },
+    line: { es: "Viví en tres países y conocí muchos más. También dibujo un poco. Te dejo una hoja.", en: "I've lived in three countries and seen many more. I draw a little too. Here's a sheet for you." },
+  },
+  {
+    id: "cuarto", section: "nursery",
+    name: { es: "Cuarto", en: "Nursery" },
+    title: { es: "Aprender a ser padre", en: "Learning to be a dad" },
+    line: { es: "Lo más difícil y lo más lindo. Son las tres de la mañana, ayudame.", en: "The hardest thing, and the best one. It's three in the morning, help me out." },
+  },
+];
+
+/** Music through the years, oldest first. Drawn as frames next to the piano. */
+export const MUSIC: { id: "lessons" | "band" | "tour" | "duo"; when: Text; text: Text }[] = [
+  {
+    id: "lessons", when: { es: "De chico", en: "As a kid" },
+    text: { es: "Estudié clásico, jazz y tango.", en: "I studied classical, jazz and tango." },
+  },
+  {
+    id: "band", when: { es: "Adolescente", en: "Teenager" },
+    text: { es: "Mis primeras bandas.", en: "My first bands." },
+  },
+  {
+    id: "tour", when: { es: "Después", en: "Later" },
+    text: { es: "Grabaciones, shows y giras, ya más en serio.", en: "Recordings, shows and tours, a bit more seriously." },
+  },
+  {
+    id: "duo", when: { es: "Hoy", en: "Today" },
+    text: { es: "Un dúo con Debi. Producimos nuestra música con ayuda de la IA.", en: "A duo with Debi. We produce our own music with some help from AI." },
+  },
+];
+
+/** Places I lived and worked in. */
+export const PLACES: { id: string; lon: number; lat: number; name: Text; text: Text }[] = [
+  { id: "bue", lon: -58.4, lat: -34.6, name: { es: "Buenos Aires", en: "Buenos Aires" }, text: { es: "Acá empezó todo.", en: "Where it all began." } },
+  { id: "nyc", lon: -74, lat: 40.7, name: { es: "Nueva York", en: "New York" }, text: { es: "Tres meses de laburo y rap.", en: "Three months of work and rap." } },
+  { id: "agp", lon: -4.4, lat: 36.7, name: { es: "Málaga", en: "Málaga" }, text: { es: "Acá me quedé.", en: "Where I stayed." } },
+];

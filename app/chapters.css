@@ -12,7 +12,7 @@
 .stop__title { font-family: var(--font-display), system-ui, sans-serif; font-weight: 400; line-height: 1; text-wrap: balance; font-size: clamp(30px, 4.6vw, 70px); }
 .stop__title--big { font-size: clamp(42px, 6vw, 96px); }
 .stop__end { display: flex; flex-wrap: wrap; gap: 0 12px; }
-.route a { display: grid; place-items: center; flex: 0 0 38px; color: var(--cream); border-radius: 99px; }
+.route a:not(.route__stop) { display: grid; place-items: center; flex: 0 0 38px; color: var(--cream); border-radius: 99px; }
 .route a:hover { background: #2b3b66; }
 .toy > svg { display: block; width: 100%; overflow: visible; }
 .toy__tag:not(:empty) { position: absolute; left: 50%; top: -14px; translate: -50% -50%; width: max-content; max-width: 100%; text-align: center; background: var(--cream); font-weight: 700; padding: 8px 14px; border-radius: 8px; }
@@ -126,7 +126,7 @@
   .flip .stop__copy { max-width: none; }
   .flip__chart, .flip__action { right: 14px; width: min(66vw, 42svh); }
   .pixels__moon { margin-top: 23svh; }
-  .route a { flex-basis: 32px; }
+  .route a:not(.route__stop) { flex-basis: 32px; }
   .stop__end .card-open { margin-top: 8px; }
   [data-chapter="pibe"] .press, [data-chapter="pibe"] .card-open { font-size: 17px; }
 }

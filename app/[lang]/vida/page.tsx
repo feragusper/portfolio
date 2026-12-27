@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Life from "@/components/Life";
+import Life from "@/components/life/Life";
 import { isLang } from "@/content/types";
 import { pageMetadata } from "@/lib/routes";
 

@@ -5,7 +5,7 @@ const es = {
   meta: {
     home: { title: "Fernando Pérez: un tipo, muchas vidas", description: "Software engineer con más de 20 años de productos, música, viajes y proyectos propios. Elegí una puerta." },
     work: { title: "Laburo. Fernando Pérez", description: "La historia profesional de Fernando Pérez, contada como un viaje." },
-    life: { title: "Vida. Fernando Pérez", description: "Los proyectos que Fernando Pérez hace por gusto, para aprender y para usar." },
+    life: { title: "Vida. Fernando Pérez", description: "La casa de Fernando Pérez: piano, taller, parrilla, bici, viajes y aprender a ser padre." },
   },
   nav: { quick: "Accesos rápidos", write: "Escribime", other: "English" },
   home: {
@@ -52,10 +52,32 @@ const es = {
     boxes: ["Yo", "Agenda", "Presupuesto", "Reuniones", "KPIs", "Preventa", "Planillas", "Más reuniones"],
   },
   life: {
-    title: "Vida", intro: "Estoy ordenando la casa. Mientras tanto, pasá al taller.",
-    workshop: "El taller", workshopLine: "Cosas que hago por gusto, para aprender y para usarlas en casa.",
+    title: "Vida", intro: "Pasá, estás en tu casa. Cada cuarto tiene algo para tocar.",
+    rooms: "Cuartos de la casa", house: "La casa", work: "Ver mi laburo",
     toolbox: "Abrir mi Toolbox", private: "Privado",
     links: { site: "Sitio", live: "Usar", code: "Código", press: "Prensa" },
+    tools: "Herramientas del tablero",
+  },
+  piano: {
+    keys: "Teclado del piano", soundOn: "Prender el sonido", soundOff: "Apagar el sonido",
+    demo: "Que toque Fer", stop: "Parar",
+    styles: { classical: "Clásico", jazz: "Jazz", tango: "Tango" }, styleGroup: "Estilo",
+    story: "Mi historia con la música", notes: ["do", "do sostenido", "re", "re sostenido", "mi", "fa", "fa sostenido", "sol", "sol sostenido", "la", "la sostenido", "si"],
+  },
+  grill: {
+    light: "Prender el fuego", again: "Otra tanda", names: ["Chorizo", "Bife", "Provoleta"],
+    raw: "crudo", ready: "¡ahora!", burnt: "se quema", served: "servido",
+    results: ["Mejor pedimos empanadas.", "Una salió bien. Es un comienzo.", "Dos a punto. Ya podés invitar gente.", "Tres a punto. ¡Un aplauso para el asador!"],
+  },
+  sports: {
+    group: "Deporte", names: { bike: "Bici", padel: "Pádel", football: "Fútbol", walk: "Caminata" },
+    actions: { bike: "Pedalear", padel: "Pegarle", football: "Patear", walk: "Caminar" },
+    units: { bike: "Kilómetros", padel: "Golpes", football: "Goles", walk: "Pasos" },
+  },
+  hall: { map: "Mapa de viajes", canvas: "Hoja para dibujar", colors: "Colores", clear: "Hoja nueva", names: ["Azul", "Rojo", "Amarillo", "Verde", "Negro"] },
+  nursery: {
+    tricks: ["Upa", "Canción", "Pañal", "Mamadera"], group: "Qué probar", again: "Otra noche",
+    crying: "Llora. ¿Qué será?", nope: "No era eso.", asleep: "Se durmió. No hagas ruido.",
   },
   notFound: { title: "Me perdí", line: "Esta puerta no existe.", back: "Volver al inicio" },
 };
@@ -66,7 +88,7 @@ const en: Ui = {
   meta: {
     home: { title: "Fernando Pérez: one guy, many lives", description: "Software engineer with 20+ years of products, music, travel and side projects. Pick a door." },
     work: { title: "Work. Fernando Pérez", description: "Fernando Pérez's career, told as a journey." },
-    life: { title: "Life. Fernando Pérez", description: "The projects Fernando Pérez builds for fun, to learn and to use." },
+    life: { title: "Life. Fernando Pérez", description: "Fernando Pérez's house: piano, workshop, grill, bike, travel and learning to be a dad." },
   },
   nav: { quick: "Quick links", write: "Email me", other: "Español" },
   home: {
@@ -113,10 +135,32 @@ const en: Ui = {
     boxes: ["Me", "Calendar", "Budget", "Meetings", "KPIs", "Presales", "Sheets", "More meetings"],
   },
   life: {
-    title: "Life", intro: "Still tidying up the house. Meanwhile, come into the workshop.",
-    workshop: "The workshop", workshopLine: "Things I build for fun, to learn, and to use at home.",
+    title: "Life", intro: "Come in, make yourself at home. Every room has something to play with.",
+    rooms: "Rooms of the house", house: "The house", work: "See my work",
     toolbox: "Open my Toolbox", private: "Private",
     links: { site: "Site", live: "Use it", code: "Code", press: "Press" },
+    tools: "Tools on the board",
+  },
+  piano: {
+    keys: "Piano keyboard", soundOn: "Turn sound on", soundOff: "Turn sound off",
+    demo: "Let Fer play", stop: "Stop",
+    styles: { classical: "Classical", jazz: "Jazz", tango: "Tango" }, styleGroup: "Style",
+    story: "My story with music", notes: ["C", "C sharp", "D", "D sharp", "E", "F", "F sharp", "G", "G sharp", "A", "A sharp", "B"],
+  },
+  grill: {
+    light: "Light the fire", again: "Another round", names: ["Chorizo", "Steak", "Provoleta"],
+    raw: "raw", ready: "now!", burnt: "burning", served: "served",
+    results: ["Let's order empanadas.", "One came out right. It's a start.", "Two just right. You can have people over.", "Three just right. A round of applause for the cook!"],
+  },
+  sports: {
+    group: "Sport", names: { bike: "Bike", padel: "Padel", football: "Football", walk: "Walk" },
+    actions: { bike: "Pedal", padel: "Hit it", football: "Shoot", walk: "Walk" },
+    units: { bike: "Kilometres", padel: "Hits", football: "Goals", walk: "Steps" },
+  },
+  hall: { map: "Travel map", canvas: "Drawing paper", colors: "Colours", clear: "New sheet", names: ["Blue", "Red", "Yellow", "Green", "Black"] },
+  nursery: {
+    tricks: ["Cuddle", "Song", "Nappy", "Bottle"], group: "What to try", again: "Another night",
+    crying: "Crying. What could it be?", nope: "That wasn't it.", asleep: "Asleep. Not a sound.",
   },
   notFound: { title: "I got lost", line: "This door doesn't exist.", back: "Back to the start" },
 };

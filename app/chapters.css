@@ -30,13 +30,13 @@
 
 /* ── Kid: everything in pixels ── */
 /* This font draws "fi" as a single glyph that reads as an "A". */
-[data-chapter="pibe"] { --font-display: var(--font-pixel); font-variant-ligatures: none; }
-[data-chapter="pibe"] .stop__title { font-weight: 700; letter-spacing: -.01em; }
-[data-chapter="pibe"] .press, [data-chapter="pibe"] .card-open, [data-chapter="pibe"] .toy__tag { border-radius: 0; font-family: var(--font-pixel); font-weight: 600; font-size: 19px; }
-[data-chapter="pibe"] .card-open { rotate: 0deg; }
-[data-chapter="pibe"] .press { box-shadow: 0 6px 0 #9d1c22, 0 -4px 0 #ff7f7f inset; }
-[data-chapter="pibe"] .trip__road { background: repeating-linear-gradient(90deg, #ffd23f 0 24px, transparent 24px 72px); }
-[data-chapter="pibe"] .postcard__in { border-radius: 0; }
+[data-chapter="aprendiz"] { --font-display: var(--font-pixel); font-variant-ligatures: none; }
+[data-chapter="aprendiz"] .stop__title { font-weight: 700; letter-spacing: -.01em; }
+[data-chapter="aprendiz"] .press, [data-chapter="aprendiz"] .card-open, [data-chapter="aprendiz"] .toy__tag { border-radius: 0; font-family: var(--font-pixel); font-weight: 600; font-size: 19px; }
+[data-chapter="aprendiz"] .card-open { rotate: 0deg; }
+[data-chapter="aprendiz"] .press { box-shadow: 0 6px 0 #9d1c22, 0 -4px 0 #ff7f7f inset; }
+[data-chapter="aprendiz"] .trip__road { background: repeating-linear-gradient(90deg, #ffd23f 0 24px, transparent 24px 72px); }
+[data-chapter="aprendiz"] .postcard__in { border-radius: 0; }
 .pixels__stars { position: absolute; inset: 0 0 auto; width: 100%; height: 60%; animation: twinkle 3s steps(2) infinite; }
 @keyframes twinkle { 50% { opacity: .55; } }
 .pixels__moon { position: absolute; top: 12%; width: clamp(64px, 8vw, 118px); }
@@ -128,5 +128,5 @@
   .pixels__moon { margin-top: 23svh; }
   .route a:not(.route__stop) { flex-basis: 32px; }
   .stop__end .card-open { margin-top: 8px; }
-  [data-chapter="pibe"] .press, [data-chapter="pibe"] .card-open { font-size: 17px; }
+  [data-chapter="aprendiz"] .press, [data-chapter="aprendiz"] .card-open { font-size: 17px; }
 }

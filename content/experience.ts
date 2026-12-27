@@ -163,11 +163,11 @@ export const EXPERIENCE: Job[] = [
   },
   {
     id: "teracode",
-    chapter: "pibe",
+    chapter: "aprendiz",
     company: "TeraCode",
     summary: {
       en: "Five years, nine projects. Started in PHP and Java, moved into Android early on. SwiftKey's first version was built here with a team of 3. Also did the Def Jam Rapstar portal on-site in NYC, and one of the first 100 apps published on Android.",
-      es: "Cinco años, nueve proyectos. Empecé en PHP y Java, entré a Android muy temprano. La primera versión de SwiftKey se construyó acá con un equipo de 3. También hice el portal de Def Jam Rapstar on-site en Nueva York, y una de las primeras 100 apps de Android.",
+      es: "Cinco años, nueve proyectos. Empecé en PHP y Java, entré a Android muy temprano. La primera versión de SwiftKey se construyó aquí con un equipo de 3. También hice el portal de Def Jam Rapstar on-site en Nueva York, y una de las primeras 100 apps de Android.",
     },
     role: "PHP Jr → Android Technical Leader",
     period: "Apr 2007 — Apr 2012",

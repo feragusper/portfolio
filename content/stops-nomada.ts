@@ -17,7 +17,7 @@ export const NOMADA_STOPS: Stop<NomadaStop>[] = [
     label: { es: "CBS", en: "CBS" },
     title: { es: "Smithsonian Channel", en: "Smithsonian Channel" },
     line: {
-      es: "Streaming para CBS en teléfono, tablet y tele. Cambiá de canal.",
+      es: "Streaming para CBS en teléfono, tablet y televisión. Cambia de canal.",
       en: "Streaming for CBS on phones, tablets and TVs. Change the channel.",
     },
     card: {
@@ -34,7 +34,7 @@ export const NOMADA_STOPS: Stop<NomadaStop>[] = [
     label: { es: "Nubi", en: "Nubi" },
     title: { es: "Nubi", en: "Nubi" },
     line: {
-      es: "Una billetera digital argentina. Pagá con la huella.",
+      es: "Una billetera digital argentina. Paga con la huella.",
       en: "A digital wallet from Argentina. Pay with your fingerprint.",
     },
     card: {
@@ -51,14 +51,14 @@ export const NOMADA_STOPS: Stop<NomadaStop>[] = [
     label: { es: "TheFork", en: "TheFork" },
     title: { es: "TheFork", en: "TheFork" },
     line: {
-      es: "Dos años y medio ayudando a Europa a salir a cenar. Reservá tu mesa.",
+      es: "Dos años y medio ayudando a Europa a salir a cenar. Reserva tu mesa.",
       en: "Two and a half years helping Europe eat out. Book your table.",
     },
     card: {
       source: { product: "thefork" },
       role: { es: "Senior Android, contractor", en: "Senior Android, contractor" },
       body: {
-        es: "Pruebas A/B a gran escala, GraphQL y la migración a Compose. Acá empecé a trabajar con IA todos los días.",
+        es: "Pruebas A/B a gran escala, GraphQL y la migración a Compose. Aquí empecé a trabajar con IA todos los días.",
         en: "A/B testing at scale, GraphQL and the move to Compose. This is where AI joined my daily work.",
       },
     },
@@ -68,14 +68,14 @@ export const NOMADA_STOPS: Stop<NomadaStop>[] = [
     label: { es: "Door", en: "Door" },
     title: { es: "Door (Latch)", en: "Door (Latch)" },
     line: {
-      es: "Edificios que se abren con el teléfono. Tocá el portero.",
+      es: "Edificios que se abren con el teléfono. Toca el intercomunicador.",
       en: "Buildings that open from your phone. Tap the intercom.",
     },
     card: {
       source: { product: "latch" },
       role: { es: "Senior Android, contractor", en: "Senior Android, contractor" },
       body: {
-        es: "Cerraduras, porteros y gestión de edificios conectados. Software que se nota cuando no abre.",
+        es: "Cerraduras, intercomunicadores y gestión de edificios conectados. Software que se nota cuando no abre.",
         en: "Connected locks, intercoms and building management. Software you notice when it doesn't open.",
       },
     },

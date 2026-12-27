@@ -5,7 +5,7 @@ import Flip from "./Flip";
 import { LIDER } from "./lider";
 import { NOMADA } from "./nomada";
 import { PADRE } from "./padre";
-import { PIBE } from "./pibe";
+import { APRENDIZ } from "./aprendiz";
 import Trip, { CalmTrip } from "./Trip";
 
 const end = LIDER.stops.length - 1;
@@ -19,7 +19,7 @@ export default function Story() {
   return (
     <main className="story">
       <h1 className="sr-only">{home.work}</h1>
-      <Chapter scene={PIBE} />
+      <Chapter scene={APRENDIZ} />
       <Chapter scene={LIDER} />
       <Flip from={FROM} to={TO} />
       <Chapter scene={NOMADA} />

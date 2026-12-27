@@ -1,13 +1,13 @@
 import type { Stop } from "./stop";
 
-export type PibeStop = "crt" | "billboard" | "hundred" | "keyboard" | "stage";
+export type AprendizStop = "crt" | "billboard" | "hundred" | "keyboard" | "stage";
 
-export const PIBE_STOPS: Stop<PibeStop>[] = [
+export const APRENDIZ_STOPS: Stop<AprendizStop>[] = [
   {
     id: "crt",
     label: { es: "TeraCode", en: "TeraCode" },
     line: {
-      es: "Buenos Aires, TeraCode. Rodeado de gente muy buena, mirando todo y queriendo hacerlo igual de bien.",
+      es: "Buenos Aires, TeraCode. Rodeado de grandes profesionales y con ganas de aprender.",
       en: "Buenos Aires, TeraCode. Surrounded by great people, watching everything and trying to match them.",
     },
     card: {
@@ -15,7 +15,7 @@ export const PIBE_STOPS: Stop<PibeStop>[] = [
       when: { es: "2007 — 2012", en: "2007 — 2012" },
       role: { es: "De junior PHP a líder técnico Android", en: "From PHP junior to Android tech lead" },
       body: {
-        es: "Cinco años y nueve proyectos. Entré haciendo PHP, me crucé con Android cuando recién nacía y no lo solté más.",
+        es: "Cinco años y nueve proyectos. Entré haciendo PHP, descubrí Android cuando acababa de nacer y ya no lo solté.",
         en: "Five years and nine projects. I came in writing PHP, met Android when it was brand new and never let go.",
       },
     },
@@ -25,7 +25,7 @@ export const PIBE_STOPS: Stop<PibeStop>[] = [
     label: { es: "Jumptap", en: "Jumptap" },
     title: { es: "Jumptap", en: "Jumptap" },
     line: {
-      es: "Publicidad móvil antes de los smartphones de hoy. Ofertá por el cartel.",
+      es: "Publicidad móvil antes de los smartphones de hoy. Haz tu oferta por el cartel.",
       en: "Mobile ads before today's smartphones. Bid for the billboard.",
     },
     card: {
@@ -42,7 +42,7 @@ export const PIBE_STOPS: Stop<PibeStop>[] = [
     label: { es: "BuzzD", en: "BuzzD" },
     title: { es: "Una de las primeras 100", en: "One of the first 100" },
     line: {
-      es: "BuzzD salió cuando en Android casi no había apps. Encontrala.",
+      es: "BuzzD salió cuando en Android casi no había apps. ¿La encuentras?",
       en: "BuzzD came out when Android had almost no apps. Find it.",
     },
     card: {
@@ -59,7 +59,7 @@ export const PIBE_STOPS: Stop<PibeStop>[] = [
     label: { es: "SwiftKey", en: "SwiftKey" },
     title: { es: "SwiftKey", en: "SwiftKey" },
     line: {
-      es: "El teclado que adivina lo que vas a decir. Dejalo contar mi historia.",
+      es: "El teclado que adivina lo que vas a decir. Deja que cuente mi historia.",
       en: "The keyboard that guesses your next word. Let it tell my story.",
     },
     card: {
@@ -76,14 +76,14 @@ export const PIBE_STOPS: Stop<PibeStop>[] = [
     label: { es: "Nueva York", en: "New York" },
     title: { es: "Def Jam Rapstar", en: "Def Jam Rapstar" },
     line: {
-      es: "Tres meses en Nueva York, haciendo el portal de un juego de rap. Tu turno.",
+      es: "Tres meses en Nueva York, creando el portal de un juego de rap. Tu turno.",
       en: "Three months in New York, building the site for a rap game. Your turn.",
     },
     card: {
       source: { product: "defjam" },
       role: { es: "Desarrollador PHP, en Nueva York", en: "PHP developer, on-site in New York" },
       body: {
-        es: "La comunidad del juego: subías tu video rapeando, lo compartías y batallabas con otros.",
+        es: "La comunidad del juego: subir un video rapeando, compartirlo y competir con otros jugadores.",
         en: "The game's community: upload your rap video, share it and battle other players.",
       },
     },

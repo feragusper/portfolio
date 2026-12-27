@@ -28,7 +28,7 @@ type Look = {
 };
 
 const LOOKS: Record<Age, Look> = {
-  pibe: {
+  aprendiz: {
     hair: "#3b231b", top: "#f7b928", topShade: "#dd9a12", sleeve: "long",
     pants: "#3f5fa8", pantsShade: "#314c8a", shoe: "#e5383b", sole: "#ffffff",
   },
@@ -80,7 +80,7 @@ function Arm({ look, side, children }: { look: Look; side: "near" | "far"; child
 }
 
 function Back({ age }: { age: Age }) {
-  if (age === "pibe")
+  if (age === "aprendiz")
     return (
       <g>
         <rect x="58" y="154" width="46" height="74" rx="16" fill="#e5383b" />
@@ -106,7 +106,7 @@ function Torso({ age, look }: { age: Age; look: Look }) {
   return (
     <g>
       <path d="M92 160 C94 146 108 142 122 142 C138 142 150 148 152 162 L148 250 C134 256 112 256 98 250 Z" fill={look.top} />
-      {age === "pibe" && (
+      {age === "aprendiz" && (
         <g>
           <path d="M96 150 C104 166 140 168 148 152 C142 140 104 138 96 150 Z" fill={look.topShade} />
           <path d="M118 212 h28 l2 26 h-34 z" fill={look.topShade} />
@@ -152,7 +152,7 @@ function Head({ age, look }: { age: Age; look: Look }) {
   const bearded = age === "nomada" || age === "padre";
   return (
     <g className="rig-head">
-      {age === "pibe" && <path d="M76 92 C70 120 78 142 94 144 L104 96 Z" fill="#2c1913" />}
+      {age === "aprendiz" && <path d="M76 92 C70 120 78 142 94 144 L104 96 Z" fill="#2c1913" />}
       <path d="M108 128 h28 v20 a14 10 0 0 1 -28 0 z" fill={SKIN_SHADE} />
       <rect x="82" y="44" width="84" height="98" rx="40" fill={SKIN} />
       <ellipse cx="88" cy="98" rx="10" ry="13" fill={SKIN} />
@@ -188,7 +188,7 @@ function Head({ age, look }: { age: Age; look: Look }) {
       </g>
       <path d="M119 77 q9 -7 18 -2 M149 75 q8 -4 13 2" stroke={look.hair} strokeWidth="5" fill="none" strokeLinecap="round" />
 
-      {age === "pibe" && (
+      {age === "aprendiz" && (
         <path d="M76 100 C64 48 98 24 130 28 C164 26 182 54 170 84 C164 72 158 66 150 64 C152 70 150 74 146 76 C140 64 128 60 118 62 C120 70 114 80 104 84 C102 96 98 106 92 112 C84 112 78 108 76 100 Z" fill={look.hair} />
       )}
       {age === "lider" && (
@@ -212,7 +212,7 @@ function Head({ age, look }: { age: Age; look: Look }) {
           <path d="M87 82 q1 -14 8 -22 M95 80 q1 -9 5 -14" stroke="#b9aaa0" strokeWidth="3.4" strokeLinecap="round" fill="none" />
         </g>
       )}
-      {age === "pibe" && (
+      {age === "aprendiz" && (
         <g fill="none">
           <path d="M94 146 C106 164 140 164 152 148" stroke="#14213d" strokeWidth="7" strokeLinecap="round" />
           <rect x="86" y="136" width="16" height="24" rx="7" fill="#14213d" />

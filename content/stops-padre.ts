@@ -7,7 +7,7 @@ export const PADRE_STOPS: Stop<PadreStop>[] = [
     id: "baby",
     label: { es: "Málaga", en: "Málaga" },
     line: {
-      es: "Casa en Málaga, laburo estable y un jefe nuevo que no habla, pero manda.",
+      es: "Hogar en Málaga, trabajo estable y un jefe nuevo que aún no habla, pero ya manda.",
       en: "A home in Málaga, a steady job and a new boss who can't talk but runs the place.",
     },
   },
@@ -16,7 +16,7 @@ export const PADRE_STOPS: Stop<PadreStop>[] = [
     label: { es: "REWE", en: "REWE" },
     title: { es: "REWE digital", en: "REWE digital" },
     line: {
-      es: "Android para un gigante de los supermercados alemanes. Ordenemos la góndola.",
+      es: "Android para un gigante de los supermercados alemanes. ¿Ordenamos la estantería?",
       en: "Android for one of Germany's biggest grocers. That shelf needs tidying.",
     },
     card: {
@@ -51,9 +51,9 @@ export const PADRE_STOPS: Stop<PadreStop>[] = [
   {
     id: "mate",
     label: { es: "Hoy", en: "Today" },
-    title: { es: "¿Unos mates?", en: "Got a minute?" },
+    title: { es: "¿Un mate?", en: "Got a minute?" },
     line: {
-      es: "Hasta acá la historia. Si querés que sigamos charlando, yo cebo.",
+      es: "Hasta aquí la historia. Si quieres seguir conversando, yo preparo el mate.",
       en: "That's the story so far. If you want to keep talking, I'll make the mate.",
     },
   },

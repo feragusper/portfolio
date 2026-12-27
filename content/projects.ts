@@ -29,7 +29,7 @@ export const PROJECTS: PetProject[] = [
     },
     description: {
       en: "A smoking journal that makes your patterns visible without turning the product into noise. Log with a single tap and get your pace, averages, goals and a map of where it happens — the same product running on Android, Web and Wear OS from one Kotlin Multiplatform codebase.",
-      es: "Un diario de cigarrillos que hace visibles tus patrones sin convertir el producto en ruido. Registrás con un toque y ves tu ritmo, promedios, objetivos y un mapa de dónde pasa — el mismo producto en Android, Web y Wear OS desde una única base Kotlin Multiplatform.",
+      es: "Un diario de cigarrillos que hace visibles tus patrones sin convertir el producto en ruido. Registras con un toque y ves tu ritmo, promedios, objetivos y un mapa de dónde pasa — el mismo producto en Android, Web y Wear OS desde una única base Kotlin Multiplatform.",
     },
     tags: ["Kotlin Multiplatform", "Compose", "Wear OS", "Firebase"],
     links: {
@@ -41,11 +41,11 @@ export const PROJECTS: PetProject[] = [
     name: "Calendar Insights",
     tagline: {
       en: "See where your time actually goes.",
-      es: "Mirá a dónde se va tu tiempo.",
+      es: "Descubre en qué se va tu tiempo.",
     },
     description: {
       en: "Syncs your Google Calendar, categorizes events with rules you control, and turns them into time-spent reports, period-over-period movers and a daily timeline — including time that never lands on a calendar.",
-      es: "Sincroniza tu Google Calendar, categoriza eventos con reglas que vos controlás y los convierte en reportes de tiempo, comparativas período a período y un timeline diario — incluyendo el tiempo que nunca llega al calendario.",
+      es: "Sincroniza tu Google Calendar, categoriza eventos con reglas que tú controlas y los convierte en reportes de tiempo, comparativas período a período y un timeline diario — incluyendo el tiempo que nunca llega al calendario.",
     },
     tags: ["Next.js", "TypeScript", "Google Calendar", "Analytics"],
     links: {

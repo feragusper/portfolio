@@ -2,7 +2,7 @@
 
 import { motion, useTransform } from "framer-motion";
 import { useState } from "react";
-import { PIBE_STOPS, type PibeStop } from "@/content/stops-pibe";
+import { APRENDIZ_STOPS, type AprendizStop } from "@/content/stops-aprendiz";
 import { useUi } from "@/lib/client";
 import { play } from "./play";
 import { CREAM, type BackdropProps, type ChapterScene } from "./Trip";
@@ -191,9 +191,9 @@ function Backdrop({ pos }: BackdropProps) {
   );
 }
 
-export const PIBE: ChapterScene<PibeStop> = {
-  id: "pibe",
-  stops: PIBE_STOPS,
+export const APRENDIZ: ChapterScene<AprendizStop> = {
+  id: "aprendiz",
+  stops: APRENDIZ_STOPS,
   toys: { crt: Crt, billboard: Billboard, hundred: Hundred, keyboard: Keyboard, stage: Stage },
   sky: ["#1b1c5a", "#2a1f6b", "#3b2280", "#4d2688", "#6b2a86"],
   ground: ["#0f1036", "#0f1036", "#14123f", "#1b1246", "#230f45"],

@@ -8,7 +8,7 @@ Personal portfolio of Fernando Pérez, told as an illustrated story: one charact
 
 ## What it does
 
-- **Two doors**: the home page leads to work (`/laburo`) and life (`/vida`).
+- **Two doors**: the home page leads to work (`/trabajo`) and life (`/vida`).
 - **Work**: four chapters (kid, lead, nomad, dad) told as one scroll-driven walk with a toy at each stop. Between lead and nomad, the org chart flies off.
 - **Life**: a house with six rooms, each with something to play with: piano, workshop (personal projects), grill, sports, travel map with a drawing sheet, and nursery. The piano is silent until the visitor turns the sound on.
 - **Languages in the URL**: every page exists under `/es` and `/en`. [`proxy.ts`](proxy.ts) redirects URLs without a language, using the saved choice first and then the browser's preference. `/projects` redirects to the workshop.
@@ -38,7 +38,7 @@ Personal portfolio of Fernando Pérez, told as an illustrated story: one charact
 
 ```
 proxy.ts             Redirects to /es or /en
-app/[lang]/          Root layout and pages (home, laburo, vida)
+app/[lang]/          Root layout and pages (home, trabajo, vida)
 app/global-not-found.tsx   404 page, in both languages
 components/          Avatar, Home, TopBar, Analytics
 components/story/    Work story: shared engine (Trip), flying board (Flip), one file per chapter

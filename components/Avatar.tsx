@@ -40,7 +40,7 @@ const LOOKS: Record<Age, Look> = {
     hair: "#43291f", top: "#f4f1e6", topShade: "#d9d3bf", sleeve: "short",
     pants: "#c2452d", pantsShade: "#a13522", shorts: true, shoe: "#3a3f58", sole: "#f7b928",
   },
-  padre: {
+  experto: {
     hair: "#4a3229", top: "#2f9e8f", topShade: "#237e72", sleeve: "short",
     pants: "#e8d3a8", pantsShade: "#d1b985", shoe: "#ffffff", sole: "#9aa3b5",
   },
@@ -127,7 +127,7 @@ function Torso({ age, look }: { age: Age; look: Look }) {
           <path d="M104 146 C110 176 110 200 98 226" fill="none" stroke="#165c45" strokeWidth="9" />
         </g>
       )}
-      {age === "padre" && <path d="M114 142 L128 164 L144 146" fill="none" stroke="#fff" strokeWidth="6" />}
+      {age === "experto" && <path d="M114 142 L128 164 L144 146" fill="none" stroke="#fff" strokeWidth="6" />}
     </g>
   );
 }
@@ -149,7 +149,7 @@ function BabyCarrier() {
 }
 
 function Head({ age, look }: { age: Age; look: Look }) {
-  const bearded = age === "nomada" || age === "padre";
+  const bearded = age === "nomada" || age === "experto";
   return (
     <g className="rig-head">
       {age === "aprendiz" && <path d="M76 92 C70 120 78 142 94 144 L104 96 Z" fill="#2c1913" />}
@@ -169,7 +169,7 @@ function Head({ age, look }: { age: Age; look: Look }) {
           fill={look.hair}
         />
       )}
-      {age === "padre" && (
+      {age === "experto" && (
         <path d="M118 140 q-3 -8 0 -13 M130 143 q-1 -7 1 -11 M143 139 q2 -6 1 -10" stroke="#b9aaa0" strokeWidth="3.4" strokeLinecap="round" fill="none" />
       )}
 
@@ -206,7 +206,7 @@ function Head({ age, look }: { age: Age; look: Look }) {
           </g>
         </g>
       )}
-      {age === "padre" && (
+      {age === "experto" && (
         <g>
           <path d="M82 94 C74 54 94 34 126 34 C156 34 172 50 167 72 C158 60 150 58 140 58 C122 60 108 60 100 72 L97 92 C90 86 84 88 82 94 Z" fill={look.hair} />
           <path d="M87 82 q1 -14 8 -22 M95 80 q1 -9 5 -14" stroke="#b9aaa0" strokeWidth="3.4" strokeLinecap="round" fill="none" />
@@ -267,7 +267,7 @@ export default function Avatar({
         <Back age={age} />
         <Torso age={age} look={look} />
         <Head age={age} look={look} />
-        {age === "padre" && !solo && <BabyCarrier />}
+        {age === "experto" && !solo && <BabyCarrier />}
         <Arm look={look} side="near"><HandProp age={age} /></Arm>
       </g>
     </svg>

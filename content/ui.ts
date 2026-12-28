@@ -3,12 +3,13 @@ import type { Lang } from "./types";
 /** Every interface string. Stories and facts live in the other content files. */
 const es = {
   meta: {
-    home: { title: "Fernando Pérez: una persona, muchas vidas", description: "Software engineer con más de 20 años de productos, música, viajes y proyectos propios. Elige una puerta." },
+    home: { title: "Fernando Pérez: una persona, muchas vidas", description: "Ingeniero de software con más de 20 años de productos, música, viajes y proyectos propios. Elige una puerta." },
     work: { title: "Trabajo. Fernando Pérez", description: "La historia profesional de Fernando Pérez, contada como un viaje." },
     life: { title: "Vida. Fernando Pérez", description: "La casa de Fernando Pérez: piano, taller, parrilla, bicicleta, viajes y aprender a ser padre." },
-    summary: { title: "Resumen. Fernando Pérez", description: "La carrera de Fernando Pérez en una pantalla: experiencia, tecnologías, contacto y CV." },
+    summary: { title: "Tengo prisa. Fernando Pérez", description: "Fernando Pérez, ingeniero de software, en 10 segundos, 30 segundos o un minuto." },
+    contact: { title: "Contacto y CV. Fernando Pérez", description: "Escribe a Fernando Pérez o descarga su CV y sus cartas de presentación, en español e inglés." },
   },
-  nav: { hurry: "Tengo prisa", skip: "Saltar al contenido", quick: "Accesos rápidos", write: "Escríbeme", other: "English" },
+  nav: { hurry: "Tengo prisa", skip: "Saltar al contenido", quick: "Accesos rápidos", contact: "Contacto y CV", other: "English" },
   home: {
     title: ["Una persona,", "muchas vidas"],
     work: "Trabajo", life: "Vida",
@@ -16,8 +17,8 @@ const es = {
   },
   trip: {
     stops: "Paradas del viaje", hint: "Desplázate para caminar",
-    cards: { aprendiz: "Abrir el archivo", lider: "Ver el resumen", nomada: "Leer la postal", padre: "Leer la nota" },
-    close: "Cerrar", today: "hoy", back: "Volver a las puertas", write: "Escríbeme", cv: "Descargar el CV",
+    cards: { aprendiz: "Abrir el archivo", lider: "Ver el informe", nomada: "Leer la postal", experto: "Leer la nota" }, whole: "Ver toda la etapa", projects: "Proyectos de esta etapa",
+    close: "Cerrar", today: "hoy",
     prev: "Capítulo anterior", next: "Capítulo siguiente",
   },
   toys: {
@@ -39,7 +40,8 @@ const es = {
     gather: "Nadar juntos", scatter: "Dispersarse",
     add: "Agregar al carrito", buy: "Comprar", items: "En el carrito: ",
     run: "Ejecutar", output: "Buen viaje",
-    peek: "¿Dónde está?", boo: "¡Aquí está!",
+    cue: "Dar la entrada", hush: "Silencio", score: ["Código", "Pruebas", "Documentos", "Diseño"],
+    build: "Agregar una pieza", rebuild: "Volver a empezar", tower: ["Estándares", "Herramientas", "Servidor MCP", "Agentes"], towerDone: "Todos los equipos, sobre la misma base",
     help: "Llamar a los robots", mess: "Desordenar",
     belt: ["Idea", "Escribe", "Prueba", "Yo decido", "Listo"], beltActions: ["Pasarla al robot", "A probar", "A mis manos", "Aprobar", "Otra idea"],
     pour: "Servir un mate", poured: "Mates: ",
@@ -49,7 +51,7 @@ const es = {
     open: "Abrir", close: "Cerrar", today: "hoy", next: "Próximo capítulo: ",
   },
   flip: {
-    title: "Y un día le di la vuelta al tablero", line: "Lideraba equipos, agendas y hojas de cálculo. Extrañaba programar.", action: "Darle la vuelta",
+    title: "Y un día le di la vuelta al tablero", line: "Lideraba equipos, agendas y hojas de cálculo. Extrañaba programar.", action: "Darle la vuelta", next: "Seguir el viaje",
     boxes: ["Yo", "Agenda", "Presupuesto", "Reuniones", "KPIs", "Preventa", "Excel", "Más reuniones"],
   },
   life: {
@@ -81,11 +83,13 @@ const es = {
     crying: "Llora. ¿Qué será?", nope: "No era eso.", asleep: "Se durmió. No hagas ruido.",
   },
   summary: {
-    role: "Software Engineer, especialista en Android", now: "Hoy", today: "hoy",
-    route: "Recorrido", luggage: "Equipaje", contact: "Hablemos", write: "Escríbeme",
-    cvs: "CV en inglés (PDF)", cv: { short: ["Corto", "Una página"], full: ["Completo", "Toda la historia"], ats: ["Texto simple", "Para sistemas de selección"] },
-    languages: "Idiomas", spoken: "Español nativo, inglés profesional", studies: "Estudios", degree: "Ingeniería en sistemas",
-    story: "Tengo tiempo, quiero la historia",
+    title: "¿Cuánto tiempo tienes?", times: ["10 s", "30 s", "1 min"],
+    call: "Me llaman para...", road: "Así llegué hasta aquí",
+    cv: "Descargar mi CV", more: "Más formatos y cartas",
+  },
+  contact: {
+    title: "Hablemos", line: "Aquí termina el recorrido y quizá empieza otro. Pasa, que el mate está listo.",
+    write: "Escríbeme", docs: "Para llevar", other: "En inglés",
   },
   notFound: { title: "Página no encontrada", line: "Esta puerta no existe, pero hay otras.", back: "Volver al inicio" },
 };
@@ -97,9 +101,10 @@ const en: Ui = {
     home: { title: "Fernando Pérez: one person, many lives", description: "Software engineer with 20+ years of products, music, travel and side projects. Pick a door." },
     work: { title: "Work. Fernando Pérez", description: "Fernando Pérez's career, told as a journey." },
     life: { title: "Life. Fernando Pérez", description: "Fernando Pérez's house: piano, workshop, grill, bike, travel and learning to be a dad." },
-    summary: { title: "Summary. Fernando Pérez", description: "Fernando Pérez's career on one screen: experience, skills, contact and CV." },
+    summary: { title: "In a hurry. Fernando Pérez", description: "Fernando Pérez, software engineer, in 10 seconds, 30 seconds or a minute." },
+    contact: { title: "Contact and CV. Fernando Pérez", description: "Write to Fernando Pérez or get his CV and cover letters, in Spanish and English." },
   },
-  nav: { hurry: "In a hurry?", skip: "Skip to content", quick: "Quick links", write: "Email me", other: "Español" },
+  nav: { hurry: "In a hurry?", skip: "Skip to content", quick: "Quick links", contact: "Contact and CV", other: "Español" },
   home: {
     title: ["One person,", "many lives"],
     work: "Work", life: "Life",
@@ -107,8 +112,8 @@ const en: Ui = {
   },
   trip: {
     stops: "Trip stops", hint: "Scroll to walk",
-    cards: { aprendiz: "Open the file", lider: "See the summary", nomada: "Read the postcard", padre: "Read the note" },
-    close: "Close", today: "today", back: "Back to the doors", write: "Email me", cv: "Get my CV",
+    cards: { aprendiz: "Open the file", lider: "See the report", nomada: "Read the postcard", experto: "Read the note" }, whole: "See the whole stage", projects: "Projects in this stage",
+    close: "Close", today: "today",
     prev: "Previous chapter", next: "Next chapter",
   },
   toys: {
@@ -130,7 +135,8 @@ const en: Ui = {
     gather: "Swim together", scatter: "Scatter",
     add: "Add to cart", buy: "Buy", items: "In the cart: ",
     run: "Run", output: "Safe travels",
-    peek: "Where's the baby?", boo: "There you are!",
+    cue: "Cue the band", hush: "Silence", score: ["Code", "Tests", "Docs", "Design"],
+    build: "Add a piece", rebuild: "Start over", tower: ["Standards", "Tools", "MCP server", "Agents"], towerDone: "Every team, on the same base",
     help: "Call the robots", mess: "Mess it up",
     belt: ["Idea", "Writes", "Tests", "I decide", "Done"], beltActions: ["Hand it to the robot", "Test it", "Over to me", "Approve", "Another idea"],
     pour: "Pour a mate", poured: "Mates: ",
@@ -140,7 +146,7 @@ const en: Ui = {
     open: "Open", close: "Close", today: "today", next: "Next chapter: ",
   },
   flip: {
-    title: "And one day I flipped the board", line: "I was leading teams, calendars and spreadsheets. I missed coding.", action: "Flip the board",
+    title: "And one day I flipped the board", line: "I was leading teams, calendars and spreadsheets. I missed coding.", action: "Flip the board", next: "Keep going",
     boxes: ["Me", "Calendar", "Budget", "Meetings", "KPIs", "Presales", "Sheets", "More meetings"],
   },
   life: {
@@ -172,11 +178,13 @@ const en: Ui = {
     crying: "Crying. What could it be?", nope: "That wasn't it.", asleep: "Asleep. Not a sound.",
   },
   summary: {
-    role: "Software Engineer, Android specialist", now: "Now", today: "today",
-    route: "Route", luggage: "Luggage", contact: "Let's talk", write: "Email me",
-    cvs: "CV (PDF)", cv: { short: ["Short", "One page"], full: ["Full", "The whole story"], ats: ["Plain text", "For hiring systems"] },
-    languages: "Languages", spoken: "Native Spanish, professional English", studies: "Education", degree: "Computer Systems Engineering",
-    story: "I have time, show me the story",
+    title: "How long do you have?", times: ["10 s", "30 s", "1 min"],
+    call: "People call me to...", road: "How I got here",
+    cv: "Get my CV", more: "Other formats and letters",
+  },
+  contact: {
+    title: "Let's talk", line: "This is where the walk ends, and maybe where another one starts. Come in, the mate is ready.",
+    write: "Email me", docs: "Take one home", other: "In Spanish",
   },
   notFound: { title: "I got lost", line: "This door doesn't exist.", back: "Back to the start" },
 };

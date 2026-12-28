@@ -1,85 +1,66 @@
 "use client";
 
 import Link from "next/link";
-import { EXPERIENCE } from "@/content/experience";
-import { EDUCATION, ME } from "@/content/profile";
-import { SUMMARY_FACTS, SUMMARY_JOBS, SUMMARY_SKILLS } from "@/content/summary";
+import { useState } from "react";
+import { CHAPTERS } from "@/content/chapters";
+import { docUrl } from "@/content/documents";
+import { ME } from "@/content/profile";
+import { CALL_ME, PITCH, STAGES } from "@/content/summary";
 import { useLang, useUi } from "@/lib/client";
 import { href } from "@/lib/routes";
+import { track } from "@/lib/umami";
 import Avatar from "./Avatar";
 
-const CVS = ["short", "full", "ats"] as const;
+const TIMES = [10, 30, 60];
 
-/** "Apr 2025 — Present" becomes 2025 and nothing; the reader's word for today fills the gap. */
-const years = (period: string) => {
-  const [from, to] = period.match(/\d{4}/g) ?? [];
-  return { from, to };
-};
-
-/** Everything a recruiter needs, printed on one boarding pass. */
+/** You say how long you have; the page says only what fits in that time. */
 export default function Summary() {
   const lang = useLang();
-  const { summary } = useUi();
+  const { summary, contact } = useUi();
+  const [level, setLevel] = useState(1);
   return (
-    <main id="main" tabIndex={-1} className="hurry">
-      <div className="hurry__run" aria-hidden><Avatar age="padre" /></div>
-      <article className="ticket">
-        <header className="ticket__head">
-          <div>
-            <h1>{ME.name}</h1>
-            <p>{summary.role}</p>
-          </div>
-          <p className="ticket__now"><span>{summary.now}</span><b>REWE digital, Málaga</b></p>
-        </header>
-
-        <div className="ticket__main">
-          <ul className="ticket__facts">
-            {SUMMARY_FACTS.map((f) => <li key={f.text.en}><b>{f.big}</b><span>{f.text[lang]}</span></li>)}
-          </ul>
-
-          <h2>{summary.route}</h2>
-          <ol className="ticket__jobs">
-            {EXPERIENCE.map((job) => {
-              const { from, to } = years(job.period);
-              const { role, known } = SUMMARY_JOBS[job.id];
-              return (
-                <li key={job.id}>
-                  <span className="ticket__when">{from} - {to ?? summary.today}</span>
-                  <b>{job.company.replace(/ \(.*\)/, "")}{known && <i>{known}</i>}</b>
-                  <span>{role[lang]}</span>
-                </li>
-              );
-            })}
-          </ol>
-
-          <h2>{summary.luggage}</h2>
-          <ul className="ticket__skills">{SUMMARY_SKILLS.map((s) => <li key={s}>{s}</li>)}</ul>
+    <main id="main" tabIndex={-1} className="hurry" data-level={level}>
+      <div className="hurry__ask">
+        <h1>{summary.title}</h1>
+        <div className="hurry__times" role="group" aria-label={summary.title}>
+          {summary.times.map((label, i) => (
+            <button key={label} type="button" aria-pressed={level === i} onClick={() => { setLevel(i); track("toy", { toy: `hurry-${TIMES[i]}` }); }}>{label}</button>
+          ))}
         </div>
+        {/* The sand runs for as long as you said you had. */}
+        <div className="hurry__clock" aria-hidden><i key={level} style={{ animationDuration: `${TIMES[level]}s` }} /></div>
+      </div>
 
-        <div className="ticket__stub">
-          <h2>{summary.contact}</h2>
-          <a className="press" href={`mailto:${ME.email}`} data-umami-event="social-click" data-umami-event-network="email">{summary.write}</a>
-          <p className="ticket__links">
-            <a href={`https://www.${ME.linkedin}`} target="_blank" rel="noopener noreferrer" data-umami-event="social-click" data-umami-event-network="linkedin">LinkedIn</a>
-            <a href={`https://${ME.github}`} target="_blank" rel="noopener noreferrer" data-umami-event="social-click" data-umami-event-network="github">GitHub</a>
-          </p>
-          <h2>{summary.cvs}</h2>
-          <ul className="ticket__cvs">
-            {CVS.map((format) => (
-              <li key={format}>
-                <a href={`/cv/fernando-perez-${format}.pdf`} target="_blank" rel="noopener" data-umami-event="cv-download" data-umami-event-format={format}>
-                  <b>{summary.cv[format][0]}</b><span>{summary.cv[format][1]}</span>
-                </a>
-              </li>
+      <div className="hurry__run" aria-hidden><Avatar age="experto" solo /></div>
+
+      <div className="hurry__say">
+        <p className="hurry__pitch">{PITCH[lang]}</p>
+        <p className="hurry__go">
+          <a className="press" href={`mailto:${ME.email}`} data-umami-event="social-click" data-umami-event-network="email">{contact.write}</a>
+          <a className="hurry__link" href={docUrl("cv", lang)} target="_blank" rel="noopener" data-umami-event="cv-download" data-umami-event-format={`cv-${lang}`}>{summary.cv}</a>
+          <Link className="hurry__link" href={href(lang, "contact")}>{summary.more}</Link>
+        </p>
+
+        <section hidden={level < 1}>
+          <h2>{summary.call}</h2>
+          <ul className="hurry__cards">
+            {CALL_ME.map((c) => (
+              <li key={c.color} style={{ background: c.color }}><b>{c.title[lang]}</b><span>{c.proof[lang]}</span></li>
             ))}
           </ul>
-          <dl>
-            <dt>{summary.languages}</dt><dd>{summary.spoken}</dd>
-            <dt>{summary.studies}</dt><dd>{summary.degree}, UADE ({EDUCATION.period.replace(" — ", "-")})</dd>
-          </dl>
-          <Link className="ticket__story" href={href(lang, "work")}>{summary.story}</Link>
-        </div>
-      </article>
+        </section>
+
+        <section hidden={level < 2}>
+          <h2>{summary.road}</h2>
+          <ol className="hurry__stages">
+            {CHAPTERS.map((c) => (
+              <li key={c.id}>
+                <Link href={`${href(lang, "work")}#${c.id}`}><i>{c.from}</i><b>{c.name[lang]}</b><span>{STAGES[c.id][lang]}</span></Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
     </main>
   );
 }

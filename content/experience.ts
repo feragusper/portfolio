@@ -5,124 +5,102 @@ export type JobId =
   | "rewe" | "latch" | "thefork" | "intive" | "coorva"
   | "cardumen" | "mercadolibre" | "globallogic" | "teracode";
 
-/** One job. `summary` is for the site; role, period, location, bullets and tags also feed the CVs. */
+/** One job. Dates are MM/YYYY, the format hiring systems read best; no `to` means it is the current one. */
 export type Job = {
   id: JobId;
   chapter: ChapterId;
   company: string;
-  summary: Text;
-  role: string;
-  period: string;
-  location: string;
-  bullets: string[];
+  role: Text;
+  from: string;
+  to?: string;
+  location: Text;
+  bullets: Text[];
   tags: string[];
 };
 
-/** Newest first: the CV layouts depend on this order. */
+const BUENOS_AIRES = { es: "Buenos Aires, Argentina", en: "Buenos Aires, Argentina" };
+const REMOTE = { es: "España (remoto)", en: "Spain (remote)" };
+
+/** Newest first: the CVs depend on this order. */
 export const EXPERIENCE: Job[] = [
   {
     id: "rewe",
-    chapter: "padre",
+    chapter: "experto",
     company: "REWE digital",
-    summary: {
-      en: "Building Android features for REWE's grocery retail ecosystem. Clean Architecture (MVI), Jetpack Compose, REWE Design System. Part of the architecture group evaluating AI developer tools across all mobile teams: standards, custom MCP server, agentic workflows. Personal stack: Claude, Copilot, Codex, Lovable, Devin.",
-      es: "Construyendo features Android para el ecosistema minorista de REWE. MVI, Jetpack Compose, REWE Design System. Parte del grupo de arquitectura que evalúa herramientas de IA para todos los equipos mobile: estándares, servidor MCP propio, flujos agénticos. Stack personal: Claude, Copilot, Codex, Lovable, Devin.",
-    },
-    role: "Senior Android Engineer",
-    period: "Apr 2025 — Present",
-    location: "Málaga, Spain · Hybrid",
+    role: { es: "Ingeniero de software sénior", en: "Senior Software Engineer" },
+    from: "04/2025",
+    location: { es: "Málaga, España (híbrido)", en: "Málaga, Spain (hybrid)" },
     bullets: [
-      "Building internal tools and customer-facing Android solutions for one of Germany's largest grocery retail platforms.",
-      "Clean Architecture (MVI), Jetpack Compose, REWE Design System (RDS) integration.",
-      "Led technical investigations and architectural documentation for hardware integrations and legacy refactors.",
-      "Close collaboration with UX, Product, and Backend across multiple squads.",
+      { es: "Desarrollo herramientas internas y soluciones para clientes de una de las mayores cadenas de supermercados de Alemania.", en: "Build internal tools and customer-facing solutions for one of Germany's largest grocery retailers." },
+      { es: "Participo en el grupo de arquitectura que evalúa herramientas de IA para los equipos de desarrollo: estándares, servidor MCP propio y flujos de trabajo con agentes.", en: "Part of the architecture group evaluating AI tools for the development teams: standards, a custom MCP server and agentic workflows." },
+      { es: "Lideré investigaciones técnicas y documentación de arquitectura para integraciones de hardware y refactorización de sistemas heredados.", en: "Led technical investigations and architecture documentation for hardware integrations and legacy refactoring." },
+      { es: "Trabajo con diseño, producto y backend en varios equipos.", en: "Work with design, product and backend across several squads." },
     ],
-    tags: ["Kotlin", "Compose", "MVI", "Hilt", "Coroutines", "Flow", "GitLab CI/CD"],
+    tags: ["Kotlin", "Jetpack Compose", "MVI", "GitLab CI/CD", "MCP", "AI agents"],
   },
   {
     id: "latch",
     chapter: "nomada",
     company: "Latch",
-    summary: {
-      en: "Smart building and IoT platform. Intercoms, access control, building management. Used GitHub Copilot and LLMs throughout: code generation, ticket grooming, documentation, PR reviews.",
-      es: "Plataforma de acceso inteligente e IoT. Intercomunicadores, control de acceso, gestión de edificios. Usé GitHub Copilot y LLMs en todo: generación de código, grooming de tickets, documentación, revisión de PRs.",
-    },
-    role: "Senior Android Engineer (Contract)",
-    period: "Nov 2023 — Apr 2025",
-    location: "Spain · Remote",
+    role: { es: "Desarrollador Android sénior (contrato)", en: "Senior Android Engineer (Contract)" },
+    from: "11/2023", to: "04/2025",
+    location: REMOTE,
     bullets: [
-      "Smart building & IoT platform — intercom integrations, access control, residential and commercial building management.",
-      "Clean Architecture (MVI/VIPER), Jetpack Compose, Ktor, Coroutines, Flow.",
-      "Integrated testing (JUnit, Mockk, Turbine) and monitoring (Bugsnag, Datadog). Streamlined CI/CD with GitHub Actions, CircleCI, Bitrise.",
+      { es: "Plataforma de edificios inteligentes e IoT: intercomunicadores, control de acceso y gestión de edificios residenciales y comerciales.", en: "Smart building and IoT platform: intercoms, access control and management of residential and commercial buildings." },
+      { es: "Pruebas automatizadas, monitoreo con Bugsnag y Datadog, y CI/CD con GitHub Actions, CircleCI y Bitrise.", en: "Automated testing, monitoring with Bugsnag and Datadog, and CI/CD with GitHub Actions, CircleCI and Bitrise." },
+      { es: "Uso diario de GitHub Copilot y modelos de lenguaje para código, documentación y revisiones.", en: "Daily use of GitHub Copilot and language models for code, documentation and reviews." },
     ],
-    tags: ["Kotlin", "Compose", "Ktor", "MVI", "Coroutines", "Datadog"],
+    tags: ["Kotlin", "Jetpack Compose", "Ktor", "MVI", "Coroutines", "Datadog"],
   },
   {
     id: "thefork",
     chapter: "nomada",
     company: "TheFork (TripAdvisor)",
-    summary: {
-      en: "Two and a half years at TheFork. A/B testing at scale, GraphQL, Compose migration, Firebase. Started using GitHub Copilot and LLMs in the daily workflow: faster delivery, cleaner PRs, better backlog organization.",
-      es: "Dos años y medio en TheFork. A/B testing a escala, GraphQL, migración a Compose, Firebase. Empecé a usar GitHub Copilot y LLMs en el trabajo diario: más velocidad de entrega, PRs más claros, mejor organización del backlog.",
-    },
-    role: "Senior Android Engineer (Contract)",
-    period: "Sep 2021 — Feb 2024",
-    location: "Spain · Remote",
+    role: { es: "Desarrollador Android sénior (contrato)", en: "Senior Android Engineer (Contract)" },
+    from: "09/2021", to: "02/2024",
+    location: REMOTE,
     bullets: [
-      "2.5 years on one of Europe's largest restaurant reservation platforms.",
-      "A/B testing at scale with Firebase, Apollo GraphQL, Jetpack Compose migration, MVP & Clean Architecture.",
-      "CI/CD via GitHub Workflows and Jenkins. Automated testing with JUnit, Mockito, Spek.",
+      { es: "Dos años y medio en una de las mayores plataformas de reservas de restaurantes de Europa.", en: "Two and a half years on one of Europe's largest restaurant booking platforms." },
+      { es: "Pruebas A/B a escala con Firebase, GraphQL y migración de la interfaz a Jetpack Compose.", en: "A/B testing at scale with Firebase, GraphQL and migration of the interface to Jetpack Compose." },
+      { es: "CI/CD con GitHub Actions y Jenkins, y pruebas automatizadas.", en: "CI/CD with GitHub Actions and Jenkins, and automated testing." },
     ],
-    tags: ["Kotlin", "Compose", "Apollo GraphQL", "RxJava", "Firebase"],
+    tags: ["Kotlin", "Jetpack Compose", "GraphQL", "RxJava", "Firebase"],
   },
   {
     id: "intive",
     chapter: "nomada",
     company: "intive",
-    summary: {
-      en: "Built Nubi — a digital wallet for Argentine fintech. Biometric auth, transaction handling, real-time notifications, and secure financial UX for the local market.",
-      es: "Construí Nubi — una billetera digital para fintech argentina. Autenticación biométrica, manejo de transacciones, notificaciones en tiempo real y UX financiero seguro.",
-    },
-    role: "Senior Android Engineer (Contract)",
-    period: "Nov 2019 — Sep 2021",
-    location: "Argentina · Hybrid",
+    role: { es: "Desarrollador Android sénior (contrato)", en: "Senior Android Engineer (Contract)" },
+    from: "11/2019", to: "09/2021",
+    location: { es: "Argentina (híbrido)", en: "Argentina (hybrid)" },
     bullets: [
-      "Built Nubi, a digital wallet for Argentine fintech: biometric auth, transactions, real-time notifications.",
-      "MVVM + Clean Architecture, RxJava, Retrofit, Biometrics, Firebase (Crashlytics, Analytics, Remote Config).",
+      { es: "Desarrollé Nubi, una billetera digital argentina: autenticación biométrica, transacciones y notificaciones en tiempo real.", en: "Built Nubi, an Argentine digital wallet: biometric authentication, transactions and real-time notifications." },
     ],
-    tags: ["Kotlin", "MVVM", "Biometrics", "RxJava", "Firebase", "Facephi"],
+    tags: ["Kotlin", "MVVM", "Biometrics", "RxJava", "Firebase"],
   },
   {
     id: "coorva",
     chapter: "nomada",
     company: "Coorva",
-    summary: {
-      en: "Two major projects: Netflix-like streaming for Smithsonian Channel (CBS) across Android TV, Amazon Fire TV, phones, and tablets — and an AR collection explorer for the Cleveland Museum of Art.",
-      es: "Dos proyectos importantes: streaming tipo Netflix para Smithsonian Channel (CBS) en Android TV, Amazon Fire TV, teléfonos y tablets — y un explorador de colección con AR para el Cleveland Museum of Art.",
-    },
-    role: "Senior Android Engineer (Contract)",
-    period: "Sep 2018 — Sep 2021",
-    location: "Digital Nomad (Europe & Americas)",
+    role: { es: "Desarrollador Android sénior (contrato)", en: "Senior Android Engineer (Contract)" },
+    from: "09/2018", to: "09/2021",
+    location: { es: "Remoto (Europa y América)", en: "Remote (Europe and the Americas)" },
     bullets: [
-      "Smithsonian Channel (CBS): Netflix-like streaming across Android TV, Amazon Fire TV, phones, and tablets (ExoPlayer, Google/Amazon IAP).",
-      "Cleveland Museum of Art: AR collection explorer using Vuforia and visual recognition.",
+      { es: "Smithsonian Channel (CBS): streaming en Android TV, Amazon Fire TV, teléfonos y tablets, con compras integradas.", en: "Smithsonian Channel (CBS): streaming on Android TV, Amazon Fire TV, phones and tablets, with in-app purchases." },
+      { es: "Cleveland Museum of Art: explorador de la colección con realidad aumentada y reconocimiento visual.", en: "Cleveland Museum of Art: collection explorer with augmented reality and visual recognition." },
     ],
     tags: ["Kotlin", "ExoPlayer", "Android TV", "Vuforia", "MVVM"],
   },
   {
     id: "cardumen",
     chapter: "lider",
-    company: "Cardumen (Co-Founder)",
-    summary: {
-      en: "I co-founded Cardumen alongside a group of colleagues, betting on building our own software consultancy. We delivered web and Android products for clients across different industries, wearing every hat along the way — technical direction, client relationships, presales, hiring, and budgeting. It was a full-stack experience in the entrepreneurial sense: building a product company from scratch while staying hands-on with code.",
-      es: "Co-fundé Cardumen junto a un grupo de colegas, apostando a construir nuestra propia consultora de software. Entregamos productos web y Android para clientes de distintas industrias, ocupándonos de todo — dirección técnica, relaciones con clientes, preventa, contrataciones y presupuesto. Una experiencia integral en el sentido emprendedor: construir una empresa de software desde cero sin dejar de programar.",
-    },
-    role: "Co-Founder & Technical Lead",
-    period: "Apr 2016 — Apr 2019",
-    location: "Buenos Aires · Hybrid",
+    company: "Cardumen",
+    role: { es: "Cofundador y líder técnico", en: "Co-founder and Technical Lead" },
+    from: "04/2016", to: "04/2019",
+    location: BUENOS_AIRES,
     bullets: [
-      "Co-founded a software consultancy delivering web and Android products for multiple clients.",
-      "Wore every hat: technical direction, client relationships, presales, hiring, and budgeting.",
+      { es: "Cofundé una consultora de software con productos web y móviles para varios clientes.", en: "Co-founded a software consultancy delivering web and mobile products for several clients." },
+      { es: "Me ocupé de la dirección técnica, la relación con clientes, la preventa, las contrataciones y el presupuesto.", en: "Handled technical direction, client relationships, presales, hiring and budgeting." },
     ],
     tags: ["Java", "PHP", "Android SDK", "Laravel", "Symfony"],
   },
@@ -130,52 +108,40 @@ export const EXPERIENCE: Job[] = [
     id: "mercadolibre",
     chapter: "lider",
     company: "Mercado Libre",
-    summary: {
-      en: "Scrum Master leading the team maintaining View Item Page, Shopping Cart, and Home — three of the most critical modules of LatAm's largest marketplace, impacting millions of daily users.",
-      es: "Scrum Master liderando el equipo que mantiene Vista de Ítem, Carrito y Home — tres de los módulos más críticos del marketplace más grande de LatAm, impactando millones de usuarios diarios.",
-    },
-    role: "Mobile Project Leader",
-    period: "Oct 2017 — Sep 2018",
-    location: "Buenos Aires · On-site",
+    role: { es: "Líder de proyecto móvil", en: "Mobile Project Leader" },
+    from: "10/2017", to: "09/2018",
+    location: BUENOS_AIRES,
     bullets: [
-      "Scrum Master leading the team maintaining View Item Page, Shopping Cart, and Home — three critical modules of LatAm's largest marketplace.",
-      "Agile management, roadmap ownership, developer career plans, CircleCI CI/CD.",
+      { es: "Scrum Master del equipo a cargo de la página de producto, el carrito y el inicio, tres módulos críticos del mayor marketplace de Latinoamérica.", en: "Scrum Master of the team in charge of the product page, cart and home, three critical modules of Latin America's largest marketplace." },
+      { es: "Responsable del roadmap, las estimaciones y los planes de carrera del equipo.", en: "Owned the roadmap, estimates and career plans for the team." },
     ],
-    tags: ["Java", "Android SDK", "Node.js", "CircleCI", "Agile Leadership"],
+    tags: ["Java", "Android SDK", "Node.js", "CircleCI", "Scrum"],
   },
   {
     id: "globallogic",
     chapter: "lider",
     company: "GlobalLogic",
-    summary: {
-      en: "Multiple concurrent roles: Technical Leader on Gulfstream private jet apps (3 years, 20+ person team), Android Practice Leader managing PoCs and presales across LatAm, and Technical Manager for the entire region.",
-      es: "Múltiples roles simultáneos: Technical Leader en apps Android para jets privados Gulfstream (3 años, equipo de 20+), Android Practice Leader gestionando PoCs y preventa en LatAm, y Technical Manager para toda la región.",
-    },
-    role: "Android Technical Leader → Practice Leader → Technical Manager",
-    period: "Apr 2012 — Oct 2017",
-    location: "Buenos Aires",
+    role: { es: "Líder técnico, líder de práctica y gerente técnico", en: "Technical Leader, Practice Leader and Technical Manager" },
+    from: "04/2012", to: "10/2017",
+    location: BUENOS_AIRES,
     bullets: [
-      "Technical Leader on Gulfstream private jet Android apps (3 years, 20+ person team): cabin entertainment, ambiance, and system control.",
-      "Android Practice Leader: managed PoCs and presales across LatAm for 4.5 years.",
-      "Technical Manager: designed Career Plan / Skills Matrix for the entire LatAm region.",
+      { es: "Líder técnico durante tres años en un equipo de más de 20 personas: software para controlar la cabina de los jets privados Gulfstream.", en: "Technical leader for three years on a 20+ person team: software to control the cabin of Gulfstream private jets." },
+      { es: "Líder de la práctica Android en Latinoamérica: pruebas de concepto, preventa, selección y formación.", en: "Led the Android practice in Latin America: proofs of concept, presales, hiring and training." },
+      { es: "Diseñé el plan de carrera y la matriz de habilidades para toda la región.", en: "Designed the career plan and skills matrix for the whole region." },
     ],
-    tags: ["Java", "Android SDK", "RxJava", "Dagger 2", "Agile", "Recruiting"],
+    tags: ["Java", "Android SDK", "RxJava", "Dagger 2", "Agile"],
   },
   {
     id: "teracode",
     chapter: "aprendiz",
     company: "TeraCode",
-    summary: {
-      en: "Five years, nine projects. Started in PHP and Java, moved into Android early on. SwiftKey's first version was built here with a team of 3. Also did the Def Jam Rapstar portal on-site in NYC, and one of the first 100 apps published on Android.",
-      es: "Cinco años, nueve proyectos. Empecé en PHP y Java, entré a Android muy temprano. La primera versión de SwiftKey se construyó aquí con un equipo de 3. También hice el portal de Def Jam Rapstar on-site en Nueva York, y una de las primeras 100 apps de Android.",
-    },
-    role: "PHP Jr → Android Technical Leader",
-    period: "Apr 2007 — Apr 2012",
-    location: "Buenos Aires (+ 3 months NYC on-site)",
+    role: { es: "Desarrollador PHP y luego líder técnico Android", en: "PHP Developer, then Android Technical Leader" },
+    from: "04/2007", to: "04/2012",
+    location: BUENOS_AIRES,
     bullets: [
-      "Led development of SwiftKey first versions (team of 3) — later acquired by Microsoft.",
-      "Def Jam Rapstar social portal built on-site in NYC (Rockstar Games / 4mm).",
-      "Built one of the first 100 Android apps ever published. 9 projects across PHP, Java, and Android.",
+      { es: "Lideré un equipo de tres en las primeras versiones de SwiftKey para Android, comprada años después por Microsoft.", en: "Led a team of three on the first Android versions of SwiftKey, later acquired by Microsoft." },
+      { es: "Desarrollé el portal social de Def Jam Rapstar durante tres meses en Nueva York.", en: "Built the Def Jam Rapstar social portal during three months on site in New York." },
+      { es: "Nueve proyectos en PHP, Java y Android, entre ellos una de las primeras cien aplicaciones publicadas para Android.", en: "Nine projects in PHP, Java and Android, including one of the first hundred Android apps ever published." },
     ],
     tags: ["PHP", "Java", "Android SDK", "Symfony", "JNI"],
   },

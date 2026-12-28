@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ME } from "@/content/profile";
 import { useLang, useUi } from "@/lib/client";
 import { href } from "@/lib/routes";
 
@@ -17,8 +16,7 @@ export default function TopBar() {
       <Link href={href(lang, "home")} className="topbar__name">Fer Pérez</Link>
       <nav aria-label={nav.quick}>
         <Link href={href(lang, "summary")} className="topbar__hurry" aria-current={pathname === href(lang, "summary") ? "page" : undefined} data-umami-event="hurry">{nav.hurry}</Link>
-        <a className="topbar__extra" href="/cv/fernando-perez-short.pdf" target="_blank" rel="noopener" data-umami-event="cv-download" data-umami-event-format="short">CV</a>
-        <a className="topbar__extra" href={`mailto:${ME.email}`} data-umami-event="social-click" data-umami-event-network="email">{nav.write}</a>
+        <Link href={href(lang, "contact")} className="topbar__extra" aria-current={pathname === href(lang, "contact") ? "page" : undefined}>{nav.contact}</Link>
         <Link
           href={pathname.replace(/^\/(es|en)/, `/${other}`)}
           hrefLang={other} lang={other} scroll={false}

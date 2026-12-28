@@ -2,36 +2,10 @@
 
 import { motion, useTransform } from "framer-motion";
 import { useState } from "react";
-import { PADRE_STOPS, type PadreStop } from "@/content/stops-padre";
+import { EXPERTO_STOPS, type ExpertoStop } from "@/content/stops-experto";
 import { useUi } from "@/lib/client";
 import { play } from "./play";
 import { INK, type BackdropProps, type ChapterScene } from "./Trip";
-
-/* ── Peekaboo ─────────────────────────────────────────── */
-function Baby() {
-  const { toys } = useUi();
-  const [hidden, setHidden] = useState(false);
-  return (
-    <div className="toy baby" data-hidden={hidden}>
-      <svg viewBox="0 0 420 340" aria-hidden>
-        <path d="M110 340 L150 200 M310 340 L270 200 M130 280 h160" stroke="#7a4526" strokeWidth="14" strokeLinecap="round" />
-        <path d="M118 150 q92 -40 184 0 v90 h-184 z" fill="#f7b928" />
-        <g className="baby__body">
-          <path d="M156 236 q0 -62 54 -62 q54 0 54 62 z" fill="#c2452d" />
-          <circle cx="210" cy="112" r="66" fill="#f2c3a0" /><circle cx="146" cy="116" r="12" fill="#f2c3a0" /><circle cx="274" cy="116" r="12" fill="#f2c3a0" />
-          <path d="M150 88 q10 -46 60 -46 q50 0 60 46 q-30 -22 -60 -20 q-30 -2 -60 20 z" fill="#7a4e36" /><path d="M210 46 q-2 -22 18 -20" stroke="#7a4e36" strokeWidth="8" fill="none" strokeLinecap="round" />
-          <ellipse cx="172" cy="132" rx="12" ry="8" fill="#e5745a" opacity=".5" /><ellipse cx="248" cy="132" rx="12" ry="8" fill="#e5745a" opacity=".5" />
-          <path d="M180 114 q8 -12 16 0 M224 114 q8 -12 16 0" stroke="#2b1b1e" strokeWidth="6" fill="none" strokeLinecap="round" />
-          <path d="M188 134 h44 q-3 26 -22 26 q-19 0 -22 -26 z" fill="#8f2130" /><path d="M202 134 h8 v8 h-8 z" fill="#fff" />
-        </g>
-        <g className="baby__blanket"><path d="M126 34 q84 -26 168 0 q8 80 -4 158 q-12 -12 -26 0 q-14 -12 -28 0 q-14 -12 -28 0 q-14 -12 -28 0 q-14 -12 -28 0 q-12 -10 -22 0 q-12 -78 -4 -158 z" fill="#2f9e8f" /><g fill="#ffd23f"><circle cx="164" cy="80" r="9" /><circle cx="220" cy="64" r="9" /><circle cx="262" cy="104" r="9" /><circle cx="190" cy="126" r="9" /><circle cx="248" cy="158" r="9" /><circle cx="150" cy="156" r="9" /></g></g>
-        <rect x="94" y="222" width="232" height="22" rx="11" fill="#fff" />
-        <circle cx="134" cy="212" r="12" fill="#e5383b" /><rect x="276" y="198" width="24" height="24" rx="4" fill="#2747d9" />
-      </svg>
-      <button type="button" className="press" onClick={() => { setHidden(!hidden); play("baby"); }}>{hidden ? toys.boo : toys.peek}</button>
-    </div>
-  );
-}
 
 function Robot({ x, y, color, delay = 0, small = false }: { x: number; y: number; color: string; delay?: number; small?: boolean }) {
   return (
@@ -113,22 +87,65 @@ function Belt() {
   );
 }
 
-/* ── Mate by the sea ──────────────────────────────────── */
-function Mate() {
+/* ── The band ─────────────────────────────────────────── */
+const BAND = [
+  { x: 112, y: 148, color: "#ff7b3d" }, { x: 308, y: 148, color: "#6fe0c1" },
+  { x: 78, y: 300, color: "#5cc3f0" }, { x: 342, y: 300, color: "#ff5d73" },
+];
+const INSTRUMENTS = [
+  <g key="drum"><rect x="-26" y="-34" width="52" height="30" rx="5" fill="#ffd23f" /><path d="M-26 -30 l13 22 l13 -22 l13 22 l13 -22" stroke={INK} strokeWidth="4" fill="none" /></g>,
+  <g key="violin" transform="rotate(38)"><ellipse cx="0" cy="-10" rx="15" ry="20" fill="#8b4a24" /><rect x="-3" y="-62" width="6" height="44" fill={INK} /><path d="M-26 -18 h52" stroke="#fff" strokeWidth="4" /></g>,
+  <g key="keys"><rect x="-38" y="-30" width="76" height="24" rx="4" fill={INK} /><rect x="-33" y="-24" width="66" height="14" fill="#fff" /><path d="M-20 -24 v8 M-7 -24 v8 M6 -24 v8 M20 -24 v8" stroke={INK} strokeWidth="6" /></g>,
+  <g key="horn"><path d="M-34 -28 h44 l24 -18 v50 l-24 -18 h-44 z" fill="#ffd23f" /><path d="M-18 -28 v-9 M-6 -28 v-9 M6 -28 v-9" stroke={INK} strokeWidth="5" strokeLinecap="round" /></g>,
+];
+
+function Orchestra() {
   const { toys } = useUi();
-  const [cups, setCups] = useState(0);
+  const [on, setOn] = useState(false);
   return (
-    <div className="toy mate" data-on={cups > 0}>
-      <svg viewBox="0 0 420 330" aria-hidden>
-        <path d="M20 292 h380 M60 292 v38 M360 292 v38" stroke="#7a4526" strokeWidth="14" strokeLinecap="round" />
-        <g key={`t${cups}`} className="mate__thermos"><rect x="276" y="104" width="76" height="182" rx="16" fill="#e5383b" /><rect x="284" y="72" width="60" height="38" rx="8" fill={INK} /><path d="M284 92 l-20 -4" stroke={INK} strokeWidth="11" strokeLinecap="round" /><path d="M352 140 q30 4 30 42 q0 38 -30 42" fill="none" stroke={INK} strokeWidth="11" /><rect x="276" y="176" width="76" height="26" fill="#ffd23f" /></g>
-        {cups > 0 && <path key={`w${cups}`} className="mate__water" d="M206 92 v68" stroke="#5cc3f0" strokeWidth="8" strokeLinecap="round" />}
-        <path d="M188 162 L238 70 h24" fill="none" stroke="#aeb7c6" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M118 166 h108 q22 56 -14 104 q-10 16 -40 16 q-30 0 -40 -16 q-36 -48 -14 -104 z" fill="#8b4a24" /><rect x="112" y="154" width="120" height="20" rx="10" fill="#cfd6e4" /><ellipse cx="172" cy="156" rx="50" ry="9" fill="#7fa53a" />
-        <g className="mate__steam" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round"><path d="M146 132 q-12 -16 0 -32 q12 -16 0 -32" /><path d="M176 126 q-12 -16 0 -32 q12 -16 0 -32" /></g>
+    <div className="toy band" data-on={on}>
+      <svg viewBox="0 0 420 350" aria-hidden>
+        <path d="M22 150 h376 v26 h-376 z" fill="#c9643c" /><path d="M0 302 h420 v40 h-420 z" fill="#8b4a24" />
+        {BAND.map((r, i) => (
+          <g key={r.color}>
+            <Robot x={r.x} y={r.y} color={r.color} delay={i * -300} />
+            <g transform={`translate(${r.x} ${r.y})`}><g className="band__play" style={{ animationDelay: `${i * 90}ms` }}>{INSTRUMENTS[i]}</g></g>
+            <g className="band__note" style={{ animationDelay: `${i * 280}ms` }}><path d={`M${r.x + 34} ${r.y - 92} v-30 l18 -5 v30`} stroke={INK} strokeWidth="5" fill="none" /><circle cx={r.x + 29} cy={r.y - 91} r="7" fill={INK} /><circle cx={r.x + 47} cy={r.y - 96} r="7" fill={INK} /></g>
+            <text x={r.x} y={r.y + 19} textAnchor="middle" fontSize="16" fontWeight="800" fill="#fff">{toys.score[i]}</text>
+          </g>
+        ))}
+        {/* The stand with the score, where the conductor would be */}
+        <path d="M210 342 v-70 M184 342 h52" stroke={INK} strokeWidth="7" strokeLinecap="round" /><path d="M168 232 h84 l8 44 h-100 z" fill="#fff" /><path d="M180 246 h26 M178 258 h26 M214 246 h26 M216 258 h26" stroke={INK} strokeWidth="4" />
+        <path className="band__baton" d="M214 224 l34 -58" stroke="#fff6e0" strokeWidth="7" strokeLinecap="round" />
       </svg>
-      <p className="toy__tag" role="status">{cups > 0 && toys.poured + cups}</p>
-      <button type="button" className="press" onClick={() => { setCups(cups + 1); play("mate"); }}>{toys.pour}</button>
+      <button type="button" className="press" onClick={() => { setOn(!on); play("orchestra"); }}>{on ? toys.hush : toys.cue}</button>
+    </div>
+  );
+}
+
+/* ── A base for everyone, one piece at a time ─────────── */
+const PIECES = ["#e5383b", "#2747d9", "#ff7b3d", "#2f9e8f"];
+
+function Tower() {
+  const { toys } = useUi();
+  const [built, setBuilt] = useState(1);
+  const done = built === PIECES.length;
+  return (
+    <div className="toy tower">
+      <svg viewBox="0 0 420 372" aria-hidden>
+        {PIECES.slice(0, built).map((color, i) => (
+          <g key={color} transform={`translate(0 ${-i * 58})`}>
+            <g className="cart__item">
+              <rect x={30 + i * 12} y="284" width={360 - i * 24} height="56" rx="8" fill={color} />
+              <path d={`M${60 + i * 12} 284 v-9 h34 v9 M${326 - i * 12} 284 v-9 h34 v9`} fill={color} />
+              <text x="210" y="320" textAnchor="middle" fontSize="23" fontWeight="800" fill="#fff">{toys.tower[i]}</text>
+            </g>
+          </g>
+        ))}
+        {done && <g className="pop">{["#5cc3f0", "#ffd23f", "#6fe0c1", "#ff5d73"].map((c, i) => <Robot key={c} small x={102 + i * 72} y={104} color={c} delay={i * -250} />)}</g>}
+      </svg>
+      <p className="toy__tag" role="status">{done && toys.towerDone}</p>
+      <button type="button" className="press" onClick={() => { setBuilt(done ? 1 : built + 1); play("tower"); }}>{done ? toys.rebuild : toys.build}</button>
     </div>
   );
 }
@@ -158,10 +175,10 @@ function Backdrop({ pos }: BackdropProps) {
   );
 }
 
-export const PADRE: ChapterScene<PadreStop> = {
-  id: "padre",
-  stops: PADRE_STOPS,
-  toys: { baby: Baby, market: Market, robots: Belt, mate: Mate },
+export const EXPERTO: ChapterScene<ExpertoStop> = {
+  id: "experto",
+  stops: EXPERTO_STOPS,
+  toys: { orchestra: Orchestra, market: Market, robots: Belt, tower: Tower },
   sky: ["#a9e4ec", "#ffcf87", "#b9e0a5", "#ff9c6b"],
   ground: ["#f0bf6a", "#c9643c", "#e0a24a", "#a8553a"],
   text: [INK, INK, INK, INK],

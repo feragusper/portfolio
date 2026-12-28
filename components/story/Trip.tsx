@@ -4,15 +4,12 @@ import {
   motion, useInView, useMotionValueEvent, useScroll, useSpring, useTransform, useVelocity,
   type MotionValue,
 } from "framer-motion";
-import Link from "next/link";
 import { useEffect, useRef, useState, type ComponentType, type CSSProperties, type RefObject } from "react";
 import { CHAPTERS, getChapter, type ChapterId } from "@/content/chapters";
 import { EXPERIENCE } from "@/content/experience";
 import { getProduct } from "@/content/products";
-import { ME } from "@/content/profile";
 import type { Card, Stop } from "@/content/stop";
 import { useLang, useUi } from "@/lib/client";
-import { href } from "@/lib/routes";
 import { track } from "@/lib/umami";
 import Avatar from "../Avatar";
 
@@ -51,17 +48,20 @@ export const INK = "#14213d";
 export const CREAM = "#fff6e0";
 
 function describe({ source, when, tags }: Card, lang: "es" | "en") {
-  const from = "product" in source
-    ? getProduct(source.product)
+  const from = !source ? undefined
+    : "product" in source ? getProduct(source.product)
     : EXPERIENCE.find((j) => j.id === source.job)!;
   return {
-    period: when?.[lang] ?? from.period,
-    tags: tags ?? from.tags,
-    link: "link" in from ? from.link : undefined,
+    period: when?.[lang] ?? (from && ("period" in from ? from.period : `${from.from.slice(3)} - ${from.to?.slice(3)}`)),
+    tags: tags ?? from?.tags ?? [],
+    link: from && "link" in from ? from.link : undefined,
   };
 }
 
-function Postcard({ card, id, name, chapter }: { card: Card; id: string; name: string; chapter: ChapterId }) {
+type Project = { stop: Stop; go: () => void };
+
+/** With `projects`, the card is the overview of a whole stage and each project is a way in. */
+function Postcard({ card, id, name, chapter, projects }: { card: Card; id: string; name: string; chapter: ChapterId; projects?: Project[] }) {
   const lang = useLang();
   const { trip } = useUi();
   const ref = useRef<HTMLDialogElement>(null);
@@ -69,13 +69,26 @@ function Postcard({ card, id, name, chapter }: { card: Card; id: string; name: s
   return (
     <>
       <button type="button" className="card-open" onClick={() => ref.current?.showModal()} data-umami-event="postcard" data-umami-event-stop={id}>
-        {trip.cards[chapter]}
+        {projects ? trip.whole : trip.cards[chapter]}
       </button>
       <dialog ref={ref} className="postcard" aria-label={name} onClick={(e) => { if (e.target === e.currentTarget) ref.current?.close(); }}>
         <div className="postcard__in">
-          <p className="postcard__msg">{card.body[lang]}</p>
+          <div>
+            <p className="postcard__msg">{card.body[lang]}</p>
+            {projects && (
+              <ul className="postcard__projects" aria-label={trip.projects}>
+                {projects.map(({ stop, go }) => (
+                  <li key={stop.id}>
+                    <button type="button" onClick={() => { ref.current?.close(); go(); }}>
+                      <b>{stop.title?.[lang] ?? stop.label[lang]}</b><span>{stop.card?.role[lang]}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
           <div className="postcard__to">
-            <div className="postcard__stamp" aria-hidden><Avatar age={chapter} /></div>
+            <div className="postcard__stamp" aria-hidden><Avatar age={chapter} solo /></div>
             <h4>{name}</h4>
             <p>{card.role[lang]}</p>
             <p>{period}</p>
@@ -89,7 +102,7 @@ function Postcard({ card, id, name, chapter }: { card: Card; id: string; name: s
   );
 }
 
-function StopView({ scene, index, onEnter }: { scene: ChapterScene; index: number; onEnter?: () => void }) {
+function StopView({ scene, index, onEnter, onGo }: { scene: ChapterScene; index: number; onEnter?: () => void; onGo: (index: number) => void }) {
   const lang = useLang();
   const { trip } = useUi();
   const stop = scene.stops[index];
@@ -97,20 +110,21 @@ function StopView({ scene, index, onEnter }: { scene: ChapterScene; index: numbe
   const name = stop.title?.[lang] ?? chapter.name[lang];
   const Toy = scene.toys[stop.id];
   const Heading = index === 0 ? "h2" : "h3";
-  const theEnd = scene.id === "padre" && index === scene.stops.length - 1;
+  const projects = index === 0
+    ? scene.stops.flatMap((s, i) => (s.under ? [{ stop: s, go: () => onGo(i) }] : []))
+    : undefined;
   return (
     <section className={`stop stop--${stop.id}`} aria-label={name} onFocusCapture={onEnter}>
       <div className="stop__copy">
-        {index === 0 && <p className="stop__when">{`${chapter.from} - ${chapter.to ?? trip.today}`}</p>}
+        {index === 0 && <p className="stop__when">{`${chapter.tag[lang]}, ${chapter.from} - ${chapter.to ?? trip.today}`}</p>}
+        {stop.under && <p className="stop__when">{stop.under[lang]}</p>}
         <Heading className={index === 0 ? "stop__title stop__title--big" : "stop__title"}>{name}</Heading>
         <p>{stop.line[lang]}</p>
-        {stop.card && <Postcard card={stop.card} id={stop.id} name={index === 0 ? stop.label[lang] : name} chapter={scene.id} />}
-        {theEnd && (
-          <div className="stop__end">
-            <a className="card-open" href={`mailto:${ME.email}`} data-umami-event="social-click" data-umami-event-network="email">{trip.write}</a>
-            <a className="card-open" href="/cv/fernando-perez-full.pdf" target="_blank" rel="noopener" data-umami-event="cv-download" data-umami-event-format="full">{trip.cv}</a>
-            <Link className="card-open" href={href(lang, "home")}>{trip.back}</Link>
-          </div>
+        {stop.card && <Postcard card={stop.card} id={stop.id} name={index === 0 ? stop.label[lang] : name} chapter={scene.id} projects={projects} />}
+        {projects && (
+          <ul className="stop__projects" aria-label={trip.projects}>
+            {projects.map(({ stop: s, go }) => <li key={s.id}><button type="button" onClick={go}>{s.label[lang]}</button></li>)}
+          </ul>
         )}
       </div>
       <div className="stop__toy"><Toy /></div>
@@ -123,18 +137,18 @@ export function CalmTrip({ scene }: { scene: ChapterScene }) {
   return (
     <div id={scene.id} data-chapter={scene.id} className="calm">
       {scene.stops.map((s, i) => (
-        <div key={s.id} data-section={`${scene.id}-${s.id}`} className="calm__scene" style={{ background: scene.sky[i], color: scene.text[i], "--ground": scene.ground[i] } as CSSProperties}>
-          <StopView scene={scene} index={i} />
+        <div key={s.id} id={`${scene.id}-${s.id}`} data-section={`${scene.id}-${s.id}`} className="calm__scene" style={{ background: scene.sky[i], color: scene.text[i], "--ground": scene.ground[i] } as CSSProperties}>
+          <StopView scene={scene} index={i} onGo={(n) => document.getElementById(`${scene.id}-${scene.stops[n].id}`)?.scrollIntoView()} />
         </div>
       ))}
     </div>
   );
 }
 
-/** The lead chapter ends at the flying board, not directly at the nomad chapter. */
+/** The lead chapter ends at the flying board, and the last one at the contact section. */
 function neighbours(id: ChapterId) {
   const i = CHAPTERS.findIndex((c) => c.id === id);
-  return { prev: CHAPTERS[i - 1]?.id, next: id === "lider" ? "tablero" : CHAPTERS[i + 1]?.id };
+  return { prev: CHAPTERS[i - 1]?.id, next: id === "lider" ? "tablero" : CHAPTERS[i + 1]?.id ?? "contacto" };
 }
 
 export default function Trip({ scene }: { scene: ChapterScene }) {
@@ -143,6 +157,8 @@ export default function Trip({ scene }: { scene: ChapterScene }) {
   const last = count - 1;
   const first = id === CHAPTERS[0].id;
   const { prev, next } = neighbours(id);
+  // The contact section follows in normal flow, so the last chapter needs no tail.
+  const tail = next === "contacto" ? 0 : TAIL_VH;
 
   const lang = useLang();
   const { trip: copy } = useUi();
@@ -204,10 +220,18 @@ export default function Trip({ scene }: { scene: ChapterScene }) {
     if (i !== active || !pinned) goTo(i);
   };
 
+  // The stage is one point; its projects hang from it as smaller ones.
+  const subs = stops.flatMap((s, i) => (s.under ? [i] : []));
+  const dot = (i: number) => (
+    <button key={stops[i].id} type="button" aria-current={active === i ? "step" : undefined} onClick={() => goTo(i)}>
+      <i aria-hidden /><span>{i === 0 ? getChapter(id).name[lang] : stops[i].label[lang]}</span>
+    </button>
+  );
+
   return (
     <section
       ref={section} id={id} data-chapter={id} data-live={live} className="trip"
-      style={{ height: `${count * STOP_VH + (next ? TAIL_VH : 0)}vh`, marginTop: first ? 0 : `-${TAIL_VH}vh` }}
+      style={{ height: `${count * STOP_VH + tail}vh`, marginTop: first ? 0 : `-${TAIL_VH}vh` }}
     >
       <div ref={walk} className="trip__walk" style={{ height: `${count * STOP_VH}vh` }} aria-hidden />
       <motion.div className="trip__view" style={{ backgroundColor: sky, color: text, ...iris, "--ground": ground } as never}>
@@ -216,21 +240,19 @@ export default function Trip({ scene }: { scene: ChapterScene }) {
 
         <motion.div className="trip__world" style={{ x: worldX, width: `${count * 100}%` }}>
           <div className="trip__road" aria-hidden />
-          {stops.map((s, i) => <StopView key={s.id} scene={scene} index={i} onEnter={() => enter(i)} />)}
+          {stops.map((s, i) => <StopView key={s.id} scene={scene} index={i} onEnter={() => enter(i)} onGo={goTo} />)}
         </motion.div>
 
         <motion.div className="trip__avatar" style={{ "--step": step, scaleX: facing } as never} aria-hidden>
-          <Avatar age={id} />
+          <Avatar age={id} solo />
         </motion.div>
 
         <nav className="route" aria-label={`${copy.stops}: ${getChapter(id).name[lang]}`}>
           {prev && <a href={`#${prev}`} aria-label={copy.prev}><Arrow back /></a>}
-          {stops.map((s, i) => (
-            <button key={s.id} type="button" aria-current={active === i ? "step" : undefined} onClick={() => goTo(i)}>
-              <i aria-hidden /><span>{s.label[lang]}</span>
-            </button>
-          ))}
-          {next && <a href={`#${next}`} aria-label={copy.next}><Arrow /></a>}
+          {dot(0)}
+          <span className="route__subs" style={{ flexGrow: subs.length }}>{subs.map(dot)}</span>
+          {stops.map((s, i) => (i > 0 && !s.under ? dot(i) : null))}
+          <a href={`#${next}`} aria-label={copy.next}><Arrow /></a>
         </nav>
         {first && <p className="trip__hint" data-on={active === 0} aria-hidden>{copy.hint}</p>}
       </motion.div>

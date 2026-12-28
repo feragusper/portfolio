@@ -45,13 +45,13 @@ function Share({ lang }: { lang: Lang }) {
       ))}
       <div style={{ position: "absolute", top: 40, left: 48, right: 48, background: "#fff6e0", borderRadius: 18, padding: "20px 32px 22px" }}>
         <h1 style={{ fontSize: 58, whiteSpace: "nowrap" }}>{one} {many}</h1>
-        <p style={{ fontSize: 28, fontWeight: 700, marginTop: 8 }}>{ME.name}, {ME.title}</p>
+        <p style={{ fontSize: 28, fontWeight: 700, marginTop: 8 }}>{ME.name}, {ME.title[lang]}</p>
       </div>
     </div>
   );
 }
 
-const head = <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#ffd23f" /><g transform="translate(-20 -6) scale(.42)"><AvatarHead age="padre" /></g></svg>;
+const head = <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#ffd23f" /><g transform="translate(-20 -6) scale(.42)"><AvatarHead age="experto" /></g></svg>;
 
 mkdirSync(path.join(ROOT, "public/share"), { recursive: true });
 for (const lang of LANGS) shoot(lang, <Share lang={lang} />, 1200, 630, path.join(ROOT, `public/share/${lang}.png`));

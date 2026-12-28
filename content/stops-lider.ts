@@ -7,8 +7,8 @@ export const LIDER_STOPS: Stop<LiderStop>[] = [
     id: "team",
     label: { es: "GlobalLogic", en: "GlobalLogic" },
     line: {
-      es: "GlobalLogic. Empecé con proyectos pequeños y terminé liderando un área entera.",
-      en: "GlobalLogic. I started with small projects and ended up leading a whole area.",
+      es: "Empecé con proyectos pequeños en GlobalLogic y terminé al frente de un área entera.",
+      en: "I started with small projects at GlobalLogic and ended up leading a whole area.",
     },
     card: {
       source: { job: "globallogic" },
@@ -22,6 +22,7 @@ export const LIDER_STOPS: Stop<LiderStop>[] = [
   },
   {
     id: "vault",
+    under: { es: "Con GlobalLogic", en: "With GlobalLogic" },
     label: { es: "Acronis", en: "Acronis" },
     title: { es: "Acronis", en: "Acronis" },
     line: {
@@ -39,6 +40,7 @@ export const LIDER_STOPS: Stop<LiderStop>[] = [
   },
   {
     id: "cabin",
+    under: { es: "Con GlobalLogic", en: "With GlobalLogic" },
     label: { es: "Gulfstream", en: "Gulfstream" },
     title: { es: "Gulfstream", en: "Gulfstream" },
     line: {
@@ -56,6 +58,7 @@ export const LIDER_STOPS: Stop<LiderStop>[] = [
   },
   {
     id: "shoal",
+    under: { es: "Mi propia empresa", en: "My own company" },
     label: { es: "Cardumen", en: "Cardumen" },
     title: { es: "Cardumen", en: "Cardumen" },
     line: {
@@ -73,6 +76,7 @@ export const LIDER_STOPS: Stop<LiderStop>[] = [
   },
   {
     id: "cart",
+    under: { es: "En Mercado Libre", en: "At Mercado Libre" },
     label: { es: "Mercado Libre", en: "Mercado Libre" },
     title: { es: "Mercado Libre", en: "Mercado Libre" },
     line: {
@@ -81,7 +85,7 @@ export const LIDER_STOPS: Stop<LiderStop>[] = [
     },
     card: {
       source: { product: "mercadolibre" },
-      role: { es: "Líder de proyecto mobile", en: "Mobile project leader" },
+      role: { es: "Líder de proyecto móvil", en: "Mobile project leader" },
       body: {
         es: "Lideré el equipo mobile de tres módulos que usan millones de personas: hoja de ruta, estimaciones y planes de carrera.",
         en: "I led the mobile team behind three modules used by millions: roadmap, estimates and career plans.",

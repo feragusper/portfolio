@@ -8,12 +8,13 @@ Personal portfolio of Fernando Pérez, told as an illustrated story: one charact
 
 ## What it does
 
-- **Two doors**: the home page leads to work (`/trabajo`) and life (`/vida`).
-- **Work**: four chapters (apprentice, lead, nomad, dad) told as one scroll-driven walk with a toy at each stop. Between lead and nomad, the org chart flies off.
+- **Two doors**: the home page leads to work (`/trabajo`) and life (`/vida`), with an envelope that goes straight to contact.
+- **Work**: four stages (learn, lead, explore, orchestrate) told as one scroll-driven walk with a toy at each stop. The first stop of a stage sums it up and its projects hang from it as smaller stops. Between lead and explore, one press flips the org chart and carries on into the next stage.
 - **Life**: a house with six rooms, each with something to play with: piano, workshop (personal projects), grill, sports, travel map with a drawing sheet, and nursery. The piano is silent until the visitor turns the sound on.
-- **In a hurry** (`/resumen`): the whole career on one screen, as a boarding pass, with contact links and the three CVs.
+- **In a hurry** (`/resumen`): the visitor says how long they have (10 s, 30 s or 1 min) and gets only what fits.
+- **Contact** (`/contacto`): email, links, two CVs (illustrated and ATS) and two cover letters, each in Spanish and English. It is also the last scene of the work story.
 - **Languages in the URL**: every page exists under `/es` and `/en`. [`proxy.ts`](proxy.ts) redirects URLs without a language, using the saved choice first and then the browser's preference. `/projects` redirects to the workshop.
-- **One content source**: [`content/`](content) feeds both the site and the CVs.
+- **One content source**: [`content/`](content) feeds the site, the CVs and the cover letters.
 - **Reduced motion**: visitors who ask for less motion get the same stops stacked, without the moving world.
 
 ---
@@ -27,7 +28,7 @@ Personal portfolio of Fernando Pérez, told as an illustrated story: one charact
 | Language | [TypeScript 5](https://www.typescriptlang.org) |
 | Styling | [Tailwind CSS 4](https://tailwindcss.com) (via `@tailwindcss/postcss`) |
 | Animation | [Framer Motion](https://www.framer.com/motion/) |
-| PDF generation | [@react-pdf/renderer](https://react-pdf.org) |
+| PDF generation | Headless Google Chrome |
 | Linting | ESLint 9 + `eslint-config-next` |
 | Hosting | [Vercel](https://vercel.com) |
 
@@ -39,16 +40,16 @@ Personal portfolio of Fernando Pérez, told as an illustrated story: one charact
 
 ```
 proxy.ts             Redirects to /es or /en
-app/[lang]/          Root layout and pages (home, trabajo, vida, resumen)
+app/[lang]/          Root layout and pages (home, trabajo, vida, resumen, contacto)
 app/global-not-found.tsx   404 page, in both languages
-components/          Avatar, Home, Summary, TopBar, Analytics
+components/          Avatar, Home, Summary, Contact, Documents, Mate, TopBar, Analytics
 components/story/    Work story: shared engine (Trip), flying board (Flip), one file per chapter
 components/life/     The house (Life), shared room (Room), one file per room, piano sound (music)
-content/             Profile, experience, products, projects, skills, stories, UI copy
+content/             Profile, experience, documents (letters), products, projects, skills, stories, UI copy
 lib/                 Language and motion hooks, routes and metadata, fonts, Umami
-scripts/             generate-cv.tsx builds the PDF CVs from content/
+scripts/             generate-cv.tsx prints the CVs and cover letters from content/
                      generate-share.tsx draws the share images and icons with the avatar
-public/cv/           Output PDFs (full / short / ATS)
+public/cv/           Output PDFs, `fernando-perez-{cv,cv-ats,letter-engineer,letter-lead}-{es,en}.pdf`
 public/share/        Output share images, one per language
 ```
 
@@ -73,7 +74,7 @@ Open http://localhost:3000.
 | `npm run build` | Production build |
 | `npm run start` | Serve the production build |
 | `npm run lint` | Run ESLint |
-| `npm run generate-cv` | Regenerate the PDF CVs into `public/cv/` |
+| `npm run generate-cv` | Regenerate the CVs and cover letters into `public/cv/` (needs Google Chrome and a network connection for the fonts) |
 | `npm run generate-share` | Redraw share images and icons (needs Google Chrome and a network connection for the fonts) |
 
 ---

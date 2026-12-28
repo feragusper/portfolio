@@ -41,8 +41,8 @@ function LifeRoom() {
 
 export default function Home() {
   const lang = useLang();
-  const { home } = useUi();
-  const [age, setAge] = useState<ChapterId>("padre");
+  const { home, nav } = useUi();
+  const [age, setAge] = useState<ChapterId>("experto");
   const [near, setNear] = useState<Side>(null);
   const stage = useRef<HTMLElement>(null);
 
@@ -75,6 +75,11 @@ export default function Home() {
       <Link href={href(lang, "life")} className="door door--life" data-umami-event="door" data-umami-event-door="life" {...approach("life")}>
         <span className="door__room"><LifeRoom /></span>
         <span className="door__leaf"><b>{home.life}</b><i aria-hidden /></span>
+      </Link>
+
+      <Link href={href(lang, "contact")} className="home__letter" data-umami-event="door" data-umami-event-door="contact">
+        <svg viewBox="0 0 60 42" aria-hidden><rect width="60" height="42" rx="5" fill="#fff" /><path d="M2 3 L30 25 L58 3" fill="none" stroke="#14213d" strokeWidth="4" strokeLinejoin="round" /><circle cx="30" cy="25" r="7" fill="#e5383b" /></svg>
+        <span>{nav.contact}</span>
       </Link>
 
       <div className="home__floor" aria-hidden />

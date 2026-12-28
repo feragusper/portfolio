@@ -38,7 +38,7 @@ export default function Room({ id, wall, floor, dark = false, extra, children }:
 }
 
 /** The avatar inside an SVG scene, placed by its top left corner and height. */
-export function Fer({ x, y, h, age = "padre", solo = true }: { x: number; y: number; h: number; age?: Age; solo?: boolean }) {
+export function Fer({ x, y, h, age = "experto", solo = true }: { x: number; y: number; h: number; age?: Age; solo?: boolean }) {
   return (
     <svg x={x} y={y} width={(h * 190) / 388} height={h} viewBox="0 0 190 388" overflow="visible">
       <Avatar age={age} solo={solo} />

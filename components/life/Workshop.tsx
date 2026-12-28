@@ -37,7 +37,7 @@ export default function Workshop() {
       }
     >
       <div className="pegs">
-        <div className="pegs__fer" aria-hidden><Avatar age="padre" solo /></div>
+        <div className="pegs__fer" aria-hidden><Avatar age="experto" solo /></div>
         <div className="pegs__board" role="group" aria-label={life.tools}>
           {PROJECTS.map((p, i) => (
             <button key={p.name} type="button" aria-pressed={picked === i} onClick={() => { setPicked(i); play("workshop"); }}>

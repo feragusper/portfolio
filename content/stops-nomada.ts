@@ -11,9 +11,19 @@ export const NOMADA_STOPS: Stop<NomadaStop>[] = [
       es: "Extrañaba el código. Me quedé con la laptop, una mochila y proyectos por el mundo.",
       en: "I missed the code. I kept the laptop, a backpack and projects around the world.",
     },
+    card: {
+      when: { es: "2018 - 2025", en: "2018 - 2025" },
+      role: { es: "Ingeniero independiente", en: "Independent engineer" },
+      tags: ["Kotlin", "GraphQL", "Jetpack Compose", "CI/CD"],
+      body: {
+        es: "Siete años de contratos, casi siempre en remoto, con equipos de Estados Unidos, Argentina y Europa.",
+        en: "Seven years of contracts, nearly always remote, with teams in the United States, Argentina and Europe.",
+      },
+    },
   },
   {
     id: "tv",
+    under: { es: "Con Coorva", en: "With Coorva" },
     label: { es: "CBS", en: "CBS" },
     title: { es: "Smithsonian Channel", en: "Smithsonian Channel" },
     line: {
@@ -31,6 +41,7 @@ export const NOMADA_STOPS: Stop<NomadaStop>[] = [
   },
   {
     id: "wallet",
+    under: { es: "Con intive", en: "With intive" },
     label: { es: "Nubi", en: "Nubi" },
     title: { es: "Nubi", en: "Nubi" },
     line: {
@@ -48,6 +59,7 @@ export const NOMADA_STOPS: Stop<NomadaStop>[] = [
   },
   {
     id: "table",
+    under: { es: "Contrato en remoto", en: "Remote contract" },
     label: { es: "TheFork", en: "TheFork" },
     title: { es: "TheFork", en: "TheFork" },
     line: {
@@ -65,6 +77,7 @@ export const NOMADA_STOPS: Stop<NomadaStop>[] = [
   },
   {
     id: "door",
+    under: { es: "Contrato en remoto", en: "Remote contract" },
     label: { es: "Door", en: "Door" },
     title: { es: "Door (Latch)", en: "Door (Latch)" },
     line: {

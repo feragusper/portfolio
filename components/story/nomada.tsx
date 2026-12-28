@@ -166,7 +166,7 @@ function Malaga() {
         <path d="M60 340 v-120" stroke="#7a4526" strokeWidth="9" /><path d="M10 206 h96 l18 20 l-18 20 h-96 z" fill="#ffd23f" />
         <text x="61" y="232" textAnchor="middle" fontSize="17" fill="#14213d" className="sign-text">MÁLAGA</text>
       </svg>
-      <a href="#padre" className="malaga__next">{toys.next + getChapter("padre").name[lang]}</a>
+      <a href="#experto" className="malaga__next">{toys.next + getChapter("experto").name[lang]}</a>
     </div>
   );
 }

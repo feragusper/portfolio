@@ -123,7 +123,7 @@ function Bike() {
       <g className="ride__leg"><path d="M262 250 L334 304 L310 384" fill="none" stroke="#e8d3a8" strokeWidth="30" strokeLinecap="round" strokeLinejoin="round" /><path d="M306 388 h34" stroke="#fff" strokeWidth="17" strokeLinecap="round" /></g>
       <path d="M262 246 L314 150" stroke="#2f9e8f" strokeWidth="62" strokeLinecap="round" />
       <path d="M318 158 L350 214 L402 242" fill="none" stroke="#e9b18a" strokeWidth="21" strokeLinecap="round" strokeLinejoin="round" /><path d="M318 158 L336 190" stroke="#237e72" strokeWidth="28" strokeLinecap="round" />
-      <g transform="translate(212 -14)"><AvatarHead age="padre" /><path d="M76 66 q4 -50 54 -50 q48 2 48 48 q-50 -14 -102 2 z" fill="#ffd23f" stroke="#14213d" strokeWidth="5" /><path d="M108 24 l8 26 M134 20 l4 28" stroke="#14213d" strokeWidth="6" strokeLinecap="round" /></g>
+      <g transform="translate(212 -14)"><AvatarHead age="experto" /><path d="M76 66 q4 -50 54 -50 q48 2 48 48 q-50 -14 -102 2 z" fill="#ffd23f" stroke="#14213d" strokeWidth="5" /><path d="M108 24 l8 26 M134 20 l4 28" stroke="#14213d" strokeWidth="6" strokeLinecap="round" /></g>
     </g>
   );
 }

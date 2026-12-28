@@ -11,6 +11,7 @@ import "../globals.css";
 import "../chapters.css";
 import "../life.css";
 import "../summary.css";
+import "../contact.css";
 
 export const metadata: Metadata = { metadataBase: new URL(SITE_URL) };
 

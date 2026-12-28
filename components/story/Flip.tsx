@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { animate, motion, useInView, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { useCalm, useUi } from "@/lib/client";
 import { track } from "@/lib/umami";
@@ -35,6 +35,7 @@ function Box({ box, label, index, p }: { box: (typeof BOXES)[number]; label: str
   );
 }
 
+/** `onFlip` plays the rest of the scene and walks into the next chapter. */
 function Scene({ p, onFlip }: { p: MotionValue<number>; onFlip?: () => void }) {
   const { flip } = useUi();
   const lines = useTransform(p, [0.17, 0.22], [1, 0]);
@@ -43,6 +44,8 @@ function Scene({ p, onFlip }: { p: MotionValue<number>; onFlip?: () => void }) {
   const copy = useTransform(p, [0.42, 0.55], [1, 0]);
   const button = useTransform(p, [0.12, 0.2], [1, 0]);
   const shown = useTransform(button, (v) => (v > 0 ? "visible" : "hidden"));
+  const onward = useTransform(p, [0.72, 0.8], [0, 1]);
+  const onwardShown = useTransform(onward, (v) => (v > 0 ? "visible" : "hidden"));
   // The avatar jumps, turns edge-on, and lands as the nomad.
   const jump = useTransform(p, [0.18, 0.26, 0.5, 0.62, 0.74], ["0svh", "-4svh", "0svh", "-16svh", "0svh"]);
   const turn = useTransform(p, [0.54, 0.62, 0.7], [1, 0, 1]);
@@ -73,6 +76,12 @@ function Scene({ p, onFlip }: { p: MotionValue<number>; onFlip?: () => void }) {
       {onFlip && (
         <motion.div className="flip__action" style={{ opacity: button, visibility: shown }}>
           <button type="button" className="press" onClick={onFlip}>{flip.action}</button>
+        </motion.div>
+      )}
+      {/* For whoever scrolled here by hand, or stopped the ride. */}
+      {onFlip && (
+        <motion.div className="flip__action" style={{ opacity: onward, visibility: onwardShown }}>
+          <button type="button" className="press" onClick={onFlip}>{flip.next}</button>
         </motion.div>
       )}
     </>
@@ -111,11 +120,27 @@ function MovingFlip({ from, to }: { from: { sky: string; ground: string }; to: {
     track("section-view", { section: "tablero" });
   }, [live]);
 
+  // One press flips the board and carries on into the next chapter. Any scroll of the visitor's takes over.
+  const ride = useRef<{ stop: () => void } | null>(null);
+  useEffect(() => {
+    const letGo = () => ride.current?.stop();
+    const events = ["wheel", "touchstart", "keydown"] as const;
+    events.forEach((e) => window.addEventListener(e, letGo, { passive: true }));
+    return () => { letGo(); events.forEach((e) => window.removeEventListener(e, letGo)); };
+  }, []);
+
   const flip = () => {
-    const el = run.current;
-    if (!el) return;
+    const next = document.getElementById("nomada");
+    if (!next) return;
     track("toy", { toy: "tablero" });
-    window.scrollTo({ top: el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight, behavior: "smooth" });
+    const from = window.scrollY;
+    const to = next.getBoundingClientRect().top + from;
+    ride.current?.stop();
+    ride.current = animate(from, to, {
+      duration: Math.max(1.2, ((to - from) / window.innerHeight) * 1.5),
+      ease: [0.3, 0, 0.5, 1],
+      onUpdate: (top) => window.scrollTo({ top, behavior: "instant" }),
+    });
   };
 
   return (

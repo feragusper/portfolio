@@ -51,7 +51,7 @@ export default function Life() {
           <h1 id="casa-title">{life.title}</h1>
           <p>{life.intro}</p>
         </div>
-        <div className="house__avatar" aria-hidden><Avatar age="padre" /></div>
+        <div className="house__avatar" aria-hidden><Avatar age="experto" /></div>
         <nav className="house__front" aria-label={life.house}>
           <svg viewBox="0 0 400 100" aria-hidden><path d="M310 60 v-52 h34 v70 z" fill="#7a3b2e" /><path d="M200 4 L396 100 H4 Z" fill="#e5383b" /><path d="M200 4 L396 100 H352 L200 26 L48 100 H4 Z" fill="#b9262b" /><circle cx="200" cy="68" r="17" fill="#ffd23f" stroke="#fff6e0" strokeWidth="6" /></svg>
           <div>

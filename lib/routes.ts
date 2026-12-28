@@ -5,7 +5,7 @@ import { UI } from "@/content/ui";
 export const SITE_URL = "https://feragusper.vercel.app";
 
 /** Path of each page after the language prefix. */
-export const PATHS = { home: "", work: "/trabajo", life: "/vida", summary: "/resumen" } as const;
+export const PATHS = { home: "", work: "/trabajo", life: "/vida", summary: "/resumen", contact: "/contacto" } as const;
 export type PageId = keyof typeof PATHS;
 
 export const href = (lang: Lang, page: PageId) => `/${lang}${PATHS[page]}`;

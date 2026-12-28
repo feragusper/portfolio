@@ -22,6 +22,7 @@ export const APRENDIZ_STOPS: Stop<AprendizStop>[] = [
   },
   {
     id: "billboard",
+    under: { es: "Con TeraCode", en: "With TeraCode" },
     label: { es: "Jumptap", en: "Jumptap" },
     title: { es: "Jumptap", en: "Jumptap" },
     line: {
@@ -39,6 +40,7 @@ export const APRENDIZ_STOPS: Stop<AprendizStop>[] = [
   },
   {
     id: "hundred",
+    under: { es: "Con TeraCode", en: "With TeraCode" },
     label: { es: "BuzzD", en: "BuzzD" },
     title: { es: "Una de las primeras 100", en: "One of the first 100" },
     line: {
@@ -56,6 +58,7 @@ export const APRENDIZ_STOPS: Stop<AprendizStop>[] = [
   },
   {
     id: "keyboard",
+    under: { es: "Con TeraCode", en: "With TeraCode" },
     label: { es: "SwiftKey", en: "SwiftKey" },
     title: { es: "SwiftKey", en: "SwiftKey" },
     line: {
@@ -73,6 +76,7 @@ export const APRENDIZ_STOPS: Stop<AprendizStop>[] = [
   },
   {
     id: "stage",
+    under: { es: "Con TeraCode", en: "With TeraCode" },
     label: { es: "Nueva York", en: "New York" },
     title: { es: "Def Jam Rapstar", en: "Def Jam Rapstar" },
     line: {

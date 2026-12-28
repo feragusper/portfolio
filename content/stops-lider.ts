@@ -33,8 +33,12 @@ export const LIDER_STOPS: Stop<LiderStop>[] = [
       source: { product: "acronis" },
       role: { es: "Android, vía GlobalLogic", en: "Android, via GlobalLogic" },
       body: {
-        es: "Conectábamos el teléfono con los servidores de archivos y SharePoint, con una parte en C++ nativo.",
-        en: "We connected phones to file servers and SharePoint, with part of it in native C++.",
+        es: "Los archivos de la empresa en el teléfono, con acceso seguro.",
+        en: "Company files on your phone, with secure access.",
+      },
+      mine: {
+        es: "Conecté la app con servidores de archivos y SharePoint, con una parte en C++ nativo.",
+        en: "I connected the app to file servers and SharePoint, with part of it in native C++.",
       },
     },
   },
@@ -51,8 +55,12 @@ export const LIDER_STOPS: Stop<LiderStop>[] = [
       source: { product: "gulfstream" },
       role: { es: "Líder técnico, vía GlobalLogic", en: "Tech lead, via GlobalLogic" },
       body: {
-        es: "Tres años y un equipo de más de veinte personas. Luces, entretenimiento, agua y electricidad, todo desde Android.",
-        en: "Three years and a team of over twenty. Lights, entertainment, water and power, all from Android.",
+        es: "Luces, entretenimiento, agua y electricidad de un jet privado, todo desde Android.",
+        en: "Lights, entertainment, water and power on a private jet, all from Android.",
+      },
+      mine: {
+        es: "Fui líder técnico durante tres años, en un equipo de más de veinte personas.",
+        en: "I was tech lead for three years, on a team of over twenty.",
       },
     },
   },
@@ -69,8 +77,12 @@ export const LIDER_STOPS: Stop<LiderStop>[] = [
       source: { product: "cardumen" },
       role: { es: "Cofundador", en: "Co-founder" },
       body: {
-        es: "Hicimos productos web y Android para varios clientes. Me ocupé de todo: técnica, clientes, preventa, contrataciones y finanzas.",
-        en: "We built web and Android products for several clients. I did it all: tech, clients, presales, hiring and watching the money.",
+        es: "Una consultora con productos web y Android para varios clientes.",
+        en: "A consultancy building web and Android products for several clients.",
+      },
+      mine: {
+        es: "La fundé con colegas y me ocupé de todo: técnica, clientes, preventa, contrataciones y finanzas.",
+        en: "I founded it with colleagues and did it all: tech, clients, presales, hiring and finances.",
       },
     },
   },
@@ -87,8 +99,12 @@ export const LIDER_STOPS: Stop<LiderStop>[] = [
       source: { product: "mercadolibre" },
       role: { es: "Líder de proyecto móvil", en: "Mobile project leader" },
       body: {
-        es: "Lideré el equipo mobile de tres módulos que usan millones de personas: hoja de ruta, estimaciones y planes de carrera.",
-        en: "I led the mobile team behind three modules used by millions: roadmap, estimates and career plans.",
+        es: "Inicio, página de producto y carrito: tres módulos que usan millones de personas.",
+        en: "Home, product page and cart: three modules used by millions.",
+      },
+      mine: {
+        es: "Lideré el equipo móvil: hoja de ruta, estimaciones, selección y planes de carrera.",
+        en: "I led the mobile team: roadmap, estimates, hiring and career plans.",
       },
     },
   },

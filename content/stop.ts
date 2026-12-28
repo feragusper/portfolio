@@ -6,7 +6,10 @@ import type { Text } from "./types";
 export type Card = {
   source?: { product: ProductId } | { job: JobId };
   role: Text;
+  /** What the product is. */
   body: Text;
+  /** What I did in it. The overview of a stage has none. */
+  mine?: Text;
   /** Overrides, for when the source is not enough. */
   when?: Text;
   tags?: string[];

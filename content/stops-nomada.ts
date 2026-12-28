@@ -34,8 +34,12 @@ export const NOMADA_STOPS: Stop<NomadaStop>[] = [
       source: { product: "smithsonian" },
       role: { es: "Senior Android, vía Coorva", en: "Senior Android, via Coorva" },
       body: {
-        es: "Una app tipo Netflix para Android TV, Fire TV, teléfonos y tablets. Éramos cuatro. También hice una app con realidad aumentada para el Cleveland Museum of Art.",
-        en: "A Netflix-like app for Android TV, Fire TV, phones and tablets. We were four. I also built an augmented reality app for the Cleveland Museum of Art.",
+        es: "Una app tipo Netflix para Android TV, Fire TV, teléfonos y tablets.",
+        en: "A Netflix-like app for Android TV, Fire TV, phones and tablets.",
+      },
+      mine: {
+        es: "En un equipo de cuatro, llevé el streaming a cada pantalla. También hice una app con realidad aumentada para el Cleveland Museum of Art.",
+        en: "In a team of four, I took streaming to every screen. I also built an augmented reality app for the Cleveland Museum of Art.",
       },
     },
   },
@@ -52,8 +56,12 @@ export const NOMADA_STOPS: Stop<NomadaStop>[] = [
       source: { product: "nubi" },
       role: { es: "Senior Android, vía intive", en: "Senior Android, via intive" },
       body: {
-        es: "Biometría, transacciones y notificaciones en tiempo real para una fintech argentina.",
-        en: "Biometrics, transactions and real-time notifications for an Argentine fintech.",
+        es: "La billetera digital de una fintech argentina.",
+        en: "The digital wallet of an Argentine fintech.",
+      },
+      mine: {
+        es: "Desarrollé el acceso con biometría, las transacciones y las notificaciones en tiempo real.",
+        en: "I built biometric sign-in, transactions and real-time notifications.",
       },
     },
   },
@@ -70,6 +78,10 @@ export const NOMADA_STOPS: Stop<NomadaStop>[] = [
       source: { product: "thefork" },
       role: { es: "Senior Android, contractor", en: "Senior Android, contractor" },
       body: {
+        es: "Una de las mayores plataformas de reservas de restaurantes de Europa.",
+        en: "One of Europe's largest restaurant booking platforms.",
+      },
+      mine: {
         es: "Pruebas A/B a gran escala, GraphQL y la migración a Compose. Aquí empecé a trabajar con IA todos los días.",
         en: "A/B testing at scale, GraphQL and the move to Compose. This is where AI joined my daily work.",
       },
@@ -90,6 +102,10 @@ export const NOMADA_STOPS: Stop<NomadaStop>[] = [
       body: {
         es: "Cerraduras, intercomunicadores y gestión de edificios conectados. Software que se nota cuando no abre.",
         en: "Connected locks, intercoms and building management. Software you notice when it doesn't open.",
+      },
+      mine: {
+        es: "Desarrollé funciones para intercomunicadores y control de acceso, con pruebas automáticas y monitoreo.",
+        en: "I built intercom and access control features, with automated tests and monitoring.",
       },
     },
   },

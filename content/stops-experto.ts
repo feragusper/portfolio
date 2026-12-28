@@ -36,8 +36,12 @@ export const EXPERTO_STOPS: Stop<ExpertoStop>[] = [
       when: { es: "Desde abril de 2025", en: "Since April 2025" },
       role: { es: "Ingeniero de software sénior", en: "Senior Software Engineer" },
       body: {
-        es: "Herramientas internas y soluciones para clientes, codo a codo con diseño, producto y backend.",
-        en: "Internal tools and customer-facing products, side by side with design, product and backend.",
+        es: "Herramientas internas y soluciones para clientes de una de las mayores cadenas de supermercados de Alemania.",
+        en: "Internal tools and customer-facing products for one of Germany's largest grocery chains.",
+      },
+      mine: {
+        es: "Desarrollo codo a codo con diseño, producto y backend, e investigo cómo integrar hardware y renovar sistemas antiguos.",
+        en: "I build side by side with design, product and backend, and work out how to integrate hardware and renew legacy systems.",
       },
     },
   },
@@ -55,8 +59,12 @@ export const EXPERTO_STOPS: Stop<ExpertoStop>[] = [
       role: { es: "Orquestación de agentes de IA", en: "AI agent orchestration" },
       tags: ["Claude", "GitHub Copilot", "Codex", "MCP"],
       body: {
-        es: "Unos agentes escriben, otros prueban y otros documentan. Yo pongo el objetivo, reviso el resultado y respondo por él.",
-        en: "Some agents write, some test, some document. I set the goal, review the result and answer for it.",
+        es: "Unos agentes escriben, otros prueban y otros documentan.",
+        en: "Some agents write, some test, some document.",
+      },
+      mine: {
+        es: "Pongo el objetivo, reviso el resultado y respondo por él.",
+        en: "I set the goal, review the result and answer for it.",
       },
     },
   },
@@ -74,8 +82,12 @@ export const EXPERTO_STOPS: Stop<ExpertoStop>[] = [
       role: { es: "Grupo de arquitectura", en: "Architecture group" },
       tags: ["MCP", "AI agents", "Software architecture", "Standards"],
       body: {
-        es: "Evalúo herramientas de IA, escribo estándares y construyo piezas compartidas. Si algo le sirve a un equipo, tiene que servirles a todos.",
-        en: "I evaluate AI tools, write standards and build shared pieces. If it helps one team, it should help them all.",
+        es: "Piezas compartidas. Si algo le sirve a un equipo, tiene que servirles a todos.",
+        en: "Shared pieces. If something helps one team, it should help them all.",
+      },
+      mine: {
+        es: "Evalúo herramientas de IA, escribo estándares y construí un servidor MCP propio.",
+        en: "I evaluate AI tools, write standards and built a custom MCP server.",
       },
     },
   },

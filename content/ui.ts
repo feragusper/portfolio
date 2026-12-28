@@ -18,6 +18,7 @@ const es = {
   trip: {
     stops: "Paradas del viaje", hint: "Desplázate para caminar",
     cards: { aprendiz: "Abrir el archivo", lider: "Ver el informe", nomada: "Leer la postal", experto: "Leer la nota" }, whole: "Ver toda la etapa", projects: "Proyectos de esta etapa",
+    mine: "Mi aporte", role: "Rol", when: "Fechas", skills: "Tecnologías y habilidades",
     close: "Cerrar", today: "hoy",
     prev: "Capítulo anterior", next: "Capítulo siguiente",
   },
@@ -113,6 +114,7 @@ const en: Ui = {
   trip: {
     stops: "Trip stops", hint: "Scroll to walk",
     cards: { aprendiz: "Open the file", lider: "See the report", nomada: "Read the postcard", experto: "Read the note" }, whole: "See the whole stage", projects: "Projects in this stage",
+    mine: "My part", role: "Role", when: "Dates", skills: "Technologies and skills",
     close: "Close", today: "today",
     prev: "Previous chapter", next: "Next chapter",
   },

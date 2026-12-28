@@ -75,6 +75,12 @@ function Postcard({ card, id, name, chapter, projects }: { card: Card; id: strin
         <div className="postcard__in">
           <div>
             <p className="postcard__msg">{card.body[lang]}</p>
+            {card.mine && (
+              <div className="postcard__mine">
+                <h5>{trip.mine}</h5>
+                <p>{card.mine[lang]}</p>
+              </div>
+            )}
             {projects && (
               <ul className="postcard__projects" aria-label={trip.projects}>
                 {projects.map(({ stop, go }) => (
@@ -90,10 +96,10 @@ function Postcard({ card, id, name, chapter, projects }: { card: Card; id: strin
           <div className="postcard__to">
             <div className="postcard__stamp" aria-hidden><Avatar age={chapter} solo /></div>
             <h4>{name}</h4>
-            <p>{card.role[lang]}</p>
-            <p>{period}</p>
-            <p>{tags.join(", ")}</p>
-            {link && <p><a href={link} target="_blank" rel="noopener noreferrer">Google Play</a></p>}
+            <p className="postcard__fact"><RoleIcon /><span className="sr-only">{trip.role}: </span><span>{card.role[lang]}</span></p>
+            <p className="postcard__fact"><DateIcon /><span className="sr-only">{trip.when}: </span><span>{period}</span></p>
+            {link && <p className="postcard__fact"><StoreIcon /><a href={link} target="_blank" rel="noopener noreferrer">Google Play</a></p>}
+            {tags.length > 0 && <ul className="cloud" aria-label={trip.skills}>{tags.map((t) => <li key={t}>{t}</li>)}</ul>}
           </div>
           <button type="button" className="postcard__close" onClick={() => ref.current?.close()}>{trip.close}</button>
         </div>
@@ -220,14 +226,6 @@ export default function Trip({ scene }: { scene: ChapterScene }) {
     if (i !== active || !pinned) goTo(i);
   };
 
-  // The stage is one point; its projects hang from it as smaller ones.
-  const subs = stops.flatMap((s, i) => (s.under ? [i] : []));
-  const dot = (i: number) => (
-    <button key={stops[i].id} type="button" aria-current={active === i ? "step" : undefined} onClick={() => goTo(i)}>
-      <i aria-hidden /><span>{i === 0 ? getChapter(id).name[lang] : stops[i].label[lang]}</span>
-    </button>
-  );
-
   return (
     <section
       ref={section} id={id} data-chapter={id} data-live={live} className="trip"
@@ -247,17 +245,37 @@ export default function Trip({ scene }: { scene: ChapterScene }) {
           <Avatar age={id} solo />
         </motion.div>
 
-        <nav className="route" aria-label={`${copy.stops}: ${getChapter(id).name[lang]}`}>
+        <nav className="route route--stage" aria-label={`${copy.stops}: ${getChapter(id).name[lang]}`}>
           {prev && <a href={`#${prev}`} aria-label={copy.prev}><Arrow back /></a>}
-          {dot(0)}
-          <span className="route__subs" style={{ flexGrow: subs.length }}>{subs.map(dot)}</span>
-          {stops.map((s, i) => (i > 0 && !s.under ? dot(i) : null))}
+          {/* The stage is the whole bar; what happened in it goes underneath. */}
+          <div className="route__stage">
+            <button type="button" className="route__name" aria-current={active === 0 ? "step" : undefined} onClick={() => goTo(0)}>{getChapter(id).name[lang]}</button>
+            <div className="route__subs">
+              {stops.map((s, i) => i > 0 && (
+                <button key={s.id} type="button" aria-current={active === i ? "step" : undefined} onClick={() => goTo(i)}><span>{s.label[lang]}</span></button>
+              ))}
+            </div>
+          </div>
           <a href={`#${next}`} aria-label={copy.next}><Arrow /></a>
         </nav>
         {first && <p className="trip__hint" data-on={active === 0} aria-hidden>{copy.hint}</p>}
       </motion.div>
     </section>
   );
+}
+
+const LINE = { viewBox: "0 0 24 24", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 2.4, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
+
+function RoleIcon() {
+  return <svg {...LINE}><rect x="3" y="8" width="18" height="12" rx="2.5" /><path d="M9 8 V5.5 A1.5 1.5 0 0 1 10.5 4 h3 A1.5 1.5 0 0 1 15 5.5 V8 M3 13 H21 M12 12 v2.5" /></svg>;
+}
+
+function DateIcon() {
+  return <svg {...LINE}><rect x="3" y="5" width="18" height="16" rx="2.5" /><path d="M3 10.5 H21 M8 3 V7 M16 3 V7 M8 15.5 h3" /></svg>;
+}
+
+function StoreIcon() {
+  return <svg {...LINE}><path d="M6 4 L19.5 12 L6 20 Z" /></svg>;
 }
 
 function Arrow({ back = false }: { back?: boolean }) {

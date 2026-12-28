@@ -9,14 +9,14 @@ import { INK, useIris } from "./Trip";
 
 /** Position in the chart (%), color, and where each box flies: x (vw), y (svh), turn, final size. */
 const BOXES = [
-  { x: 37, y: 6, c: "#e5383b", fly: [-34, -20, -300, 3.2] },
+  { x: 37, y: 6, c: "#cc2a30", fly: [-34, -20, -300, 3.2] },
   { x: 4, y: 38, c: "#27406f", fly: [-90, -34, -420, 2.2] },
   { x: 37, y: 38, c: "#27406f", fly: [-24, -95, 380, 1.6] },
   { x: 70, y: 38, c: "#27406f", fly: [46, -72, 300, 2.4] },
-  { x: 0, y: 72, c: "#2f9e8f", fly: [-88, 22, 500, 2.8] },
-  { x: 25, y: 72, c: "#2f9e8f", fly: [-52, -90, -360, 1.4] },
-  { x: 50, y: 72, c: "#2f9e8f", fly: [12, 74, 280, 3.4] },
-  { x: 75, y: 72, c: "#2f9e8f", fly: [60, 14, -460, 2] },
+  { x: 0, y: 72, c: "#1f7a6d", fly: [-88, 22, 500, 2.8] },
+  { x: 25, y: 72, c: "#1f7a6d", fly: [-52, -90, -360, 1.4] },
+  { x: 50, y: 72, c: "#1f7a6d", fly: [12, 74, 280, 3.4] },
+  { x: 75, y: 72, c: "#1f7a6d", fly: [60, 14, -460, 2] },
 ];
 
 function Box({ box, label, index, p }: { box: (typeof BOXES)[number]; label: string; index: number; p: MotionValue<number> }) {

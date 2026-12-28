@@ -36,6 +36,10 @@ export const APRENDIZ_STOPS: Stop<AprendizStop>[] = [
         es: "La herramienta interna de una red de publicidad móvil: ofertas, campañas y reportes.",
         en: "The internal tool of a mobile ad network: bids, campaigns and reports.",
       },
+      mine: {
+        es: "Desarrollé en Java la gestión de ofertas, los reportes y las herramientas de operación.",
+        en: "I built bid management, reporting and operations tools in Java.",
+      },
     },
   },
   {
@@ -54,6 +58,10 @@ export const APRENDIZ_STOPS: Stop<AprendizStop>[] = [
         es: "Un buscador de eventos para web, SMS y Android. Una de las primeras cien aplicaciones publicadas.",
         en: "An event finder for web, SMS and Android. One of the first hundred apps ever published.",
       },
+      mine: {
+        es: "Programé en PHP y en Android, con un sistema que todavía no había llegado a la versión 1.0.",
+        en: "I wrote the PHP and the Android code, on a system that hadn't reached version 1.0 yet.",
+      },
     },
   },
   {
@@ -69,15 +77,19 @@ export const APRENDIZ_STOPS: Stop<AprendizStop>[] = [
       source: { product: "swiftkey" },
       role: { es: "Líder técnico Android, vía TeraCode", en: "Android tech lead, via TeraCode" },
       body: {
-        es: "Lideré un equipo de tres en las primeras versiones para Android. Años después lo compró Microsoft.",
-        en: "I led a team of three on the first Android versions. Years later, Microsoft bought it.",
+        es: "El teclado predictivo para Android. Años después lo compró Microsoft.",
+        en: "The predictive keyboard for Android. Years later, Microsoft bought it.",
+      },
+      mine: {
+        es: "Lideré un equipo de tres hasta publicar la primera versión estable.",
+        en: "I led a team of three up to the first stable release.",
       },
     },
   },
   {
     id: "stage",
     under: { es: "Con TeraCode", en: "With TeraCode" },
-    label: { es: "Nueva York", en: "New York" },
+    label: { es: "Def Jam Rapstar", en: "Def Jam Rapstar" },
     title: { es: "Def Jam Rapstar", en: "Def Jam Rapstar" },
     line: {
       es: "Tres meses en Nueva York, creando el portal de un juego de rap. Tu turno.",
@@ -89,6 +101,10 @@ export const APRENDIZ_STOPS: Stop<AprendizStop>[] = [
       body: {
         es: "La comunidad del juego: subir un video rapeando, compartirlo y competir con otros jugadores.",
         en: "The game's community: upload your rap video, share it and battle other players.",
+      },
+      mine: {
+        es: "Construí el portal en PHP, con tres meses de trabajo en Nueva York junto al cliente.",
+        en: "I built the PHP site, including three months in New York next to the client.",
       },
     },
   },

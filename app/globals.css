@@ -42,7 +42,8 @@ body { -webkit-font-smoothing: antialiased; }
 .screen .g0 { fill: #f3f3f5; } .screen .g1 { fill: #e6e6ea; } .screen .g2 { fill: #dcdce1; } .screen .g3 { fill: #c3c3ca; }
 .screen .ink { fill: var(--ink); } .screen .soft { fill: var(--soft); } .screen .seat, .screen .key { fill: #fff; }
 .screen .wire { fill: none; stroke: #c3c3ca; stroke-width: 2.5; stroke-linecap: round; } .screen .thick { stroke-width: 5; }
-.screen .knob { fill: #fff; stroke: #c3c3ca; stroke-width: 1.5; }
+.screen .tick, .screen .print { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .screen .tick--ink, .screen .print { stroke: var(--ink); } .screen .print { stroke-width: 5; }
+.screen .shade { fill: #a4a4ad; } .screen .knob { fill: #fff; stroke: #c3c3ca; stroke-width: 1.5; }
 .screen .on-hot, .screen .fill-on-hot { fill: var(--ink); } .screen .line-on-hot { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
 /* The part he worked on lights up just after the screen arrives. */
 .screen .hot { fill: #dcdce1; transition: fill .7s .3s; }
@@ -58,6 +59,7 @@ body { -webkit-font-smoothing: antialiased; }
 
 /* Projects */
 .site__work { background: var(--pale); padding-block: clamp(72px, 10vw, 136px) 40px; }
+.site__some { margin-top: 18px; max-width: 26em; color: var(--soft); font-size: clamp(18px, 1.6vw, 21px); text-wrap: pretty; }
 .site__cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 96px); }
 .site__stage { container-type: inline-size; position: sticky; top: 56px; height: calc(100svh - 56px); display: grid; place-items: center; }
 .site__stage .device { --tall: min(76svh, 640px); --wide: min(100cqw, 640px); transition: width .7s var(--ease), height .7s var(--ease), border-radius .7s var(--ease); }
@@ -65,11 +67,11 @@ body { -webkit-font-smoothing: antialiased; }
 .site article { min-height: 84svh; display: flex; flex-direction: column; justify-content: center; opacity: .28; transition: opacity .5s; }
 .site article[data-on="true"], .site article:focus-within { opacity: 1; }
 .site article h3 { font-size: clamp(32px, 3.4vw, 46px); }
-.site__role { margin-top: 12px; font-weight: 500; } .site__role span { color: var(--soft); font-weight: 400; margin-left: 12px; }
+.site__role { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 12px; font-weight: 500; } .site__role span { color: var(--soft); font-weight: 400; }
 .site__what { margin-top: 18px; font-size: 20px; line-height: 1.4; text-wrap: pretty; }
 .site__mine { margin-top: 14px; color: var(--soft); text-wrap: pretty; }
 .site article .site__link { align-self: start; margin-top: 26px; text-decoration-color: var(--hot); text-decoration-thickness: 3px; } .site article .site__link:hover { text-decoration-color: var(--ink); }
-.site__tags, .site__note { color: var(--soft); font-size: 15px; } .site__tags { margin-top: 12px; }
+.site__tags { color: var(--soft); font-size: 15px; margin-top: 12px; }
 
 .site__help { background: var(--ink); color: #fff; padding-block: clamp(72px, 10vw, 136px); }
 .site__help > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(28px, 4vw, 64px); margin-top: clamp(40px, 6vw, 80px); }

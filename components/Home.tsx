@@ -51,6 +51,7 @@ export default function Home({ lang }: { lang: Lang }) {
 
         <section id="projects" data-section="projects" className="site__work">
           <h2>{UI.work[lang]}</h2>
+          <p className="site__some">{UI.some[lang]}</p>
           <div className="site__cols">
             <div className="site__stage" aria-hidden>
               <div className="device" data-shape={SHAPES[WORK[active].id]}>
@@ -70,7 +71,6 @@ export default function Home({ lang }: { lang: Lang }) {
               ))}
             </div>
           </div>
-          <p className="site__note">{UI.note[lang]}</p>
         </section>
 
         <section className="site__help">

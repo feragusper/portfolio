@@ -10,6 +10,7 @@ export type Shape = "phone" | "wide";
 
 export const SHAPES: Record<ScreenId, Shape> = {
   rewe: "wide", latch: "phone", thefork: "phone", mercadolibre: "phone", gulfstream: "wide", swiftkey: "phone",
+  nubi: "phone", smithsonian: "wide", acronis: "phone", jumptap: "wide",
 };
 
 type Say = (es: string, en: string) => string;
@@ -151,8 +152,86 @@ function SwiftKey(t: Say) {
   );
 }
 
+function Nubi(t: Say) {
+  return (
+    <>
+      <rect className="hot" x="16" y="56" width="268" height="58" rx="18" />
+      <circle className="fill-on-hot" cx="45" cy="85" r="13" /><path className="tick" d="M39 85 l4 5 8 -9" />
+      <text className="on-hot" x="70" y="91" fontSize="16">{t("Pago recibido", "Payment received")}</text>
+      <text className="soft" x="150" y="164" textAnchor="middle" fontSize="15">{t("Saldo disponible", "Available balance")}</text>
+      <text className="ink big" x="150" y="204" textAnchor="middle" fontSize="37">$ 24.500</text>
+      <circle className="g0" cx="150" cy="320" r="82" /><circle className="hot" cx="150" cy="320" r="62" />
+      <path className="print" d="M126 336 c-3 -34 6 -48 24 -48 s27 14 24 46 M137 346 c-5 -34 1 -46 13 -46 s18 12 13 48 M150 314 c2 14 1 26 -2 38" />
+      <text className="ink big" x="150" y="436" textAnchor="middle" fontSize="18">{t("Paga con tu huella", "Pay with your fingerprint")}</text>
+      {[470, 532].map((y, i) => (
+        <g key={y}><rect className="g0" x="22" y={y} width="256" height="52" rx="14" /><circle className="g3" cx="50" cy={y + 26} r="13" /><Line x={76} y={y + 21} w={i ? 74 : 98} /><Line x={214} y={y + 21} w={44} tone="shade" /></g>
+      ))}
+    </>
+  );
+}
+
+function Smithsonian(t: Say) {
+  return (
+    <>
+      <rect className="g1" width="760" height="346" />
+      <path className="g2" d="M0 346 L150 176 L256 278 L420 112 L640 346 Z" /><path className="g3" d="M300 346 L520 196 L760 330 V346 Z" /><circle className="g0" cx="622" cy="94" r="38" />
+      <circle className="hot" cx="380" cy="168" r="56" /><path className="fill-on-hot" d="M364 140 L406 168 L364 196 Z" />
+      <rect className="g0" x="44" y="308" width="672" height="10" rx="5" /><rect className="hot" x="44" y="308" width="286" height="10" rx="5" /><circle className="knob" cx="330" cy="313" r="12" />
+      <text className="ink big" x="44" y="396" fontSize="24">{t("Seguir viendo", "Continue watching")}</text>
+      {[0, 1, 2, 3].map((i) => <rect key={i} className={i === 0 ? "hot" : "g1"} x={38 + i * 172} y="414" width="168" height="98" rx="16" />)}
+      {[0, 1, 2, 3].map((i) => <rect key={i} className={i === 0 ? "seat" : "g0"} x={44 + i * 172} y="420" width="156" height="86" rx="11" />)}
+      {[0, 1, 2, 3].map((i) => <path key={i} className="g3" d={`M${60 + i * 172} 494 l40 -42 24 24 18 -16 34 34 z`} />)}
+    </>
+  );
+}
+
+function Acronis(t: Say) {
+  const files = [t("Contratos", "Contracts"), t("Presupuesto", "Budget"), t("Informes", "Reports"), t("Proyectos", "Projects")];
+  return (
+    <>
+      <text className="ink big" x="22" y="92" fontSize="25">{t("Archivos", "Files")}</text>
+      {files.map((name, i) => {
+        const y = 116 + i * 74;
+        return (
+          <g key={name}>
+            <rect className="g0" x="22" y={y} width="256" height="62" rx="16" />
+            <path className="g3" d={`M40 ${y + 22} a4 4 0 0 1 4 -4 h9 l5 5 h13 a4 4 0 0 1 4 4 v15 a4 4 0 0 1 -4 4 h-27 a4 4 0 0 1 -4 -4 z`} />
+            <text className="ink" x="90" y={y + 37} fontSize="17">{name}</text>
+            <circle className="hot" cx="252" cy={y + 31} r="12" /><path className="tick tick--ink" d={`M246 ${y + 31} l4 5 8 -9`} />
+          </g>
+        );
+      })}
+      <rect className="hot" x="22" y="430" width="256" height="156" rx="22" />
+      <path className="line-on-hot" d="M136 482 v-10 a14 14 0 0 1 28 0 v10" /><rect className="fill-on-hot" x="126" y="480" width="48" height="36" rx="9" />
+      <text className="on-hot big" x="150" y="554" textAnchor="middle" fontSize="18">{t("Acceso seguro", "Secure access")}</text>
+    </>
+  );
+}
+
+function Jumptap(t: Say) {
+  const bids: [number, string][] = [[210, "$ 0,42"], [160, "$ 0,35"], [184, "$ 0,28"]];
+  return (
+    <>
+      <text className="ink big" x="44" y="72" fontSize="26">{t("Campañas", "Campaigns")}</text>
+      <rect className="g0" x="44" y="100" width="672" height="186" rx="20" />
+      {[64, 92, 78, 118, 104, 142, 126, 150].map((h, i) => <rect key={i} className={i > 4 ? "hot" : "g2"} x={74 + i * 79} y={268 - h} width="52" height={h} rx="9" />)}
+      {bids.map(([w, bid], i) => {
+        const y = 310 + i * 68;
+        return (
+          <g key={bid}>
+            <rect className="g0" x="44" y={y} width="672" height="56" rx="15" /><rect className="g3" x="62" y={y + 14} width="28" height="28" rx="8" />
+            <Line x={108} y={y + 23} w={w} /><Line x={384} y={y + 23} w={110} tone="g2" />
+            <rect className="hot" x="590" y={y + 11} width="108" height="34" rx="17" /><text className="on-hot" x="644" y={y + 34} textAnchor="middle" fontSize="17">{t(bid, bid.replace(",", "."))}</text>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
 const DRAW: Record<ScreenId, (t: Say) => ReactNode> = {
   rewe: Rewe, latch: Latch, thefork: TheFork, mercadolibre: MercadoLibre, gulfstream: Gulfstream, swiftkey: SwiftKey,
+  nubi: Nubi, smithsonian: Smithsonian, acronis: Acronis, jumptap: Jumptap,
 };
 
 export default function Screen({ id, lang, on = true }: { id: ScreenId; lang: Lang; on?: boolean }) {

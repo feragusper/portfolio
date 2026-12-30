@@ -10,7 +10,7 @@ Professional site of Fernando Pérez, senior software engineer: the products he 
 
 - **One page per language** (`/es`, `/en`): hero, case studies, strengths, experience, technologies, his own tools and contact.
 - **One page per case** (`/es/swiftkey`): the project, his contribution, technologies and links to the product.
-- **One device, six products**: on wide screens a single device stays in place and changes shape and screen as you scroll. Everything is gray except the part Fernando worked on. The screens are drawings, not screenshots.
+- **One device, many products**: on wide screens a single device stays in place and changes shape and screen as you scroll. Everything is gray except the part Fernando worked on. The screens are drawings, not screenshots.
 - **One accent color**, a pastel green, used for his own work and for what responds to the pointer.
 - **Languages in the URL**: [`proxy.ts`](proxy.ts) redirects URLs without a language, using the saved choice first and then the browser's preference.
 - **Old addresses**: pages of earlier versions go to the matching section ([`lib/old-pages.ts`](lib/old-pages.ts)).

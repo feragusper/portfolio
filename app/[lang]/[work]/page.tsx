@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Bar from "@/components/Bar";
+import Logo from "@/components/Logo";
 import Screen, { SHAPES } from "@/components/Screen";
 import { isLang } from "@/content/types";
 import { UI } from "@/content/ui";
@@ -32,11 +33,11 @@ export default async function Case({ params }: Props) {
       <Bar lang={lang} path={`/${work.id}`} />
       <main id="main" tabIndex={-1}>
         <section className="case__top">
-          <h1>{work.name}</h1>
+          <h1><Logo work={work} color /></h1>
           <p className="site__what">{work.what[lang]}</p>
           <p className="site__role">{work.role[lang]}<span>{work.when[lang]}</span></p>
         </section>
-        <section className="case__show" aria-hidden>
+        <section className="case__show" aria-hidden style={work.brand && { "--hot": work.brand.color, "--on-hot": work.brand.on, "--tick": work.brand.color } as React.CSSProperties}>
           <div className="device" data-shape={SHAPES[work.id]}><Screen id={work.id} lang={lang} /></div>
         </section>
         <section className="site__path">

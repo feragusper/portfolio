@@ -11,6 +11,7 @@ import type { Lang } from "@/content/types";
 import { UI } from "@/content/ui";
 import { STRENGTHS, WORK } from "@/content/work";
 import Bar from "./Bar";
+import Logo from "./Logo";
 import Screen, { SHAPES } from "./Screen";
 
 const year = (date?: string) => date?.slice(3);
@@ -62,7 +63,7 @@ export default function Home({ lang }: { lang: Lang }) {
               {WORK.map((w, i) => (
                 <article key={w.id} data-on={i === active}>
                   <div className="site__inline" aria-hidden><div className="device" data-shape={SHAPES[w.id]}><Screen id={w.id} lang={lang} /></div></div>
-                  <h3>{w.name}</h3>
+                  <h3><Logo work={w} /></h3>
                   <p className="site__role">{w.role[lang]}<span>{w.when[lang]}</span></p>
                   <p className="site__what">{w.what[lang]}</p>
                   <p className="site__mine">{w.mine[lang]}</p>

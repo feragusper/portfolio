@@ -14,6 +14,10 @@ export type Work = {
   project: Text[];
   contribution: Text[];
   tags: string[];
+  /** Files in public/logos: <id>.svg in color and <id>-ink.svg. `word` means that the logo already spells the name, and is its height relative to the title. */
+  logo?: { size: [number, number]; word?: number; png?: boolean };
+  /** The brand's color for its case page, and the color that reads on top of it. */
+  brand?: { color: string; on: string };
   links: { label: Text; url: string }[];
 };
 
@@ -24,7 +28,7 @@ const play = (id: string) => ({ label: PLAY, url: `https://play.google.com/store
 /** Case studies. Every claim comes from experience.ts, products.ts or his LinkedIn profile. */
 export const WORK: Work[] = [
   {
-    id: "rewe", name: "REWE digital", when: { es: "Desde 2025", en: "Since 2025" },
+    id: "rewe", name: "REWE digital", logo: { size: [210, 37.62], word: .93 }, brand: { color: "#cc071e", on: "#fff" }, when: { es: "Desde 2025", en: "Since 2025" },
     role: { es: "Ingeniero de software sénior", en: "Senior Software Engineer" },
     what: { es: "Software para una de las mayores cadenas de supermercados de Alemania.", en: "Software for one of Germany's largest grocery retailers." },
     mine: { es: "Trabajo en el equipo de plataforma: el sistema de diseño, herramientas internas y un servidor MCP para desarrollar con IA.", en: "I work on the platform team: the design system, internal tools and an MCP server for developing with AI." },
@@ -41,7 +45,7 @@ export const WORK: Work[] = [
     links: [{ label: SITE, url: "https://www.rewe-digital.com" }],
   },
   {
-    id: "door", name: "DOOR (ex Latch)", when: { es: "2023 a 2025", en: "2023 to 2025" },
+    id: "door", name: "DOOR (ex Latch)", logo: { size: [240, 240] }, brand: { color: "#1a1a1a", on: "#fff" }, when: { es: "2023 a 2025", en: "2023 to 2025" },
     role: { es: "Desarrollador Android sénior", en: "Senior Android Engineer" },
     what: { es: "Accesos, intercomunicadores y gestión de edificios inteligentes.", en: "Access control, intercoms and management for smart buildings." },
     mine: { es: "Desarrollé funciones de Android conectadas con intercomunicadores y sistemas de acceso, para edificios residenciales y comerciales.", en: "I built Android features connected to intercoms and access systems, for residential and commercial buildings." },
@@ -58,7 +62,7 @@ export const WORK: Work[] = [
     links: [play("com.latch.android.latchapp"), { label: SITE, url: "https://door.com" }],
   },
   {
-    id: "thefork", name: "TheFork", when: { es: "2021 a 2024", en: "2021 to 2024" },
+    id: "thefork", name: "TheFork", logo: { size: [390, 362], png: true }, brand: { color: "#82ff6e", on: "#00645a" }, when: { es: "2021 a 2024", en: "2021 to 2024" },
     role: { es: "Desarrollador Android sénior", en: "Senior Android Engineer" },
     what: { es: "Una de las mayores plataformas de reservas de restaurantes de Europa, parte de TripAdvisor.", en: "One of Europe's largest restaurant booking platforms, part of TripAdvisor." },
     mine: { es: "Desarrollé funciones de la app, migré pantallas a Jetpack Compose y trabajé con pruebas A/B para decidir con datos.", en: "I built features for the app, migrated screens to Jetpack Compose and worked with A/B tests to decide with data." },
@@ -75,7 +79,7 @@ export const WORK: Work[] = [
     links: [play("com.lafourchette.lafourchette"), { label: SITE, url: "https://www.thefork.com" }],
   },
   {
-    id: "comafi", name: "Comafi", when: { es: "2019 a 2021", en: "2019 to 2021" },
+    id: "comafi", name: "Comafi", logo: { size: [30, 33] }, brand: { color: "#01866c", on: "#fff" }, when: { es: "2019 a 2021", en: "2019 to 2021" },
     role: { es: "Desarrollador Android sénior, con intive", en: "Senior Android Engineer, with intive" },
     what: { es: "Nubi, la billetera digital del Grupo Comafi, en Argentina.", en: "Nubi, the digital wallet of Grupo Comafi, in Argentina." },
     mine: { es: "Lideré decisiones técnicas y desarrollé el acceso con biometría, las transacciones y las notificaciones en tiempo real.", en: "I led technical decisions and built biometric access, transactions and real-time notifications." },
@@ -92,7 +96,7 @@ export const WORK: Work[] = [
     links: [play("com.tunubi.wallet"), { label: SITE, url: "https://www.tunubi.com" }],
   },
   {
-    id: "cbs", name: "CBS", when: { es: "2018 a 2021", en: "2018 to 2021" },
+    id: "cbs", name: "CBS", logo: { size: [24, 24] }, brand: { color: "#0281fe", on: "#17171a" }, when: { es: "2018 a 2021", en: "2018 to 2021" },
     role: { es: "Desarrollador Android sénior, con Coorva", en: "Senior Android Engineer, with Coorva" },
     what: { es: "La app de streaming de Smithsonian Channel, en el teléfono y en el televisor.", en: "The Smithsonian Channel streaming app, on the phone and on the television." },
     mine: { es: "Desarrollé la app para Android TV, Amazon Fire TV, teléfonos y tablets, con reproducción de video y compras integradas.", en: "I developed the app for Android TV, Amazon Fire TV, phones and tablets, with video playback and in-app purchases." },
@@ -109,7 +113,7 @@ export const WORK: Work[] = [
     links: [{ label: SITE, url: "https://www.smithsonianchannel.com" }],
   },
   {
-    id: "mercadolibre", name: "Mercado Libre", when: { es: "2017 a 2018", en: "2017 to 2018" },
+    id: "mercadolibre", name: "Mercado Libre", logo: { size: [885, 613] }, brand: { color: "#ffe600", on: "#17171a" }, when: { es: "2017 a 2018", en: "2017 to 2018" },
     role: { es: "Líder de proyecto móvil", en: "Mobile Project Leader" },
     what: { es: "El mayor marketplace de Latinoamérica, con millones de usuarios.", en: "Latin America's largest marketplace, with millions of users." },
     mine: { es: "Lideré el equipo a cargo de tres módulos críticos de la app: inicio, producto y carrito.", en: "I led the team in charge of three critical modules of the app: home, product page and cart." },
@@ -126,7 +130,7 @@ export const WORK: Work[] = [
     links: [play("com.mercadolibre"), { label: SITE, url: "https://www.mercadolibre.com" }],
   },
   {
-    id: "gulfstream", name: "Gulfstream", when: { es: "2013 a 2016", en: "2013 to 2016" },
+    id: "gulfstream", name: "Gulfstream", logo: { size: [7132, 1051], word: .92 }, brand: { color: "#003767", on: "#fff" }, when: { es: "2013 a 2016", en: "2013 to 2016" },
     role: { es: "Líder técnico, con GlobalLogic", en: "Technical Leader, with GlobalLogic" },
     what: { es: "El control de la cabina de un jet privado: luces, entretenimiento, temperatura y persianas.", en: "Cabin control for private jets: lights, entertainment, temperature and window shades." },
     mine: { es: "Fui líder técnico durante más de tres años en un equipo de más de 20 personas, en contacto directo con el cliente.", en: "I was technical leader for over three years on a team of more than 20 people, in direct contact with the client." },
@@ -143,7 +147,7 @@ export const WORK: Work[] = [
     links: [{ label: { es: "Gulfstream My Cabin", en: "Gulfstream My Cabin" }, url: "https://play.google.com/store/apps/details?id=com.gulfstream.gcms.client.cabincomfort" }, { label: { es: "Gulfstream Cabin Control", en: "Gulfstream Cabin Control" }, url: "https://play.google.com/store/apps/details?id=com.gulfstream.gcms.client.atouch" }, { label: SITE, url: "https://www.gulfstream.com" }],
   },
   {
-    id: "acronis", name: "Acronis", when: { es: "2012 a 2013", en: "2012 to 2013" },
+    id: "acronis", name: "Acronis", logo: { size: [158, 32], word: .74 }, brand: { color: "#00204d", on: "#fff" }, when: { es: "2012 a 2013", en: "2012 to 2013" },
     role: { es: "Desarrollador Android sénior, con GlobalLogic", en: "Senior Android Engineer, with GlobalLogic" },
     what: { es: "Los archivos de la empresa en el teléfono, con acceso seguro.", en: "Company files on the phone, with secure access." },
     mine: { es: "Conecté la app con servidores de archivos y SharePoint, con una parte en C++ nativo.", en: "I connected the app to file servers and SharePoint, with part of it in native C++." },
@@ -160,7 +164,7 @@ export const WORK: Work[] = [
     links: [{ label: SITE, url: "https://www.acronis.com/products/files" }],
   },
   {
-    id: "swiftkey", name: "SwiftKey", when: { es: "2010", en: "2010" },
+    id: "swiftkey", name: "SwiftKey", logo: { size: [108, 108] }, brand: { color: "#385bd6", on: "#fff" }, when: { es: "2010", en: "2010" },
     role: { es: "Líder técnico Android, con TeraCode", en: "Android Technical Leader, with TeraCode" },
     what: { es: "El teclado predictivo para Android que Microsoft compró años después.", en: "The predictive Android keyboard that Microsoft later acquired." },
     mine: { es: "Lideré el equipo de tres personas que construyó su primera versión estable.", en: "I led the team of three that built its first stable version." },

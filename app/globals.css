@@ -42,9 +42,9 @@ body { -webkit-font-smoothing: antialiased; }
 .screen .g0 { fill: #f3f3f5; } .screen .g1 { fill: #e6e6ea; } .screen .g2 { fill: #dcdce1; } .screen .g3 { fill: #c3c3ca; }
 .screen .ink { fill: var(--ink); } .screen .soft { fill: var(--soft); } .screen .seat, .screen .key { fill: #fff; }
 .screen .wire { fill: none; stroke: #c3c3ca; stroke-width: 2.5; stroke-linecap: round; } .screen .thick { stroke-width: 5; }
-.screen .tick, .screen .print { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .screen .tick--ink, .screen .print { stroke: var(--ink); } .screen .print { stroke-width: 5; }
+.screen .tick, .screen .print { fill: none; stroke: var(--tick, #fff); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .screen .tick--ink, .screen .print { stroke: var(--on-hot, var(--ink)); } .screen .print { stroke-width: 5; }
 .screen .shade { fill: #a4a4ad; } .screen .knob { fill: #fff; stroke: #c3c3ca; stroke-width: 1.5; }
-.screen .on-hot, .screen .fill-on-hot { fill: var(--ink); } .screen .line-on-hot { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+.screen .on-hot, .screen .fill-on-hot { fill: var(--on-hot, var(--ink)); } .screen .line-on-hot { fill: none; stroke: var(--on-hot, var(--ink)); stroke-width: 9; stroke-linecap: round; }
 /* The part he worked on lights up just after the screen arrives. */
 .screen .hot { fill: #dcdce1; transition: fill .7s .3s; }
 .screen[data-on="true"] .hot { fill: var(--hot); }
@@ -94,11 +94,15 @@ body { -webkit-font-smoothing: antialiased; }
 
 .site__prose { max-width: 40em; font-size: 20px; line-height: 1.5; text-wrap: pretty; } .site__prose p + p { margin-top: 18px; } .site__prose > .site__link { display: inline-block; margin-top: 24px; }
 
+/* Logos: heights are relative to the title, so that a symbol and a wordmark weigh the same. */
+.logo { display: block; width: auto; height: 1.15em; margin-bottom: .3em; }
+.logo--word { margin: 0 0 .1em; }
+
 /* A case */
 .case__top { padding-block: clamp(48px, 8vw, 104px) clamp(40px, 5vw, 64px); }
 .case__top h1 { font-size: clamp(44px, 7.4vw, 96px); letter-spacing: -.045em; line-height: 1; }
 .case__top .site__what { max-width: 24em; font-size: clamp(21px, 2.3vw, 30px); line-height: 1.3; }
-.case__show { container-type: inline-size; display: grid; place-items: center; padding-block: clamp(40px, 6vw, 80px); background: var(--pale); }
+.case__show { container-type: inline-size; display: grid; place-items: center; padding-block: clamp(40px, 6vw, 80px); background: color-mix(in srgb, var(--hot) 12%, #fff); }
 .case__show .device { --tall: min(620px, 160cqw); --wide: min(100cqw, 780px); animation: rise 1s var(--ease) backwards; }
 .case__tags { display: flex; flex-wrap: wrap; gap: 10px; } .case__tags li { padding: 7px 16px; border-radius: 99px; background: var(--pale); font-weight: 500; }
 .case__links { display: flex; flex-wrap: wrap; gap: 14px 28px; }

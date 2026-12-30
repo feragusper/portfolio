@@ -43,9 +43,9 @@ function Share({ lang }: { lang: Lang }) {
   );
 }
 
-/** A device with the accent inside: the idea of the whole site. */
+/** An F with one stroke in the accent: my part of the work, as in the screens. Sits on a 4-unit grid, so it stays sharp at 16 px. */
 const Icon = ({ radius }: { radius: number }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx={radius} fill="#17171a" /><rect x="9" y="9" width="46" height="46" rx={radius ? 8 : 10} fill="#fff" /><rect x="21" y="21" width="22" height="22" rx="6" fill="#dc3c05" /></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx={radius} fill="#17171a" /><path d="M16 12H48V24H28V52H16Z" fill="#fff" /><rect x="28" y="28" width="16" height="12" fill="#dc3c05" /></svg>
 );
 
 mkdirSync(path.join(ROOT, "public/share"), { recursive: true });

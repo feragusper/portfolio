@@ -5,12 +5,20 @@ import type { ScreenId } from "@/content/work";
 /**
  * Illustrated interfaces, one per project. They are drawings, not screenshots.
  * Everything is gray except `.hot`, which marks the part Fernando worked on.
+ * The home page opens with three general ones (`HERO`), which play as one story: see "Hero animations" in globals.css.
  * On a case page the `m-` classes show the product at work (see "Case animations" in globals.css); `.m-only` parts exist
  * just for that. Without the animation, each drawing stands as it is.
  */
 export type Shape = "phone" | "wide";
 
-export const SHAPES: Record<ScreenId, Shape> = {
+/** The opening of the home page: one product as a sketch, as code and finished. */
+export type HeroId = "sketch" | "code" | "product";
+export const HERO: HeroId[] = ["sketch", "code", "product"];
+
+type DrawingId = ScreenId | HeroId;
+
+export const SHAPES: Record<DrawingId, Shape> = {
+  sketch: "phone", code: "wide", product: "phone",
   rewe: "wide", door: "phone", thefork: "phone", mercadolibre: "phone", gulfstream: "wide", swiftkey: "phone",
   comafi: "phone", cbs: "wide", acronis: "phone",
 };
@@ -226,12 +234,83 @@ function Acronis(t: Say) {
   );
 }
 
-const DRAW: Record<ScreenId, (t: Say) => ReactNode> = {
+const HILLS = "l46 -52 28 30 24 -20 38 42 z";
+
+/** The code screen overlaps the inner edge of both phones, so their content keeps to the outer side. */
+function Sketch(t: Say) {
+  const draw = (i: number) => ({ className: "sketch h-draw", pathLength: 100, style: { "--i": i } as CSSProperties });
+  return (
+    <>
+      <text className="ink big" x="22" y="92" fontSize="25">{t("Idea", "Idea")}</text>
+      <rect {...draw(0)} x="22" y="116" width="212" height="128" rx="18" />
+      <path {...draw(1)} d={`M60 222 ${HILLS}`} />
+      <circle {...draw(1)} cx="194" cy="150" r="12" />
+      {[264, 312].map((y, i) => <g key={y}><circle {...draw(2 + i)} cx="38" cy={y + 18} r="14" /><path {...draw(2 + i)} d={`M66 ${y + 11} h${i ? 104 : 136} M66 ${y + 27} h${i ? 62 : 84}`} /></g>)}
+      <rect className="hot h-fill" x="22" y="366" width="212" height="52" rx="26" />
+      <rect {...draw(4)} x="22" y="366" width="212" height="52" rx="26" />
+      <path {...draw(4)} d="M92 392 h72" />
+    </>
+  );
+}
+
+function Code(t: Say) {
+  const hello = t("Hola, mundo", "Hello, world");
+  const lines: [string, string, string][] = [["", "Product", " {"], ["  ", "Image", "(idea)"], ["  ", "Title", `("${hello}")`], ["  ", "List", "(steps)"], ["  ", "Button", `("${t("Empezar", "Start")}")`], ["", "", "}"]];
+  return (
+    <>
+      <rect className="g0" width="760" height="58" />
+      {[34, 58, 82].map((x) => <circle key={x} className="g2" cx={x} cy="29" r="7" />)}
+      {lines.map(([space, name, rest], i) => {
+        const y = 122 + i * 48;
+        return (
+          <g key={i} className="code">
+            <rect className={`hot m-only h-now h-now--${i}`} x="20" y={y - 27} width="376" height="40" rx="10" />
+            <text className="soft" x="36" y={y} fontSize="17">{i + 1}</text>
+            <text className={`h-type h-type--${i}`} x="66" y={y} fontSize="20"><tspan className="ink big">{space}{name}</tspan><tspan className="soft">{rest}</tspan></text>
+          </g>
+        );
+      })}
+      <rect className="g0" x="416" y="58" width="344" height="482" />
+      <rect className="seat" x="452" y="90" width="272" height="376" rx="28" />
+      <g className="h-pop h-pop--1"><rect className="g1" x="472" y="110" width="232" height="132" rx="16" /><path className="g3" d={`M520 226 ${HILLS}`} /><circle className="seat" cx="664" cy="142" r="13" /></g>
+      <text className="ink big h-pop h-pop--2" x="472" y="280" fontSize="23">{hello}</text>
+      <g className="h-pop h-pop--3">{[300, 344].map((y, i) => <g key={y}><circle className="g2" cx="486" cy={y + 16} r="13" /><Line x={512} y={y + 5} w={i ? 116 : 152} /><Line x={512} y={y + 21} w={i ? 70 : 92} tone="g1" /></g>)}</g>
+      <g className="h-pop h-pop--4"><rect className="hot" x="472" y="394" width="232" height="50" rx="25" /><text className="on-hot" x="588" y="425" textAnchor="middle" fontSize="17">{t("Empezar", "Start")}</text></g>
+    </>
+  );
+}
+
+function Product(t: Say) {
+  return (
+    <>
+      <rect className="g1" x="66" y="64" width="212" height="128" rx="18" />
+      <rect className="hot h-live" x="66" y="64" width="212" height="128" rx="18" />
+      <path className="seat" d={`M104 176 ${HILLS}`} /><circle className="seat h-sun" cx="238" cy="98" r="12" />
+      <text className="ink big" x="66" y="230" fontSize="24">{t("Hola, mundo", "Hello, world")}</text>
+      {[252, 304].map((y, i) => (
+        <g key={y}>
+          <circle className="g1" cx="80" cy={y + 18} r="14" />
+          <g className={`h-done h-done--${i}`}><circle className="hot" cx="80" cy={y + 18} r="14" /><path className="tick tick--ink" d={`M73 ${y + 18} l5 5 9 -10`} /></g>
+          <Line x={108} y={y + 6} w={i ? 104 : 136} /><Line x={108} y={y + 23} w={i ? 62 : 84} tone="g1" />
+        </g>
+      ))}
+      <g className="h-tap">
+        <rect className="g1" x="66" y="366" width="212" height="52" rx="26" />
+        <rect className="hot h-live" x="66" y="366" width="212" height="52" rx="26" />
+        <text className="on-hot" x="172" y="398" textAnchor="middle" fontSize="17">{t("Empezar", "Start")}</text>
+      </g>
+      {[0, 1, 2].map((i) => <circle key={i} className="g1" cx={112 + i * 60} cy="576" r="13" />)}
+    </>
+  );
+}
+
+const DRAW: Record<DrawingId, (t: Say) => ReactNode> = {
+  sketch: Sketch, code: Code, product: Product,
   rewe: Rewe, door: Door, thefork: TheFork, mercadolibre: MercadoLibre, gulfstream: Gulfstream, swiftkey: SwiftKey,
   comafi: Comafi, cbs: Cbs, acronis: Acronis,
 };
 
-export default function Screen({ id, lang, on = true }: { id: ScreenId; lang: Lang; on?: boolean }) {
+export default function Screen({ id, lang, on = true }: { id: DrawingId; lang: Lang; on?: boolean }) {
   return (
     <svg className="screen" data-on={on} viewBox={SHAPES[id] === "phone" ? "0 0 300 620" : "0 0 760 540"} preserveAspectRatio="xMidYMid slice" aria-hidden>
       {DRAW[id]((es, en) => (lang === "es" ? es : en))}

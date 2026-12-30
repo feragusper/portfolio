@@ -8,11 +8,10 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import Screen, { SHAPES } from "../components/Screen";
+import Screen, { SHAPES, type HeroId } from "../components/Screen";
 import { ME } from "../content/profile";
 import { LANGS, type Lang } from "../content/types";
 import { UI } from "../content/ui";
-import type { ScreenId } from "../content/work";
 
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const ROOT = path.join(__dirname, "..");
@@ -30,7 +29,7 @@ function shoot(name: string, body: React.ReactElement, width: number, height: nu
   execFileSync(CHROME, ["--headless=new", "--hide-scrollbars", "--force-device-scale-factor=1", `--user-data-dir=${tmp}/profile`, `--window-size=${width},${height}`, "--virtual-time-budget=8000", `--screenshot=${out}`, `file://${html}`], { stdio: "ignore", timeout: 60_000 });
 }
 
-const SPOTS: [ScreenId, React.CSSProperties][] = [["swiftkey", { left: 90, top: 330 }], ["mercadolibre", { right: 90, top: 330 }], ["gulfstream", { left: 290, top: 276 }]];
+const SPOTS: [HeroId, React.CSSProperties][] = [["sketch", { left: 62, top: 330 }], ["product", { right: 62, top: 330 }], ["code", { left: 290, top: 276 }]];
 
 function Share({ lang }: { lang: Lang }) {
   return (

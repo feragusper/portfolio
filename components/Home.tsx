@@ -12,7 +12,7 @@ import { UI } from "@/content/ui";
 import { STRENGTHS, WORK } from "@/content/work";
 import Bar from "./Bar";
 import Logo from "./Logo";
-import Screen, { SHAPES } from "./Screen";
+import Screen, { HERO, SHAPES } from "./Screen";
 
 const year = (date?: string) => date?.slice(3);
 
@@ -44,9 +44,7 @@ export default function Home({ lang }: { lang: Lang }) {
             <a className="site__link" href={docUrl("cv", lang)} data-umami-event="cv-download" data-umami-event-format={`cv-${lang}`} target="_blank" rel="noopener">{UI.cv[lang]}</a>
           </p>
           <div className="site__lineup" aria-hidden>
-            <div className="device" data-shape="phone"><Screen id="swiftkey" lang={lang} /></div>
-            <div className="device" data-shape="wide"><Screen id="gulfstream" lang={lang} /></div>
-            <div className="device" data-shape="phone"><Screen id="mercadolibre" lang={lang} /></div>
+            {HERO.map((id) => <div key={id} className="device" data-shape={SHAPES[id]}><Screen id={id} lang={lang} /></div>)}
           </div>
         </section>
 

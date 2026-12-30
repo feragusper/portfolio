@@ -9,8 +9,8 @@ import type { ScreenId } from "@/content/work";
 export type Shape = "phone" | "wide";
 
 export const SHAPES: Record<ScreenId, Shape> = {
-  rewe: "wide", latch: "phone", thefork: "phone", mercadolibre: "phone", gulfstream: "wide", swiftkey: "phone",
-  nubi: "phone", smithsonian: "wide", acronis: "phone", jumptap: "wide",
+  rewe: "wide", door: "phone", thefork: "phone", mercadolibre: "phone", gulfstream: "wide", swiftkey: "phone",
+  comafi: "phone", cbs: "wide", acronis: "phone", jumptap: "wide",
 };
 
 type Say = (es: string, en: string) => string;
@@ -44,7 +44,7 @@ function Rewe(t: Say) {
   );
 }
 
-function Latch(t: Say) {
+function Door(t: Say) {
   return (
     <>
       <text className="ink big" x="150" y="112" textAnchor="middle" fontSize="23">{t("Entrada principal", "Main entrance")}</text>
@@ -152,7 +152,7 @@ function SwiftKey(t: Say) {
   );
 }
 
-function Nubi(t: Say) {
+function Comafi(t: Say) {
   return (
     <>
       <rect className="hot" x="16" y="56" width="268" height="58" rx="18" />
@@ -170,7 +170,7 @@ function Nubi(t: Say) {
   );
 }
 
-function Smithsonian(t: Say) {
+function Cbs(t: Say) {
   return (
     <>
       <rect className="g1" width="760" height="346" />
@@ -230,8 +230,8 @@ function Jumptap(t: Say) {
 }
 
 const DRAW: Record<ScreenId, (t: Say) => ReactNode> = {
-  rewe: Rewe, latch: Latch, thefork: TheFork, mercadolibre: MercadoLibre, gulfstream: Gulfstream, swiftkey: SwiftKey,
-  nubi: Nubi, smithsonian: Smithsonian, acronis: Acronis, jumptap: Jumptap,
+  rewe: Rewe, door: Door, thefork: TheFork, mercadolibre: MercadoLibre, gulfstream: Gulfstream, swiftkey: SwiftKey,
+  comafi: Comafi, cbs: Cbs, acronis: Acronis, jumptap: Jumptap,
 };
 
 export default function Screen({ id, lang, on = true }: { id: ScreenId; lang: Lang; on?: boolean }) {

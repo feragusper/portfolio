@@ -50,7 +50,7 @@ export const PRODUCTS = [
     },
     badge: "Private aviation",
     tags: ["Java", "Android SDK", "Dagger 2", "ButterKnife", "RxJava", "Retrofit"],
-    link: "https://play.google.com/store/apps/details?id=com.gulfstream.cabincomfort",
+    link: "https://play.google.com/store/apps/details?id=com.gulfstream.gcms.client.cabincomfort",
   },
   {
     id: "mercadolibre",

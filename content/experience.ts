@@ -33,7 +33,7 @@ export const EXPERIENCE: Job[] = [
       { es: "Proyectos fullstack que miden métricas internas, como la deuda técnica y la calidad del código en los repositorios móviles.", en: "Fullstack projects that measure internal metrics, such as technical debt and code quality across the mobile repositories." },
       { es: "Participo en el grupo de arquitectura móvil: evaluación de herramientas de IA, estándares y trabajo con agentes.", en: "Part of the mobile architecture group: evaluation of AI tools, standards and agentic workflows." },
     ],
-    tags: ["Kotlin", "Jetpack Compose", "Compose Multiplatform", "MVI", "TypeScript", "GitLab CI/CD", "MCP", "AI agents"],
+    tags: ["Kotlin", "Jetpack Compose", "KMP", "Compose Multiplatform", "MVI", "TypeScript", "GitLab", "MCP", "AI agents"],
   },
   {
     id: "latch",

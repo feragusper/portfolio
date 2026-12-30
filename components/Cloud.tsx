@@ -45,16 +45,26 @@ function fill(radii: number[], width: number, height: number) {
   return placed;
 }
 
-/** The flattest box that holds every circle, so that the cloud has even edges and lines up with the text. */
+/** Packs the circles into boxes of slightly different widths and keeps the one that best fills the corner next to the title. */
 function pack(radii: number[], maxWidth: number, shape: number) {
   const area = radii.reduce((sum, r) => sum + Math.PI * (r + GAP / 2) ** 2, 0);
-  const box = Math.min(maxWidth, Math.sqrt(area / 0.74 / shape));
-  let placed: Circle[] | null = null;
-  for (let height = area / 0.9 / box; !placed; height += 3) placed = fill(radii, box, height);
-  const left = Math.min(...placed.map((c) => c.x - c.r)), width = Math.max(...placed.map((c) => c.x + c.r)) - left;
-  const top = Math.min(...placed.map((c) => c.y - c.r)), height = Math.max(...placed.map((c) => c.y + c.r)) - top;
+  const ideal = Math.min(maxWidth, Math.sqrt(area / 0.74 / shape));
+  const options = [0.88, 0.91, 0.94, 0.97, 1, 1.03, 1.06].filter((k) => ideal * k <= maxWidth).flatMap((k) => {
+    const box = ideal * k;
+    let placed: Circle[] | null = null;
+    for (let height = area / 0.9 / box; !placed; height += 3) placed = fill(radii, box, height);
+    const left = Math.min(...placed.map((c) => c.x - c.r)), width = Math.max(...placed.map((c) => c.x + c.r)) - left;
+    const top = Math.min(...placed.map((c) => c.y - c.r)), height = Math.max(...placed.map((c) => c.y + c.r)) - top;
+    // The same cloud, mirrored each way.
+    return [[false, false], [true, false], [false, true], [true, true]].map(([h, v]) => {
+      const circles = placed.map((c) => ({ x: h ? width - c.x + left : c.x - left, y: v ? height - c.y + top : c.y - top, r: c.r }));
+      const corner = Math.min(...circles.map((c) => Math.hypot(c.x, c.y) - c.r));
+      return { width, height, circles, score: corner + height * 0.5 };
+    });
+  });
+  const { width, height, circles } = options.reduce((best, o) => (o.score < best.score ? o : best));
   const pct = (n: number, of: number) => `${((n / of) * 100).toFixed(2)}%`;
-  return { width: width.toFixed(1), ratio: `${width.toFixed(1)} / ${height.toFixed(1)}`, spots: placed.map((c) => [pct(c.x - left, width), pct(c.y - top, height)]) };
+  return { width: width.toFixed(1), ratio: `${width.toFixed(1)} / ${height.toFixed(1)}`, spots: circles.map((c) => [pct(c.x, width), pct(c.y, height)]) };
 }
 
 /** What a project used, as circles: the bigger, the more weight in the project. Laid out twice, for wide and narrow screens. */

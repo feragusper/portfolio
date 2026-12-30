@@ -19,7 +19,7 @@ export const UI = {
   cv: { es: "Descargar CV", en: "Download CV" },
   cvAts: { es: "CV en texto simple", en: "Plain text CV" },
   work: { es: "Casos de estudio", en: "Case studies" },
-  some: { es: "Algunos de los productos en los que trabajé o colaboré a lo largo de los años.", en: "Some of the products I have worked on or contributed to over the years." },
+  some: { es: "Algunos de los productos en los que trabajé a lo largo de los años.", en: "Some of the products I have worked on over the years." },
   more: { es: "Ver más", en: "Read more" },
   role: { es: "Rol", en: "Role" },
   when: { es: "Período", en: "Period" },
@@ -41,7 +41,6 @@ export const UI = {
   },
   toolbox: { es: "Ver mi toolbox", en: "See my toolbox" },
   stack: { es: "Stack y herramientas", en: "Stack and tools" },
-  tech: { es: "Tecnologías", en: "Technologies" },
   talk: { es: "Conversemos", en: "Let's talk" },
   speaks: { es: "Español nativo e inglés profesional.", en: "Native Spanish and professional English." },
 } satisfies Record<string, Text>;

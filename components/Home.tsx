@@ -95,7 +95,7 @@ export default function Home({ lang }: { lang: Lang }) {
         </section>
 
         <section className="site__path">
-          <h2>{UI.tech[lang]}</h2>
+          <h2>{UI.stack[lang]}</h2>
           <dl>{SKILLS.map((s) => <div key={s.label.en}><dt>{s.label[lang]}</dt><dd>{s.items.join(", ")}</dd></div>)}</dl>
         </section>
 

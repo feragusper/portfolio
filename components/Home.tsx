@@ -64,9 +64,9 @@ export default function Home({ lang }: { lang: Lang }) {
                 <article key={w.id} data-on={i === active}>
                   <div className="site__inline" aria-hidden><div className="device" data-shape={SHAPES[w.id]}><Screen id={w.id} lang={lang} /></div></div>
                   <h3><Logo work={w} /></h3>
-                  <p className="site__role">{w.role[lang]}<span>{w.when[lang]}</span></p>
                   <p className="site__what">{w.what[lang]}</p>
                   <p className="site__mine">{w.mine[lang]}</p>
+                  <p className="site__year">{w.year}</p>
                   <Link className="site__link" href={`/${lang}/${w.id}`} aria-label={`${UI.more[lang]}: ${w.name}`} data-umami-event="case-open" data-umami-event-case={w.id}>{UI.more[lang]}</Link>
                 </article>
               ))}

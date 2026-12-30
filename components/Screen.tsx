@@ -10,7 +10,7 @@ export type Shape = "phone" | "wide";
 
 export const SHAPES: Record<ScreenId, Shape> = {
   rewe: "wide", door: "phone", thefork: "phone", mercadolibre: "phone", gulfstream: "wide", swiftkey: "phone",
-  comafi: "phone", cbs: "wide", acronis: "phone", jumptap: "wide",
+  comafi: "phone", cbs: "wide", acronis: "phone",
 };
 
 type Say = (es: string, en: string) => string;
@@ -20,7 +20,7 @@ const Line = ({ x, y, w, h = 9, tone = "g3" }: { x: number; y: number; w: number
 
 function Rewe(t: Say) {
   const left = [120, 270, 420];
-  const right: [number, string][] = [[120, t("Estándares", "Standards")], [270, t("Herramientas", "Tools")], [420, t("Agentes", "Agents")]];
+  const right: [number, string][] = [[120, "MCP"], [270, "Skills"], [420, "Blueprints"]];
   return (
     <>
       {left.map((y) => <path key={y} className="wire" d={`M176 ${y} C260 ${y} 250 270 318 270`} />)}
@@ -32,8 +32,8 @@ function Rewe(t: Say) {
         </g>
       ))}
       <rect className="hot" x="318" y="208" width="124" height="124" rx="30" />
-      <text className="on-hot" x="380" y="266" textAnchor="middle" fontSize="17">{t("Servidor", "MCP")}</text>
-      <text className="on-hot" x="380" y="289" textAnchor="middle" fontSize="17">{t("MCP", "server")}</text>
+      <text className="on-hot" x="380" y="266" textAnchor="middle" fontSize="17">{t("Catálogo", "AI")}</text>
+      <text className="on-hot" x="380" y="289" textAnchor="middle" fontSize="17">{t("de IA", "catalog")}</text>
       {right.map(([y, name]) => (
         <g key={y}>
           <rect className="g0" x="560" y={y - 34} width="148" height="68" rx="16" />
@@ -208,30 +208,9 @@ function Acronis(t: Say) {
   );
 }
 
-function Jumptap(t: Say) {
-  const bids: [number, string][] = [[210, "$ 0,42"], [160, "$ 0,35"], [184, "$ 0,28"]];
-  return (
-    <>
-      <text className="ink big" x="44" y="72" fontSize="26">{t("Campañas", "Campaigns")}</text>
-      <rect className="g0" x="44" y="100" width="672" height="186" rx="20" />
-      {[64, 92, 78, 118, 104, 142, 126, 150].map((h, i) => <rect key={i} className={i > 4 ? "hot" : "g2"} x={74 + i * 79} y={268 - h} width="52" height={h} rx="9" />)}
-      {bids.map(([w, bid], i) => {
-        const y = 310 + i * 68;
-        return (
-          <g key={bid}>
-            <rect className="g0" x="44" y={y} width="672" height="56" rx="15" /><rect className="g3" x="62" y={y + 14} width="28" height="28" rx="8" />
-            <Line x={108} y={y + 23} w={w} /><Line x={384} y={y + 23} w={110} tone="g2" />
-            <rect className="hot" x="590" y={y + 11} width="108" height="34" rx="17" /><text className="on-hot" x="644" y={y + 34} textAnchor="middle" fontSize="17">{t(bid, bid.replace(",", "."))}</text>
-          </g>
-        );
-      })}
-    </>
-  );
-}
-
 const DRAW: Record<ScreenId, (t: Say) => ReactNode> = {
   rewe: Rewe, door: Door, thefork: TheFork, mercadolibre: MercadoLibre, gulfstream: Gulfstream, swiftkey: SwiftKey,
-  comafi: Comafi, cbs: Cbs, acronis: Acronis, jumptap: Jumptap,
+  comafi: Comafi, cbs: Cbs, acronis: Acronis,
 };
 
 export default function Screen({ id, lang, on = true }: { id: ScreenId; lang: Lang; on?: boolean }) {

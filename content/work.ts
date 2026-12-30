@@ -1,18 +1,26 @@
 import type { Text } from "./types";
 
-export type ScreenId = "rewe" | "door" | "thefork" | "comafi" | "cbs" | "mercadolibre" | "gulfstream" | "acronis" | "swiftkey" | "jumptap";
+export type ScreenId = "rewe" | "door" | "thefork" | "comafi" | "cbs" | "mercadolibre" | "gulfstream" | "acronis" | "swiftkey";
 
 export type Work = {
   /** Also the address of the case: /es/swiftkey. */
   id: ScreenId;
   name: string;
+  /** The home page shows only this year; the case page tells the whole period. */
+  year: number;
   when: Text;
   role: Text;
+  team: Text;
+  sector: Text;
   /** The home page shows these two; the case page tells them in full. */
   what: Text;
   mine: Text;
-  project: Text[];
-  contribution: Text[];
+  challenge: Text[];
+  story: Text[];
+  /** Real figures only. `company` marks the ones about the company or the product as a whole, which need a source. */
+  results: { value: Text; label: Text; company?: boolean }[];
+  sources: { label: Text; url: string }[];
+  learned: Text[];
   tags: string[];
   /** Files in public/logos: <id>.svg in color and <id>-ink.svg. `word` means that the logo already spells the name, and is its height relative to the title. */
   logo?: { size: [number, number]; word?: number; png?: boolean };
@@ -25,174 +33,268 @@ const PLAY = { es: "Ver en Google Play", en: "View on Google Play" };
 const SITE = { es: "Sitio web", en: "Website" };
 const play = (id: string) => ({ label: PLAY, url: `https://play.google.com/store/apps/details?id=${id}` });
 
-/** Case studies. Every claim comes from experience.ts, products.ts or his LinkedIn profile. */
+/** Case studies. The stories are Fernando's own account; figures about a company come from the sources listed in each case. */
 export const WORK: Work[] = [
   {
-    id: "rewe", name: "REWE digital", logo: { size: [210, 37.62], word: .93 }, brand: { color: "#cc071e", on: "#fff" }, when: { es: "Desde 2025", en: "Since 2025" },
+    id: "rewe", name: "REWE digital", year: 2025, logo: { size: [210, 37.62], word: .93 }, brand: { color: "#cc071e", on: "#fff" },
+    when: { es: "Desde 2025", en: "Since 2025" },
     role: { es: "Ingeniero de software sénior", en: "Senior Software Engineer" },
-    what: { es: "Software para una de las mayores cadenas de supermercados de Alemania.", en: "Software for one of Germany's largest grocery retailers." },
-    mine: { es: "Trabajo en el equipo de plataforma: el sistema de diseño, herramientas internas y un servidor MCP para desarrollar con IA.", en: "I work on the platform team: the design system, internal tools and an MCP server for developing with AI." },
-    project: [
-      { es: "REWE digital desarrolla la tecnología de una de las mayores cadenas de supermercados de Alemania. Sus herramientas internas de logística, preparación de pedidos y operación de tiendas se usan todos los días en todo el país.", en: "REWE digital builds the technology of one of Germany's largest grocery retailers. Its internal tools for logistics, fulfillment and store operations are used every day across the country." },
-      { es: "Formo parte de un equipo de plataforma que crea la infraestructura, las bibliotecas y las herramientas que comparten todos los equipos de Android.", en: "I am part of a platform team that builds the infrastructure, libraries and tools shared by all the Android teams." },
+    team: { es: "España y Alemania", en: "Spain and Germany" },
+    sector: { es: "Retail", en: "Retail" },
+    what: { es: "Herramientas de IA y bibliotecas para quienes desarrollan el software de un gigante alemán del retail.", en: "AI tools and libraries for the developers behind a German retail giant." },
+    mine: { es: "Un catálogo de MCP, skills y blueprints, un sistema de diseño y las bases que comparten todas las apps.", en: "A catalog of MCPs, skills and blueprints, a design system and the foundations every app shares." },
+    challenge: [
+      { es: "En REWE, el software mueve tiendas y almacenes en toda Alemania. Muchos equipos construyen apps móviles al mismo tiempo, y cada uno necesita resolver lo mismo: identificar usuarios, conectarse a los servicios, escanear productos, verse como REWE.", en: "At REWE, software runs stores and warehouses all over Germany. Many teams build mobile apps at the same time, and each one has to solve the same things: identify users, connect to services, scan products, look like REWE." },
+      { es: "Nuestro equipo de plataforma existe para que lo resuelvan una sola vez. Y ahora, además, para que puedan desarrollar con IA sin que cada uno empiece de cero.", en: "Our platform team exists so that they solve them only once. And now, also, so that they can develop with AI without each one starting from scratch." },
     ],
-    contribution: [
-      { es: "Desarrollo y hago evolucionar el sistema de diseño de REWE con Jetpack Compose y Compose Multiplatform: los temas basados en tokens y el catálogo de componentes.", en: "I build and evolve the REWE design system with Jetpack Compose and Compose Multiplatform: token-based theming and the component catalog." },
-      { es: "En el grupo de arquitectura móvil evalúo herramientas de IA, defino estándares y desarrollé un servidor MCP propio, que da a los asistentes el contexto específico de la compañía.", en: "In the mobile architecture group I evaluate AI tools, set standards and developed a custom MCP server that gives assistants the company's specific context." },
-      { es: "También creé herramientas que monitorean todos los repositorios móviles, para hacer visibles la deuda técnica y la calidad del código.", en: "I also built tools that monitor every mobile repository, to make technical debt and code quality visible." },
+    story: [
+      { es: "Lo más importante de mi trabajo hoy es la IA. Construimos un catálogo de herramientas para el desarrollo móvil: servidores MCP, skills y blueprints que les dan a los asistentes el contexto y los estándares de la compañía.", en: "The most important part of my work today is AI. We build a catalog of tools for mobile development: MCP servers, skills and blueprints that give assistants the company's context and standards." },
+      { es: "Debajo de eso están las bibliotecas que usan los equipos: autenticación, redes, imágenes, Chromium, escaneo, el sistema de diseño y muchas otras hechas a medida para los almacenes.", en: "Underneath are the libraries the teams rely on: authentication, networking, images, Chromium, scanning, the design system and many others custom-made for the warehouses." },
+      { es: "También creamos proyectos fullstack que miden distintas métricas dentro de REWE, para ver con datos el estado de los proyectos.", en: "We also create fullstack projects that measure different metrics inside REWE, to see the state of the projects with data." },
     ],
-    tags: ["Kotlin", "Jetpack Compose", "Compose Multiplatform", "Kotlin Multiplatform", "MVI", "Coroutines", "Flow", "Hilt", "MCP", "AI agents", "TypeScript", "Angular", "Cypress", "GitLab CI/CD", "Helm", "Kubernetes", "Figma"],
+    results: [
+      { value: { es: "6+", en: "6+" }, label: { es: "áreas cubiertas por bibliotecas compartidas, de autenticación a escaneo", en: "areas covered by shared libraries, from authentication to scanning" } },
+      { value: { es: "€100.400 M", en: "€100.4B" }, label: { es: "facturó REWE Group en 2025", en: "in REWE Group revenue in 2025" }, company: true },
+      { value: { es: "380.000", en: "380,000" }, label: { es: "personas trabajan en el grupo", en: "people work at the group" }, company: true },
+    ],
+    sources: [{ label: { es: "REWE Group, 2025", en: "REWE Group, 2025" }, url: "https://www.rewe-group.com/en/annual-report-rewe-group-2025/" }],
+    learned: [
+      { es: "Cómo llevar la IA al trabajo diario de muchos equipos, con criterio y estándares comunes. Y cómo funciona el retail a una escala enorme, donde cada decisión técnica llega a operaciones reales.", en: "How to bring AI into the daily work of many teams, with judgment and common standards. And how retail works at an enormous scale, where every technical decision reaches real operations." },
+    ],
+    tags: ["Kotlin", "Jetpack Compose", "Compose Multiplatform", "Kotlin Multiplatform", "MVI", "Coroutines", "Flow", "Hilt", "MCP", "AI agents", "TypeScript", "Angular", "Cypress", "GitLab CI/CD", "Helm", "Kubernetes", "Figma", "Skills", "Blueprints", "Design systems"],
     links: [{ label: SITE, url: "https://www.rewe-digital.com" }],
   },
   {
-    id: "door", name: "DOOR (ex Latch)", logo: { size: [240, 240] }, brand: { color: "#1a1a1a", on: "#fff" }, when: { es: "2023 a 2025", en: "2023 to 2025" },
+    id: "door", name: "DOOR (ex Latch)", year: 2024, logo: { size: [240, 240] }, brand: { color: "#1a1a1a", on: "#fff" },
+    when: { es: "2023 a 2025", en: "2023 to 2025" },
     role: { es: "Desarrollador Android sénior", en: "Senior Android Engineer" },
-    what: { es: "Accesos, intercomunicadores y gestión de edificios inteligentes.", en: "Access control, intercoms and management for smart buildings." },
-    mine: { es: "Desarrollé funciones de Android conectadas con intercomunicadores y sistemas de acceso, para edificios residenciales y comerciales.", en: "I built Android features connected to intercoms and access systems, for residential and commercial buildings." },
-    project: [
-      { es: "DOOR, antes Latch, es una plataforma para edificios residenciales y comerciales. Reúne cerraduras, intercomunicadores y gestión del edificio, y permite abrir la puerta desde el teléfono.", en: "DOOR, formerly Latch, is a platform for residential and commercial buildings. It brings together locks, intercoms and building management, and opens the door from the phone." },
-      { es: "Es software que depende de dispositivos físicos: si algo falla, alguien se queda fuera de su casa.", en: "The software depends on physical devices: if something fails, somebody is locked out of their home." },
+    team: { es: "Estados Unidos, Europa y Argentina", en: "United States, Europe and Argentina" },
+    sector: { es: "Real estate e IoT", en: "Real estate and IoT" },
+    what: { es: "Una app nueva para edificios inteligentes, desde cero hasta los primeros edificios en producción.", en: "A new app for smart buildings, from scratch to the first buildings in production." },
+    mine: { es: "Primero construimos los cimientos. Después, el producto encima, mientras la app anterior seguía en marcha.", en: "First we built the foundations. Then the product on top, while the previous app kept running." },
+    challenge: [
+      { es: "Latch abría puertas desde el teléfono en edificios de Estados Unidos. En 2023 asumió la dirección Jamie Siminoff, el fundador de Ring, y la compañía decidió reinventarse como DOOR.", en: "Latch opened doors from the phone in buildings across the United States. In 2023 Jamie Siminoff, the founder of Ring, became its CEO, and the company decided to reinvent itself as DOOR." },
+      { es: "Había que mantener la app existente, de la que dependían los residentes para entrar a su casa, y al mismo tiempo crear la nueva desde cero.", en: "We had to maintain the existing app, which residents depended on to get into their homes, and create the new one from scratch at the same time." },
     ],
-    contribution: [
-      { es: "Trabajé en remoto en varias iniciativas de Android para edificios inteligentes e IoT, junto a producto, diseño y DevOps. Las funciones siguen una arquitectura limpia con VIPER y MVI.", en: "I worked remotely on several Android initiatives for smart buildings and IoT, together with product, design and DevOps. The features follow a clean architecture with VIPER and MVI." },
-      { es: "Cuidé la estabilidad del producto con pruebas automatizadas y con el seguimiento de errores en Bugsnag y Datadog.", en: "I looked after the stability of the product with automated tests and by tracking errors in Bugsnag and Datadog." },
-      { es: "También mejoré la integración y la entrega continuas con GitHub Actions, CircleCI y Bitrise.", en: "I also improved continuous integration and delivery with GitHub Actions, CircleCI and Bitrise." },
+    story: [
+      { es: "Empezamos por los cimientos: persistencia, redes, arquitectura, presentación, autenticación y registro de eventos, cada uno como una biblioteca propia.", en: "We started with the foundations: persistence, networking, architecture, presentation, authentication and logging, each one as its own library." },
+      { es: "Sumamos una capa de webviews para publicar funciones rápido y medirlas antes de invertir en la versión nativa. Y armamos todo el pipeline de publicación, con su monitoreo.", en: "We added a webview layer to ship features fast and measure them before investing in the native version. And we built the whole release pipeline, with its monitoring." },
+      { es: "Con esa base lista, construimos el producto encima y publicamos la primera versión, con edificios que ya la usaban.", en: "With that base in place, we built the product on top and shipped the first release, with buildings already using it." },
     ],
-    tags: ["Kotlin", "Jetpack Compose", "Coroutines", "Flow", "Ktor", "OkHttp", "VIPER", "MVI", "Clean Architecture", "IoT", "OpenAPI", "JUnit", "MockK", "Turbine", "Bugsnag", "Datadog", "GitHub Actions", "CircleCI", "Bitrise"],
+    results: [
+      { value: { es: "0 → 1", en: "0 → 1" }, label: { es: "de un proyecto vacío a edificios usándolo en producción", en: "from an empty project to buildings using it in production" } },
+      { value: { es: "6", en: "6" }, label: { es: "capas de base construidas como bibliotecas", en: "foundation layers built as libraries" } },
+      { value: { es: "US$ 1.560 M", en: "$1.56B" }, label: { es: "fue la valuación de Latch al anunciar su salida a bolsa, en 2021", en: "was Latch's valuation when it announced its listing, in 2021" }, company: true },
+    ],
+    sources: [{ label: { es: "Latham & Watkins, 2021", en: "Latham & Watkins, 2021" }, url: "https://www.lw.com/news/latham-watkins-advises-latch-proposed-billion-merger-innovation-acquisitions-corp" }, { label: { es: "TechCrunch, 2023", en: "TechCrunch, 2023" }, url: "https://techcrunch.com/2023/09/05/latch-is-becoming-door-com" }],
+    learned: [
+      { es: "A diseñar los cimientos de un producto pensado para crecer, y a trabajar con dispositivos físicos, donde un error deja a alguien en la puerta. También fue donde profundicé en MVI, Flow y corrutinas.", en: "To design the foundations of a product meant to grow, and to work with physical devices, where a bug leaves somebody at the door. It is also where I went deep into MVI, Flow and coroutines." },
+    ],
+    tags: ["Kotlin", "Jetpack Compose", "Coroutines", "Flow", "Ktor", "OkHttp", "VIPER", "MVI", "Clean Architecture", "IoT", "OpenAPI", "JUnit", "MockK", "Turbine", "Bugsnag", "Datadog", "GitHub Actions", "CircleCI", "Bitrise", "WebViews"],
     links: [play("com.latch.android.latchapp"), { label: SITE, url: "https://door.com" }],
   },
   {
-    id: "thefork", name: "TheFork", logo: { size: [390, 362], png: true }, brand: { color: "#82ff6e", on: "#00645a" }, when: { es: "2021 a 2024", en: "2021 to 2024" },
+    id: "thefork", name: "TheFork", year: 2022, logo: { size: [390, 362], png: true }, brand: { color: "#82ff6e", on: "#00645a" },
+    when: { es: "2021 a 2024", en: "2021 to 2024" },
     role: { es: "Desarrollador Android sénior", en: "Senior Android Engineer" },
-    what: { es: "Una de las mayores plataformas de reservas de restaurantes de Europa, parte de TripAdvisor.", en: "One of Europe's largest restaurant booking platforms, part of TripAdvisor." },
-    mine: { es: "Desarrollé funciones de la app, migré pantallas a Jetpack Compose y trabajé con pruebas A/B para decidir con datos.", en: "I built features for the app, migrated screens to Jetpack Compose and worked with A/B tests to decide with data." },
-    project: [
-      { es: "TheFork conecta a millones de personas con restaurantes: permite encontrar uno y reservar una mesa desde el teléfono. Forma parte de TripAdvisor.", en: "TheFork connects millions of people with restaurants: it lets them find one and book a table from their phone. It is part of TripAdvisor." },
-      { es: "Con un producto de ese tamaño, los cambios se prueban con usuarios reales antes de llegar a todos.", en: "In a product of that size, changes are tested with real users before they reach everyone." },
+    team: { es: "Francia, Italia y Argentina", en: "France, Italy and Argentina" },
+    sector: { es: "Restaurantes y reservas", en: "Restaurants and bookings" },
+    what: { es: "El crecimiento de una de las mayores apps de reservas de restaurantes de Europa.", en: "Growth at one of Europe's largest restaurant booking apps." },
+    mine: { es: "Mejoramos cada paso que acerca a una persona a su próxima mesa, hasta renovar por completo la pantalla de inicio.", en: "We improved every step that brings a person closer to their next table, up to a full revamp of the home screen." },
+    challenge: [
+      { es: "TheFork ya funcionaba, y a gran escala. El reto no era lanzar algo nuevo, sino mejorar un producto que millones de personas usan, sin interrumpirlo.", en: "TheFork already worked, and at a large scale. The challenge was not to launch something new, but to improve a product that millions of people use, without interrupting it." },
+      { es: "Desde el equipo de growth nos ocupamos de los momentos que deciden si alguien vuelve: la primera entrada, el registro, los puntos y las reseñas.", en: "On the growth team we took care of the moments that decide whether somebody comes back: the first visit, signing up, the points and the reviews." },
     ],
-    contribution: [
-      { es: "Durante dos años y medio trabajé en remoto en varias iniciativas de la app de Android, junto a producto y diseño, con MVP y una arquitectura limpia.", en: "For two and a half years I worked remotely on several initiatives of the Android app, together with product and design, with MVP and a clean architecture." },
-      { es: "Participé en la migración de la interfaz a Jetpack Compose y en la conexión con los servicios mediante Apollo GraphQL.", en: "I took part in migrating the interface to Jetpack Compose and in connecting the app to its services with Apollo GraphQL." },
-      { es: "Usé Firebase para las pruebas A/B, la configuración remota y el seguimiento de errores, y pruebas automatizadas con JUnit, Mockito y Spek.", en: "I used Firebase for A/B testing, remote configuration and crash tracking, and automated tests with JUnit, Mockito and Spek." },
+    story: [
+      { es: "Mejoramos el flujo de reseñas, el programa de puntos, la autenticación y la bienvenida a los usuarios nuevos, con pruebas A/B para decidir con datos.", en: "We improved the review flow, the loyalty points, authentication and the welcome for new users, with A/B tests to decide with data." },
+      { es: "En la última etapa llegó lo más ambicioso: un revamp completo del inicio, la pantalla por la que pasa todo el mundo.", en: "The last stage brought the most ambitious part: a complete revamp of the home, the screen everybody goes through." },
+      { es: "Lo acompañamos con refactors importantes, la adopción de Jetpack Compose desde su versión beta y automatizaciones para el trabajo diario del equipo.", en: "It came with major refactors, the adoption of Jetpack Compose since its beta and automation for the team's daily work." },
+    ],
+    results: [
+      { value: { es: "5", en: "5" }, label: { es: "flujos clave mejorados: inicio, bienvenida, acceso, puntos y reseñas", en: "key flows improved: home, onboarding, sign-in, points and reviews" } },
+      { value: { es: "20 M+", en: "20M+" }, label: { es: "de reseñas verificadas reúne TheFork", en: "verified reviews on TheFork" }, company: true },
+      { value: { es: "40 M+", en: "40M+" }, label: { es: "de descargas suma la app", en: "downloads of the app" }, company: true },
+    ],
+    sources: [{ label: { es: "TheFork en Trustpilot", en: "TheFork on Trustpilot" }, url: "https://uk.trustpilot.com/review/thefork.com" }],
+    learned: [
+      { es: "A evolucionar un producto grande y en marcha con iniciativas ambiciosas y refactors profundos. Aprendí mucho de testing y RxJava, y di mis primeros pasos con Compose.", en: "To evolve a large, live product with ambitious initiatives and deep refactors. I learned a lot about testing and RxJava, and took my first steps with Compose." },
     ],
     tags: ["Kotlin", "Jetpack Compose", "RxJava", "Apollo GraphQL", "Retrofit", "OkHttp", "MVP", "Clean Architecture", "Firebase", "A/B testing", "Remote Config", "JUnit", "Mockito", "Spek", "GitHub Actions", "Jenkins", "Figma"],
     links: [play("com.lafourchette.lafourchette"), { label: SITE, url: "https://www.thefork.com" }],
   },
   {
-    id: "comafi", name: "Comafi", logo: { size: [30, 33] }, brand: { color: "#01866c", on: "#fff" }, when: { es: "2019 a 2021", en: "2019 to 2021" },
+    id: "comafi", name: "Comafi", year: 2020, logo: { size: [30, 33] }, brand: { color: "#01866c", on: "#fff" },
+    when: { es: "2019 a 2021", en: "2019 to 2021" },
     role: { es: "Desarrollador Android sénior, con intive", en: "Senior Android Engineer, with intive" },
-    what: { es: "Nubi, la billetera digital del Grupo Comafi, en Argentina.", en: "Nubi, the digital wallet of Grupo Comafi, in Argentina." },
-    mine: { es: "Lideré decisiones técnicas y desarrollé el acceso con biometría, las transacciones y las notificaciones en tiempo real.", en: "I led technical decisions and built biometric access, transactions and real-time notifications." },
-    project: [
-      { es: "Nubi es la fintech del Grupo Comafi, uno de los grupos financieros de Argentina. Su billetera digital permite manejar el dinero desde el teléfono.", en: "Nubi is the fintech of Grupo Comafi, a financial group in Argentina. Its digital wallet lets people manage their money from the phone." },
-      { es: "En una app así, la seguridad es parte del producto. Cada operación tiene que ser simple y, a la vez, estar protegida.", en: "In an app like this, security is part of the product. Every operation has to be simple and protected at the same time." },
+    team: { es: "Argentina", en: "Argentina" },
+    sector: { es: "Fintech", en: "Fintech" },
+    what: { es: "Nubi, la billetera digital del Grupo Comafi, desde antes de su primera versión.", en: "Nubi, the digital wallet of Grupo Comafi, since before its first release." },
+    mine: { es: "Transferencias, pagos de servicios, tarjetas y pagos con NFC, construidos para salir a producción.", en: "Transfers, bill payments, cards and NFC payments, built to go live." },
+    challenge: [
+      { es: "Nubi es la fintech del Grupo Comafi: una empresa pequeña dentro de un banco. Tenía la agilidad de una startup y las exigencias de quien cuida el dinero de otros.", en: "Nubi is the fintech of Grupo Comafi: a small company inside a bank. It had the agility of a startup and the demands of looking after other people's money." },
+      { es: "Me sumé en una etapa temprana, antes de la primera versión, cuando el producto todavía estaba por construirse.", en: "I joined at an early stage, before the first release, when the product was still to be built." },
     ],
-    contribution: [
-      { es: "Desde intive, combiné el liderazgo técnico con el desarrollo. Tomé decisiones de arquitectura, con MVVM y una arquitectura limpia, y trabajé con producto y diseño desde la etapa de descubrimiento.", en: "At intive, I combined technical leadership with development. I made architecture decisions, with MVVM and a clean architecture, and worked with product and design from the discovery stage." },
-      { es: "Desarrollé la autenticación de usuarios con biometría y Facephi, el manejo de transacciones y las notificaciones en tiempo real.", en: "I built user authentication with biometrics and Facephi, transaction handling and real-time notifications." },
-      { es: "También coordiné procesos ágiles y trabajé con DevOps para que las publicaciones fueran estables.", en: "I also coordinated agile processes and worked with DevOps to keep releases stable." },
+    story: [
+      { es: "Construimos el recorrido completo de la billetera: registro y autenticación, transferencias, pago de servicios, gestión de tarjetas y pagos con NFC.", en: "We built the complete journey of the wallet: registration and authentication, transfers, bill payments, card management and NFC payments." },
+      { es: "Participé en las decisiones técnicas y desarrollé el acceso con biometría, para que cada operación fuera simple y segura a la vez.", en: "I took part in the technical decisions and built biometric access, so that every operation was simple and safe at the same time." },
+      { es: "También armamos lo que no se ve: los pipelines de publicación y la integración con Firebase, para llegar a producción con confianza.", en: "We also set up what nobody sees: the release pipelines and the Firebase integration, to go live with confidence." },
     ],
-    tags: ["Kotlin", "MVVM", "Clean Architecture", "Biometrics", "Facephi", "RxJava", "Retrofit", "OkHttp", "React Native", "Firebase", "A/B testing", "JUnit", "Mockito", "CleverTap", "Zendesk"],
+    results: [
+      { value: { es: "0 → 1", en: "0 → 1" }, label: { es: "de las primeras etapas a la salida a producción", en: "from the early stages to going live" } },
+      { value: { es: "5", en: "5" }, label: { es: "flujos principales construidos, del registro al pago con NFC", en: "main flows built, from registration to NFC payments" } },
+      { value: { es: "1.ª", en: "1st" }, label: { es: "fintech argentina en anunciar una Visa prepaga, según Nubi", en: "Argentine fintech to announce a prepaid Visa, according to Nubi" }, company: true },
+    ],
+    sources: [{ label: { es: "InfoNegocios, 2020", en: "InfoNegocios, 2020" }, url: "https://infonegocios.info/y-ademas/nubi-digital-una-tarjeta-prepaga-para-la-inclusion-financiera-como-una-uala-pero-con-visa" }],
+    learned: [
+      { es: "El mundo fintech desde adentro y lo que implica llevar un producto financiero a su primera versión. En lo técnico, afiancé MVVM, Dagger y las pruebas unitarias.", en: "The fintech world from the inside and what it takes to bring a financial product to its first release. On the technical side, I consolidated MVVM, Dagger and unit testing." },
+    ],
+    tags: ["Kotlin", "MVVM", "Clean Architecture", "Biometrics", "Facephi", "RxJava", "Retrofit", "OkHttp", "React Native", "Firebase", "A/B testing", "JUnit", "Mockito", "CleverTap", "Zendesk", "Dagger", "NFC"],
     links: [play("com.tunubi.wallet"), { label: SITE, url: "https://www.tunubi.com" }],
   },
   {
-    id: "cbs", name: "CBS", logo: { size: [24, 24] }, brand: { color: "#0281fe", on: "#17171a" }, when: { es: "2018 a 2021", en: "2018 to 2021" },
+    id: "cbs", name: "CBS", year: 2019, logo: { size: [24, 24] }, brand: { color: "#0281fe", on: "#17171a" },
+    when: { es: "2018 a 2021", en: "2018 to 2021" },
     role: { es: "Desarrollador Android sénior, con Coorva", en: "Senior Android Engineer, with Coorva" },
-    what: { es: "La app de streaming de Smithsonian Channel, en el teléfono y en el televisor.", en: "The Smithsonian Channel streaming app, on the phone and on the television." },
-    mine: { es: "Desarrollé la app para Android TV, Amazon Fire TV, teléfonos y tablets, con reproducción de video y compras integradas.", en: "I developed the app for Android TV, Amazon Fire TV, phones and tablets, with video playback and in-app purchases." },
-    project: [
-      { es: "Smithsonian Channel, de CBS, ofrece sus programas en una app de streaming para Android TV, Amazon Fire TV, teléfonos y tablets.", en: "Smithsonian Channel, from CBS, offers its shows in a streaming app for Android TV, Amazon Fire TV, phones and tablets." },
-      { es: "El desafío era ofrecer el mismo producto en pantallas muy distintas: una se maneja con el dedo y otra, con un control remoto desde el sofá.", en: "The challenge was to offer the same product on very different screens: one is used with a finger, the other with a remote from the couch." },
+    team: { es: "Estados Unidos", en: "United States" },
+    sector: { es: "Medios y streaming", en: "Media and streaming" },
+    what: { es: "El streaming de Smithsonian Channel, del teléfono al televisor.", en: "Smithsonian Channel streaming, from the phone to the television." },
+    mine: { es: "Un mismo producto en cinco tipos de pantalla, con un reproductor que después usó el resto de CBS.", en: "One product on five kinds of screen, with a player that the rest of CBS later used." },
+    challenge: [
+      { es: "CBS es uno de los grandes grupos de medios de Estados Unidos. Su canal Smithsonian Channel tenía que verse igual de bien en un teléfono, en una tablet y en el televisor de la sala.", en: "CBS is one of the great media groups of the United States. Its Smithsonian Channel had to look just as good on a phone, on a tablet and on the living room television." },
+      { es: "No es solo cambiar el tamaño: una pantalla se maneja con el dedo y otra, con un control remoto desde el sofá.", en: "It is not only a change of size: one screen is used with a finger, the other with a remote from the couch." },
     ],
-    contribution: [
-      { es: "Desde Coorva, trabajé en un equipo de cuatro personas de Android y backend, con liderazgo técnico y desarrollo a la vez.", en: "At Coorva, I worked in a team of four Android and backend developers, combining technical leadership with development." },
-      { es: "Desarrollé la reproducción de video con ExoPlayer, también en segundo plano, y las compras integradas de Google y Amazon.", en: "I built video playback with ExoPlayer, including background playback, and Google and Amazon in-app purchases." },
-      { es: "Usé Crashlytics, Braze, Kochava y Adobe Analytics para seguir el rendimiento y entender cómo se usaba la app.", en: "I used Crashlytics, Braze, Kochava and Adobe Analytics to track performance and understand how the app was used." },
+    story: [
+      { es: "Trabajé en la evolución de la plataforma para Android TV, Fire TV, tablets de Android y de Amazon, y teléfonos.", en: "I worked on the evolution of the platform for Android TV, Fire TV, Android and Amazon tablets, and phones." },
+      { es: "Pasé por casi todo el producto: el inicio, la búsqueda, el detalle de cada programa, el registro, el acceso y la suscripción.", en: "I went through almost the whole product: the home, search, the detail of each show, registration, sign-in and subscription." },
+      { es: "La pieza central fue el reproductor de video, con ExoPlayer. Más tarde se usó en todos los productos de CBS.", en: "The central piece was the video player, with ExoPlayer. It was later used in all of CBS's products." },
     ],
-    tags: ["Kotlin", "ExoPlayer", "Android TV", "Fire TV", "MVVM", "Architecture Components", "RxJava", "Coroutines", "GraphQL", "Retrofit", "Google IAP", "Amazon IAP", "Crashlytics", "Braze", "Kochava", "Adobe Analytics"],
+    results: [
+      { value: { es: "5", en: "5" }, label: { es: "plataformas: teléfono, dos tipos de tablet, Android TV y Fire TV", en: "platforms: phone, two kinds of tablet, Android TV and Fire TV" } },
+      { value: { es: "1 → todos", en: "1 → all" }, label: { es: "un reproductor adoptado luego por los demás productos de CBS", en: "one player later adopted by the other CBS products" } },
+      { value: { es: "39 M", en: "39M" }, label: { es: "de hogares en Estados Unidos reciben el canal (2023)", en: "homes in the United States receive the channel (2023)" }, company: true },
+    ],
+    sources: [{ label: { es: "Wikipedia", en: "Wikipedia" }, url: "https://en.wikipedia.org/wiki/Smithsonian_Channel" }],
+    learned: [
+      { es: "Cómo funciona el streaming por dentro, y ExoPlayer en profundidad. Fue también mi primer contacto fuerte con Kotlin, en la época de las vistas XML y ConstraintLayout.", en: "How streaming works on the inside, and ExoPlayer in depth. It was also my first serious contact with Kotlin, in the days of XML views and ConstraintLayout." },
+    ],
+    tags: ["Kotlin", "ExoPlayer", "Android TV", "Fire TV", "MVVM", "Architecture Components", "RxJava", "Coroutines", "GraphQL", "Retrofit", "Google IAP", "Amazon IAP", "Crashlytics", "Braze", "Kochava", "Adobe Analytics", "ConstraintLayout"],
     links: [{ label: SITE, url: "https://www.smithsonianchannel.com" }],
   },
   {
-    id: "mercadolibre", name: "Mercado Libre", logo: { size: [885, 613] }, brand: { color: "#ffe600", on: "#17171a" }, when: { es: "2017 a 2018", en: "2017 to 2018" },
+    id: "mercadolibre", name: "Mercado Libre", year: 2018, logo: { size: [885, 613] }, brand: { color: "#ffe600", on: "#17171a" },
+    when: { es: "2017 a 2018", en: "2017 to 2018" },
     role: { es: "Líder de proyecto móvil", en: "Mobile Project Leader" },
-    what: { es: "El mayor marketplace de Latinoamérica, con millones de usuarios.", en: "Latin America's largest marketplace, with millions of users." },
-    mine: { es: "Lideré el equipo a cargo de tres módulos críticos de la app: inicio, producto y carrito.", en: "I led the team in charge of three critical modules of the app: home, product page and cart." },
-    project: [
-      { es: "Mercado Libre es el mayor marketplace de Latinoamérica. Millones de personas usan su app todos los días para comprar y vender.", en: "Mercado Libre is Latin America's largest marketplace. Millions of people use its app every day to buy and sell." },
-      { es: "El inicio, la página de producto y el carrito forman el recorrido central de una compra.", en: "The home, the product page and the cart form the core path of a purchase." },
+    team: { es: "Argentina", en: "Argentina" },
+    sector: { es: "E-commerce", en: "E-commerce" },
+    what: { es: "El inicio, el producto y el carrito de la mayor tienda en línea de Latinoamérica.", en: "The home, product page and cart of Latin America's largest online store." },
+    mine: { es: "Lideré al equipo a cargo del recorrido de compra y coordiné a los demás equipos que pasaban por él.", en: "I led the team in charge of the purchase journey and coordinated the other teams that went through it." },
+    challenge: [
+      { es: "En Mercado Libre, casi todo pasa por tres pantallas: el inicio, la página de producto y el carrito. Mi equipo estaba a cargo de las tres.", en: "At Mercado Libre, almost everything goes through three screens: the home, the product page and the cart. My team was in charge of all three." },
+      { es: "Eso significaba mejorar sin pausa en un mercado muy competitivo y, a la vez, cuidar un lugar donde cualquier error se nota de inmediato.", en: "That meant improving without pause in a very competitive market and, at the same time, looking after a place where any mistake is noticed immediately." },
     ],
-    contribution: [
-      { es: "Lideré la evolución de esos tres módulos, con foco en la facilidad de uso y el rendimiento. Mi rol combinaba la gestión técnica y la ágil.", en: "I led the evolution of those three modules, with a focus on usability and performance. My role combined technical and agile management." },
-      { es: "Fui responsable del roadmap y las estimaciones, y coordiné el trabajo con otras áreas de la compañía.", en: "I owned the roadmap and the estimates, and coordinated the work with other areas of the company." },
-      { es: "También acompañé el crecimiento del equipo, con mentoría y planes de carrera, y participé en la selección.", en: "I also supported the growth of the team, with mentoring and career plans, and took part in hiring." },
+    story: [
+      { es: "Lideré iniciativas como la suscripción a productos, mejoras para que más gente usara el carrito, recomendaciones en el detalle y el revamp del inicio.", en: "I led initiatives such as product subscriptions, improvements to get more people to use the cart, recommendations on the product page and the revamp of the home." },
+      { es: "Muchos otros equipos necesitaban sumar su trabajo a esas pantallas. Coordinar prioridades y tiempos fue una parte central de mi rol.", en: "Many other teams needed to add their work to those screens. Coordinating priorities and timing was a central part of my role." },
+      { es: "Cada versión salía en un release train, de a poco y con guardias, para detectar problemas antes de que llegaran a todos.", en: "Every version left on a release train, gradually and with people on call, to catch problems before they reached everybody." },
     ],
-    tags: ["Java", "Android SDK", "Node.js", "JUnit", "Gradle", "CircleCI", "Codecov", "Bugsnag", "Google Analytics", "Scrum", "Mentoring"],
+    results: [
+      { value: { es: "3", en: "3" }, label: { es: "módulos críticos a cargo del equipo", en: "critical modules owned by the team" } },
+      { value: { es: "267 M", en: "267M" }, label: { es: "de usuarios registrados tenía la compañía en 2018", en: "registered users at the company in 2018" }, company: true },
+      { value: { es: "+24 %", en: "+24%" }, label: { es: "más productos vendidos en 2018 que en 2017 en toda la plataforma", en: "more items sold in 2018 than in 2017 across the platform" }, company: true },
+    ],
+    sources: [{ label: { es: "Mercado Libre, informe anual 2018", en: "Mercado Libre, 2018 annual report" }, url: "https://www.sec.gov/Archives/edgar/data/1099590/000156276219000047/meli-20181231x10k.htm" }],
+    learned: [
+      { es: "Lo que exige un producto con un impacto enorme: publicar con cautela, responder rápido y competir todos los días. Y mucho de e-commerce, un mundo al que volví años después en REWE.", en: "What a product with enormous impact demands: releasing with care, responding fast and competing every day. And a lot about e-commerce and retail, a world I returned to years later at REWE." },
+    ],
+    tags: ["Java", "Android SDK", "Node.js", "JUnit", "Gradle", "CircleCI", "Codecov", "Bugsnag", "Google Analytics", "Scrum", "Mentoring", "Release trains"],
     links: [play("com.mercadolibre"), { label: SITE, url: "https://www.mercadolibre.com" }],
   },
   {
-    id: "gulfstream", name: "Gulfstream", logo: { size: [7132, 1051], word: .92 }, brand: { color: "#003767", on: "#fff" }, when: { es: "2013 a 2016", en: "2013 to 2016" },
+    id: "gulfstream", name: "Gulfstream", year: 2014, logo: { size: [7132, 1051], word: .92 }, brand: { color: "#003767", on: "#fff" },
+    when: { es: "2013 a 2016", en: "2013 to 2016" },
     role: { es: "Líder técnico, con GlobalLogic", en: "Technical Leader, with GlobalLogic" },
-    what: { es: "El control de la cabina de un jet privado: luces, entretenimiento, temperatura y persianas.", en: "Cabin control for private jets: lights, entertainment, temperature and window shades." },
-    mine: { es: "Fui líder técnico durante más de tres años en un equipo de más de 20 personas, en contacto directo con el cliente.", en: "I was technical leader for over three years on a team of more than 20 people, in direct contact with the client." },
-    project: [
-      { es: "Gulfstream fabrica jets privados. Sus apps se conectan con el sistema de la cabina y permiten a cada pasajero manejar, desde su asiento, las luces, la música, el video, la temperatura y las persianas.", en: "Gulfstream makes private jets. Its apps connect to the cabin system and let each passenger control, from their seat, the lights, music, video, temperature and window shades." },
-      { es: "GlobalLogic desarrolló varias de esas apps de Android con un equipo multidisciplinario de más de 20 personas.", en: "GlobalLogic developed several of those Android apps with a cross-functional team of more than 20 people." },
+    team: { es: "Estados Unidos y Argentina", en: "United States and Argentina" },
+    sector: { es: "Aviación de lujo", en: "Luxury aviation" },
+    what: { es: "El sistema que controla la cabina de un jet privado, rehecho desde cero.", en: "The system that controls the cabin of a private jet, rebuilt from scratch." },
+    mine: { es: "Empezó como una asesoría en su fábrica y terminó con un equipo de 20 personas a cargo del producto entero.", en: "It started as an advisory visit to their factory and ended with a team of 20 in charge of the whole product." },
+    challenge: [
+      { es: "Gulfstream fabrica jets privados, y sentía que el sistema de cabina de sus aviones era pesado. Viajamos a su fábrica para entender por qué.", en: "Gulfstream makes private jets, and felt that the cabin system in its aircraft was heavy. We travelled to their factory to understand why." },
+      { es: "Los usuarios tampoco eran los habituales: pasajeros que esperan lo mejor y una tripulación que tiene que manejar todo el avión sin perder tiempo.", en: "The users were not the usual ones either: passengers who expect the best and a crew that has to manage the whole aircraft without losing time." },
     ],
-    contribution: [
-      { es: "Tomé las decisiones técnicas y desarrollé las apps, con MVP y una arquitectura limpia.", en: "I made the technical decisions and developed the apps, with MVP and a clean architecture." },
-      { es: "Viajé a trabajar con el cliente y participé en la definición del producto, para alinear lo que necesitaban con lo que construíamos.", en: "I travelled to work with the client and took part in defining the product, to align what they needed with what we built." },
-      { es: "En GlobalLogic también lideré la práctica Android de Latinoamérica: pruebas de concepto, preventa, selección y formación.", en: "At GlobalLogic I also led the Android practice in Latin America: proofs of concept, presales, hiring and training." },
+    story: [
+      { es: "Propusimos cambiar las dos puntas: una API REST en lugar de Protocol Buffers, y tablets con Android en lugar de las anteriores, hechas en .NET.", en: "We proposed changing both ends: a REST API instead of Protocol Buffers, and Android tablets instead of the previous ones, built in .NET." },
+      { es: "La primera versión funcionó bien. Agrandamos el equipo para la segunda, que funcionó aún mejor, y así ganamos el discovery del producto completo.", en: "The first version worked well. We grew the team for the second, which worked even better, and that is how we won the discovery of the complete product." },
+      { es: "El resultado fue una familia de apps. Galley, en las tablets de la tripulación, maneja todo: entretenimiento, ambiente, agua, electricidad y mantenimiento. Ledge, un dispositivo pequeño en cada asiento, controla el ambiente y el entretenimiento. Y las apps para Android y iOS llevan lo mismo al teléfono del pasajero.", en: "The result was a family of apps. Galley, on the crew's tablets, manages everything: entertainment, ambience, water, electricity and maintenance. Ledge, a small device at each seat, controls ambience and entertainment. And the Android and iOS apps bring the same to the passenger's phone." },
     ],
-    tags: ["Java", "Android SDK", "MVP", "Clean Architecture", "RxJava", "Dagger 2", "Retrofit", "OkHttp", "Swagger", "Apiary", "Gradle", "Jenkins", "GitLab"],
+    results: [
+      { value: { es: "20+", en: "20+" }, label: { es: "personas en el equipo que lideré", en: "people on the team I led" } },
+      { value: { es: "3", en: "3" }, label: { es: "etapas ganadas: primera versión, segunda versión y producto completo", en: "stages won: first version, second version and the complete product" } },
+      { value: { es: "5", en: "5" }, label: { es: "sistemas del avión en una sola app para la tripulación", en: "aircraft systems in a single app for the crew" } },
+    ],
+    sources: [],
+    learned: [
+      { es: "A liderar un equipo grande y a cuidar la calidad que pide un avión de lujo, con pruebas y puestas en marcha en la propia fábrica. En lo técnico: Clean Architecture, Dagger, RxJava y una modularización que permitía crear todas las apps desde una base común.", en: "To lead a large team and to look after the quality a luxury aircraft demands, with testing and deployment at the factory itself. On the technical side: Clean Architecture, Dagger, RxJava and a modularization that made it possible to create all the apps from a common base." },
+    ],
+    tags: ["Java", "Android SDK", "MVP", "Clean Architecture", "RxJava", "Dagger 2", "Retrofit", "OkHttp", "Swagger", "Apiary", "Gradle", "Jenkins", "GitLab", "Modularization", "REST APIs"],
     links: [{ label: { es: "Gulfstream My Cabin", en: "Gulfstream My Cabin" }, url: "https://play.google.com/store/apps/details?id=com.gulfstream.gcms.client.cabincomfort" }, { label: { es: "Gulfstream Cabin Control", en: "Gulfstream Cabin Control" }, url: "https://play.google.com/store/apps/details?id=com.gulfstream.gcms.client.atouch" }, { label: SITE, url: "https://www.gulfstream.com" }],
   },
   {
-    id: "acronis", name: "Acronis", logo: { size: [158, 32], word: .74 }, brand: { color: "#00204d", on: "#fff" }, when: { es: "2012 a 2013", en: "2012 to 2013" },
+    id: "acronis", name: "Acronis", year: 2012, logo: { size: [158, 32], word: .74 }, brand: { color: "#00204d", on: "#fff" },
+    when: { es: "2012 a 2013", en: "2012 to 2013" },
     role: { es: "Desarrollador Android sénior, con GlobalLogic", en: "Senior Android Engineer, with GlobalLogic" },
-    what: { es: "Los archivos de la empresa en el teléfono, con acceso seguro.", en: "Company files on the phone, with secure access." },
-    mine: { es: "Conecté la app con servidores de archivos y SharePoint, con una parte en C++ nativo.", en: "I connected the app to file servers and SharePoint, with part of it in native C++." },
-    project: [
-      { es: "Acronis necesitaba que las personas pudieran abrir y sincronizar los archivos de su empresa desde el teléfono, sin perder el control sobre esa información.", en: "Acronis needed people to open and sync their company files from the phone, without losing control over that information." },
-      { es: "La app de Android se integra con los servidores de archivos corporativos y con SharePoint.", en: "The Android app integrates with corporate file servers and SharePoint." },
+    team: { es: "Estados Unidos y Argentina", en: "United States and Argentina" },
+    sector: { es: "Seguridad y archivos", en: "Security and files" },
+    what: { es: "Los archivos de la empresa en el teléfono, con la seguridad como prioridad.", en: "Company files on the phone, with security first." },
+    mine: { es: "Empezó como mobilEcho y, tras la compra de Acronis, lo rehicimos con un núcleo común para Android y iOS.", en: "It started as mobilEcho and, after Acronis acquired it, we rebuilt it with a common core for Android and iOS." },
+    challenge: [
+      { es: "mobilEcho era el producto de una empresa pequeña de Estados Unidos, GroupLogic. La idea era similar a la de Dropbox, pero pensada para empresas que no pueden perder el control de sus archivos.", en: "mobilEcho was the product of a small company from the United States, GroupLogic. The idea was similar to Dropbox, but made for companies that cannot lose control of their files." },
+      { es: "En septiembre de 2012, Acronis compró la compañía. El producto tenía que renacer con otra marca y otra ambición.", en: "In September 2012, Acronis acquired the company. The product had to be reborn with another brand and another ambition." },
     ],
-    contribution: [
-      { es: "Desde GlobalLogic, desarrollé funciones de autenticación, sincronización de archivos y acceso seguro.", en: "At GlobalLogic, I built features for authentication, file synchronization and secure access." },
-      { es: "Integré código nativo en C++ con Android mediante JNI y JavaCPP, para comunicar la app con los sistemas de la empresa.", en: "I integrated native C++ code with Android through JNI and JavaCPP, to connect the app with company systems." },
-      { es: "Probé la app con JUnit, Mockito y Robolectric para asegurar su fiabilidad.", en: "I tested the app with JUnit, Mockito and Robolectric to make sure it was reliable." },
+    story: [
+      { es: "Primero trabajé en la evolución de mobilEcho. Después de la compra, participé en la creación del nuevo producto de Acronis desde cero.", en: "First I worked on the evolution of mobilEcho. After the acquisition, I took part in creating the new Acronis product from scratch." },
+      { es: "La decisión más interesante fue escribir el dominio una sola vez, en C++, e incluirlo en cada plataforma. En Android lo conectamos mediante JNI.", en: "The most interesting decision was to write the domain only once, in C++, and include it in each platform. On Android we connected it through JNI." },
+      { es: "Años antes de que compartir código entre Android y iOS fuera habitual, ambas apps ya usaban la misma lógica.", en: "Years before sharing code between Android and iOS was common, both apps already used the same logic." },
     ],
-    tags: ["Java", "Android SDK", "C++", "JNI", "JavaCPP", "MVC", "SharePoint", "ORMLite", "JUnit", "Mockito", "Robolectric", "Maven", "TeamCity"],
+    results: [
+      { value: { es: "1", en: "1" }, label: { es: "núcleo en C++ compartido entre Android y iOS", en: "C++ core shared between Android and iOS" } },
+      { value: { es: "0 → 1", en: "0 → 1" }, label: { es: "un producto nuevo, creado tras la compra", en: "a new product, created after the acquisition" } },
+      { value: { es: "175.000", en: "175,000" }, label: { es: "clientes tenía Acronis en 2012", en: "customers at Acronis in 2012" }, company: true },
+    ],
+    sources: [{ label: { es: "eWeek, 2012", en: "eWeek, 2012" }, url: "https://www.eweek.com/storage/acronis-acquires-file-sharing-company-grouplogic" }],
+    learned: [
+      { es: "Criptografía, sistemas de archivos y cómo compartir código entre plataformas. También, cómo cambia un producto cuando una empresa grande compra a una pequeña.", en: "Cryptography, file systems and how to share code between platforms. Also, how a product changes when a large company acquires a small one." },
+    ],
+    tags: ["Java", "Android SDK", "C++", "JNI", "JavaCPP", "MVC", "SharePoint", "ORMLite", "JUnit", "Mockito", "Robolectric", "Maven", "TeamCity", "Cryptography"],
     links: [{ label: SITE, url: "https://www.acronis.com/products/files" }],
   },
   {
-    id: "swiftkey", name: "SwiftKey", logo: { size: [108, 108] }, brand: { color: "#385bd6", on: "#fff" }, when: { es: "2010", en: "2010" },
+    id: "swiftkey", name: "SwiftKey", year: 2010, logo: { size: [108, 108] }, brand: { color: "#385bd6", on: "#fff" },
+    when: { es: "2010", en: "2010" },
     role: { es: "Líder técnico Android, con TeraCode", en: "Android Technical Leader, with TeraCode" },
-    what: { es: "El teclado predictivo para Android que Microsoft compró años después.", en: "The predictive Android keyboard that Microsoft later acquired." },
-    mine: { es: "Lideré el equipo de tres personas que construyó su primera versión estable.", en: "I led the team of three that built its first stable version." },
-    project: [
-      { es: "SwiftKey es un teclado que predice la próxima palabra. En 2010 Android daba sus primeros pasos y el producto necesitaba su primera versión estable.", en: "SwiftKey is a keyboard that predicts the next word. In 2010 Android was just starting out and the product needed its first stable version." },
-      { es: "Años después, Microsoft compró la compañía por 250 millones de dólares. El teclado sigue disponible como Microsoft SwiftKey.", en: "Years later, Microsoft acquired the company for 250 million dollars. The keyboard is still available as Microsoft SwiftKey." },
+    team: { es: "Argentina, con cliente en Inglaterra", en: "Argentina, with a client in England" },
+    sector: { es: "Inteligencia artificial", en: "Artificial intelligence" },
+    what: { es: "La primera versión del teclado predictivo que años después compró Microsoft.", en: "The first version of the predictive keyboard that Microsoft later acquired." },
+    mine: { es: "Un equipo de tres personas llevó un modelo de lenguaje a un teléfono cuando Android recién empezaba.", en: "A team of three put a language model on a phone when Android was just starting out." },
+    challenge: [
+      { es: "En 2010, Android daba sus primeros pasos. TouchType, una startup inglesa, llegó con una idea y un modelo de lenguaje capaz de predecir la próxima palabra.", en: "In 2010, Android was taking its first steps. TouchType, an English startup, arrived with an idea and a language model able to predict the next word." },
+      { es: "Faltaba convertirlo en un teclado que cualquiera pudiera instalar. Fue uno de los primeros teclados predictivos de Android.", en: "What was missing was turning it into a keyboard anybody could install. It was one of the first predictive keyboards for Android." },
     ],
-    contribution: [
-      { es: "Desde TeraCode, lideré el equipo de tres personas que desarrolló las primeras versiones para Android, hasta publicar la primera estable.", en: "At TeraCode, I led the team of three that developed the first Android versions, up to the first stable release." },
-      { es: "La app funciona como un servicio del sistema y se conecta con código nativo mediante JNI.", en: "The app runs as a system service and connects to native code through JNI." },
+    story: [
+      { es: "Desde Argentina, lideré el equipo de tres personas que desarrolló la primera versión publicada en la tienda.", en: "From Argentina, I led the team of three that developed the first version published on the store." },
+      { es: "El desafío técnico era que el modelo, escrito en código nativo, respondiera al ritmo de quien escribe. Lo integramos mediante JNI en un teclado que funciona como servicio del sistema.", en: "The technical challenge was making the model, written in native code, keep up with the person typing. We integrated it through JNI into a keyboard that runs as a system service." },
+      { es: "El teclado creció hasta que, en 2016, Microsoft compró la compañía. Hoy sigue disponible como Microsoft SwiftKey.", en: "The keyboard grew until, in 2016, Microsoft acquired the company. It is still available today as Microsoft SwiftKey." },
     ],
-    tags: ["Java", "Android SDK", "Android Services", "JNI", "Maven", "Git", "Gerrit", "TeamCity"],
+    results: [
+      { value: { es: "100.000", en: "100,000" }, label: { es: "descargas en la primera semana de la beta, en julio de 2010", en: "downloads in the first week of the beta, in July 2010" }, company: true },
+      { value: { es: "300 M+", en: "300M+" }, label: { es: "de dispositivos lo tenían en 2016", en: "devices had it by 2016" }, company: true },
+      { value: { es: "US$ 250 M", en: "$250M" }, label: { es: "pagó Microsoft por la compañía, según la prensa", en: "paid by Microsoft for the company, according to the press" }, company: true },
+    ],
+    sources: [{ label: { es: "Phandroid, 2010", en: "Phandroid, 2010" }, url: "https://phandroid.com/2010/07/21/swiftkey-beta-breaks-100000-downloads-in-first-week/" }, { label: { es: "Gobierno del Reino Unido, 2016", en: "UK Government, 2016" }, url: "https://www.gov.uk/government/news/keyboard-app-developer-swiftkey-bought-by-microsoft" }, { label: { es: "TechCrunch, 2016", en: "TechCrunch, 2016" }, url: "https://techcrunch.com/2016/02/03/microsoft-confirms-swiftkey-acquisition-for-250m-in-cash" }],
+    learned: [
+      { es: "Cómo integrar un modelo de lenguaje en una app, más de una década antes de que fuera algo de todos los días. Y que un equipo muy pequeño puede iniciar algo muy grande.", en: "How to integrate a language model into an app, more than a decade before it became an everyday thing. And that a very small team can start something very big." },
+    ],
+    tags: ["Java", "Android SDK", "Android Services", "JNI", "Maven", "Git", "Gerrit", "TeamCity", "Language models"],
     links: [play("com.touchtype.swiftkey"), { label: SITE, url: "https://www.microsoft.com/swiftkey" }],
-  },
-  {
-    id: "jumptap", name: "Jumptap", when: { es: "2008 a 2009", en: "2008 to 2009" },
-    role: { es: "Desarrollador PHP y Java, con TeraCode", en: "PHP and Java Developer, with TeraCode" },
-    what: { es: "La plataforma interna de una red de publicidad móvil.", en: "The internal platform of a mobile advertising network." },
-    mine: { es: "Desarrollé la gestión de pujas, los reportes y las herramientas de operación.", en: "I built bid management, reporting and operational tools." },
-    project: [
-      { es: "Jumptap era una red de publicidad para teléfonos móviles, de cuando los smartphones apenas empezaban. Millennial Media la compró en 2013.", en: "Jumptap was an advertising network for mobile phones, from the time when smartphones were just starting out. Millennial Media acquired it in 2013." },
-      { es: "Su equipo usaba una herramienta web para administrar las campañas, las pujas por cada espacio y los resultados.", en: "Its team used a web tool to manage campaigns, the bids for each slot and the results." },
-    ],
-    contribution: [
-      { es: "Desde TeraCode, trabajé en la evolución de esa herramienta en Java: la gestión de pujas de las campañas, los reportes y las tareas de operación.", en: "At TeraCode, I worked on the evolution of that tool in Java: campaign bid management, reporting and operational tasks." },
-    ],
-    tags: ["Java", "Spring", "Struts", "Hibernate", "iBATIS", "JSP", "Tomcat", "MySQL", "JUnit"],
-    links: [{ label: { es: "Noticia de la compra", en: "Acquisition news" }, url: "https://www.thedrum.com/news/2013/11/07/millennial-media-completes-acquisition-jumptap" }],
   },
 ];
 

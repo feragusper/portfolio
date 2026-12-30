@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Bar from "@/components/Bar";
 import Logo from "@/components/Logo";
 import Screen, { SHAPES } from "@/components/Screen";
-import { isLang } from "@/content/types";
+import { isLang, type Lang, type Text } from "@/content/types";
 import { UI } from "@/content/ui";
 import { WORK } from "@/content/work";
 import { pageMetadata } from "@/lib/routes";
@@ -26,6 +26,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata(lang, work);
 }
 
+const FACTS = ["role", "when", "team", "sector"] as const;
+
+const Chapter = ({ title, text, lang }: { title: string; text: Text[]; lang: Lang }) => (
+  <section className="site__path">
+    <h2>{title}</h2>
+    <div className="site__prose">{text.map((p) => <p key={p.en}>{p[lang]}</p>)}</div>
+  </section>
+);
+
 export default async function Case({ params }: Props) {
   const { lang, work, next } = await find(params);
   return (
@@ -35,19 +44,23 @@ export default async function Case({ params }: Props) {
         <section className="case__top">
           <h1><Logo work={work} color /></h1>
           <p className="site__what">{work.what[lang]}</p>
-          <p className="site__role">{work.role[lang]}<span>{work.when[lang]}</span></p>
+          <dl className="case__facts">
+            {FACTS.map((key) => <div key={key}><dt>{UI[key][lang]}</dt><dd>{work[key][lang]}</dd></div>)}
+          </dl>
         </section>
         <section className="case__show" aria-hidden style={work.brand && { "--hot": work.brand.color, "--on-hot": work.brand.on, "--tick": work.brand.color } as React.CSSProperties}>
           <div className="device" data-shape={SHAPES[work.id]}><Screen id={work.id} lang={lang} /></div>
         </section>
-        <section className="site__path">
-          <h2>{UI.project[lang]}</h2>
-          <div className="site__prose">{work.project.map((p) => <p key={p.en}>{p[lang]}</p>)}</div>
+        <Chapter title={UI.challenge[lang]} text={work.challenge} lang={lang} />
+        <Chapter title={UI.story[lang]} text={work.story} lang={lang} />
+        <section className="case__results">
+          <h2>{UI.results[lang]}</h2>
+          <ul>{work.results.map((r) => <li key={r.label.en}><b>{r.value[lang]}</b><span>{r.label[lang]}</span></li>)}</ul>
+          {work.sources.length > 0 && (
+            <p>{UI.sources[lang]}{" "}{work.sources.map((s, i) => <span key={s.url}>{i > 0 && "; "}<a href={s.url} target="_blank" rel="noopener">{s.label[lang]}</a></span>)}.</p>
+          )}
         </section>
-        <section className="site__path">
-          <h2>{UI.contribution[lang]}</h2>
-          <div className="site__prose">{work.contribution.map((p) => <p key={p.en}>{p[lang]}</p>)}</div>
-        </section>
+        <Chapter title={UI.learned[lang]} text={work.learned} lang={lang} />
         <section className="site__path">
           <h2>{UI.tech[lang]}</h2>
           <ul className="case__tags">{work.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>

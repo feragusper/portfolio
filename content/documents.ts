@@ -14,7 +14,7 @@ export const LETTERS: Record<"letter-engineer" | "letter-lead", Record<Lang, { o
       body: [
         "Hace más de veinte años que creo software y lo que más me gusta sigue siendo lo mismo: tomar una idea y dejarla funcionando en manos de la gente.",
         "Trabajé en SwiftKey cuando empezaba, en el software de cabina de los jets Gulfstream, en el carrito de Mercado Libre, en una billetera digital y en las reservas de TheFork. Son productos muy distintos con algo en común: primero había que entender el problema y después elegir la tecnología.",
-        "Hoy soy ingeniero de software sénior en REWE digital. Desarrollo producto, participo en el grupo de arquitectura y trabajo a diario con agentes de IA. Ellos aceleran; yo reviso y respondo por el resultado.",
+        "Hoy soy ingeniero de software senior en REWE digital. Desarrollo producto, participo en el grupo de arquitectura y trabajo a diario con agentes de IA. Ellos aceleran; yo reviso y respondo por el resultado.",
       ],
       points: [
         ["Criterio", "sé cuándo hace falta una arquitectura y cuándo alcanza con algo simple."],

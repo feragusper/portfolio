@@ -2,7 +2,7 @@ import type { Text } from "./types";
 
 /** Every interface string. Facts live in the other content files. */
 export const UI = {
-  title: { es: "Fernando Pérez, ingeniero de software sénior", en: "Fernando Pérez, senior software engineer" },
+  title: { es: "Fernando Pérez, ingeniero de software senior", en: "Fernando Pérez, senior software engineer" },
   skip: { es: "Saltar al contenido", en: "Skip to content" },
   lost: { es: "Página no encontrada", en: "Page not found" },
   back: { es: "Volver al inicio", en: "Back to the start" },
@@ -10,7 +10,7 @@ export const UI = {
   experience: { es: "Experiencia", en: "Experience" },
   contact: { es: "Contacto", en: "Contact" },
   sections: { es: "Secciones", en: "Sections" },
-  headline: { es: "Ingeniero de software sénior", en: "Senior software engineer" },
+  headline: { es: "Ingeniero de software senior", en: "Senior software engineer" },
   intro: {
     es: "Más de 20 años creando productos digitales y liderando a los equipos que los construyen.",
     en: "Over 20 years building digital products and leading the teams that make them.",

@@ -41,13 +41,13 @@ export const WORK: Work[] = [
   {
     id: "rewe", name: "REWE digital", year: 2025, logo: { size: [210, 37.62], word: .93 }, brand: { color: "#cc071e", on: "#fff" },
     when: { es: "Desde 2025", en: "Since 2025" },
-    role: { es: "Ingeniero de software sénior", en: "Senior Software Engineer" },
+    role: { es: "Ingeniero de software senior", en: "Senior software engineer" },
     team: { es: "España y Alemania", en: "Spain and Germany" },
     sector: { es: "Retail", en: "Retail" },
     what: { es: "Herramientas de IA y bibliotecas para quienes desarrollan el software de un gigante alemán del retail.", en: "AI tools and libraries for the developers behind a German retail giant." },
-    mine: { es: "Un catálogo de MCP, skills y blueprints, un sistema de diseño y las bases que comparten todas las apps.", en: "A catalog of MCPs, skills and blueprints, a design system and the foundations every app shares." },
+    mine: { es: "Un catálogo de MCP, skills y blueprints, un sistema de diseño y las bases que comparten todos los productos.", en: "A catalog of MCPs, skills and blueprints, a design system and the foundations every product shares." },
     challenge: [
-      { es: "En REWE, el software mueve tiendas y almacenes en toda Alemania. Muchos equipos construyen apps móviles al mismo tiempo, y cada uno necesita resolver lo mismo: identificar usuarios, conectarse a los servicios, escanear productos, verse como REWE.", en: "At REWE, software runs stores and warehouses all over Germany. Many teams build mobile apps at the same time, and each one has to solve the same things: identify users, connect to services, scan products, look like REWE." },
+      { es: "En REWE, el software mueve tiendas y almacenes en toda Alemania. Muchos equipos construyen productos móviles al mismo tiempo, y cada uno necesita resolver lo mismo: identificar usuarios, conectarse a los servicios, escanear productos, verse como REWE.", en: "At REWE, software runs stores and warehouses all over Germany. Many teams build mobile products at the same time, and each one has to solve the same things: identify users, connect to services, scan products, look like REWE." },
       { es: "Nuestro equipo de plataforma existe para que lo resuelvan una sola vez. Y ahora, además, para que puedan desarrollar con IA sin que cada uno empiece de cero.", en: "Our platform team exists so that they solve them only once. And now, also, so that they can develop with AI without each one starting from scratch." },
     ],
     story: [
@@ -75,14 +75,14 @@ export const WORK: Work[] = [
   {
     id: "door", name: "DOOR (ex Latch)", year: 2024, logo: { size: [240, 240] }, brand: { color: "#1a1a1a", on: "#fff" },
     when: { es: "2023 a 2025", en: "2023 to 2025" },
-    role: { es: "Desarrollador Android sénior", en: "Senior Android Engineer" },
+    role: { es: "Ingeniero mobile senior", en: "Senior mobile engineer" },
     team: { es: "Estados Unidos, Europa y Argentina", en: "United States, Europe and Argentina" },
     sector: { es: "Real estate e IoT", en: "Real estate and IoT" },
-    what: { es: "Una app nueva para edificios inteligentes, desde cero hasta los primeros edificios en producción.", en: "A new app for smart buildings, from scratch to the first buildings in production." },
-    mine: { es: "Primero construimos los cimientos. Después, el producto encima, mientras la app anterior seguía en marcha.", en: "First we built the foundations. Then the product on top, while the previous app kept running." },
+    what: { es: "Un producto nuevo para edificios inteligentes, desde cero hasta los primeros edificios en producción.", en: "A new product for smart buildings, from scratch to the first buildings in production." },
+    mine: { es: "Primero construimos los cimientos. Después, el producto encima, mientras la solución anterior seguía en marcha.", en: "First we built the foundations. Then the product on top, while the previous solution kept running." },
     challenge: [
       { es: "Latch abría puertas desde el teléfono en edificios de Estados Unidos. En 2023 asumió la dirección Jamie Siminoff, el fundador de Ring, y la compañía decidió reinventarse como DOOR.", en: "Latch opened doors from the phone in buildings across the United States. In 2023 Jamie Siminoff, the founder of Ring, became its CEO, and the company decided to reinvent itself as DOOR." },
-      { es: "Había que mantener la app existente, de la que dependían los residentes para entrar a su casa, y al mismo tiempo crear la nueva desde cero.", en: "We had to maintain the existing app, which residents depended on to get into their homes, and create the new one from scratch at the same time." },
+      { es: "Había que mantener el producto existente, del que dependían los residentes para entrar a su casa, y al mismo tiempo crear el nuevo desde cero.", en: "We had to maintain the existing product, which residents depended on to get into their homes, and create the new one from scratch at the same time." },
     ],
     story: [
       { es: "Empezamos por los cimientos: persistencia, redes, arquitectura, presentación, autenticación y registro de eventos, cada uno como una biblioteca propia.", en: "We started with the foundations: persistence, networking, architecture, presentation, authentication and logging, each one as its own library." },
@@ -90,11 +90,11 @@ export const WORK: Work[] = [
       { es: "Con esa base lista, construimos el producto encima y publicamos la primera versión, con edificios que ya la usaban.", en: "With that base in place, we built the product on top and shipped the first release, with buildings already using it." },
     ],
     results: [
-      { value: { es: "0 → 1", en: "0 → 1" }, label: { es: "de un proyecto vacío a edificios usándolo en producción", en: "from an empty project to buildings using it in production" } },
-      { value: { es: "6", en: "6" }, label: { es: "capas de base construidas como bibliotecas", en: "foundation layers built as libraries" } },
-      { value: { es: "1,5+", en: "$1.5B+" }, label: { es: "mil millones de dólares fue la valuación de Latch al anunciar su salida a bolsa, en 2021", en: "was Latch's valuation when it announced its listing, in 2021" }, company: true },
+      { value: { es: "1 de cada 10", en: "1 in 10" }, label: { es: "apartamentos nuevos de Estados Unidos se construía con Latch en 2019", en: "new apartments in the United States were being built with Latch in 2019" }, company: true },
+      { value: { es: "43+", en: "43+" }, label: { es: "estados del país con edificios que usan sus productos", en: "states with buildings that use its products" }, company: true },
+      { value: { es: "100 mil+", en: "100K+" }, label: { es: "descargas en Google Play, con 4,7 de 5 en las reseñas", en: "downloads on Google Play, rated 4.7 out of 5" }, company: true },
     ],
-    // Figures from: https://www.lw.com/news/latham-watkins-advises-latch-proposed-billion-merger-innovation-acquisitions-corp , https://techcrunch.com/2023/09/05/latch-is-becoming-door-com
+    // Figures from: https://www.prnewswire.com/news-releases/1-in-10-new-apartments-in-the-us-are-being-built-with-latch-300808438.html (2019) , https://www.securityinfowatch.com/access-identity/company/21246869/latch , https://play.google.com/store/apps/details?id=com.latch.android.latchapp (December 2026)
     learned: [
       { es: "A diseñar los cimientos de un producto pensado para crecer, y a trabajar con dispositivos físicos, donde un error deja a alguien en la puerta. También fue donde profundicé en MVI, Flow y corrutinas.", en: "To design the foundations of a product meant to grow, and to work with physical devices, where a bug leaves somebody at the door. It is also where I went deep into MVI, Flow and coroutines." },
     ],
@@ -109,10 +109,10 @@ export const WORK: Work[] = [
   {
     id: "thefork", name: "TheFork", year: 2022, logo: { size: [390, 362], png: true }, brand: { color: "#82ff6e", on: "#00645a" },
     when: { es: "2021 a 2024", en: "2021 to 2024" },
-    role: { es: "Desarrollador Android sénior", en: "Senior Android Engineer" },
+    role: { es: "Ingeniero Android senior", en: "Senior Android engineer" },
     team: { es: "Francia, Italia y Argentina", en: "France, Italy and Argentina" },
     sector: { es: "Restaurantes y reservas", en: "Restaurants and bookings" },
-    what: { es: "El crecimiento de una de las mayores apps de reservas de restaurantes de Europa.", en: "Growth at one of Europe's largest restaurant booking apps." },
+    what: { es: "El crecimiento de una de las mayores plataformas de reservas de restaurantes de Europa.", en: "Growth at one of Europe's largest restaurant booking platforms." },
     mine: { es: "Mejoramos cada paso que acerca a una persona a su próxima mesa, hasta renovar por completo la pantalla de inicio.", en: "We improved every step that brings a person closer to their next table, up to a full revamp of the home screen." },
     challenge: [
       { es: "TheFork ya funcionaba, y a gran escala. El reto no era lanzar algo nuevo, sino mejorar un producto que millones de personas usan, sin interrumpirlo.", en: "TheFork already worked, and at a large scale. The challenge was not to launch something new, but to improve a product that millions of people use, without interrupting it." },
@@ -126,7 +126,7 @@ export const WORK: Work[] = [
     results: [
       { value: { es: "5", en: "5" }, label: { es: "flujos clave mejorados: inicio, bienvenida, acceso, puntos y reseñas", en: "key flows improved: home, onboarding, sign-in, points and reviews" } },
       { value: { es: "20 M+", en: "20M+" }, label: { es: "de reseñas verificadas reúne TheFork", en: "verified reviews on TheFork" }, company: true },
-      { value: { es: "40 M+", en: "40M+" }, label: { es: "de descargas suma la app", en: "downloads of the app" }, company: true },
+      { value: { es: "40 M+", en: "40M+" }, label: { es: "de descargas en todo el mundo", en: "downloads worldwide" }, company: true },
     ],
     // Figures from: https://uk.trustpilot.com/review/thefork.com
     learned: [
@@ -143,7 +143,7 @@ export const WORK: Work[] = [
   {
     id: "comafi", name: "Comafi", year: 2020, logo: { size: [30, 33] }, brand: { color: "#01866c", on: "#fff" },
     when: { es: "2019 a 2021", en: "2019 to 2021" },
-    role: { es: "Desarrollador Android sénior, con intive", en: "Senior Android Engineer, with intive" },
+    role: { es: "Ingeniero Android senior, con intive", en: "Senior Android engineer, with intive" },
     team: { es: "Argentina", en: "Argentina" },
     sector: { es: "Fintech", en: "Fintech" },
     what: { es: "Nubi, la billetera digital del Grupo Comafi, desde antes de su primera versión.", en: "Nubi, the digital wallet of Grupo Comafi, since before its first release." },
@@ -158,11 +158,11 @@ export const WORK: Work[] = [
       { es: "También armamos lo que no se ve: los pipelines de publicación y la integración con Firebase, para llegar a producción con confianza.", en: "We also set up what nobody sees: the release pipelines and the Firebase integration, to go live with confidence." },
     ],
     results: [
-      { value: { es: "0 → 1", en: "0 → 1" }, label: { es: "de las primeras etapas a la salida a producción", en: "from the early stages to going live" } },
+      { value: { es: "500 mil+", en: "500K+" }, label: { es: "descargas en Google Play desde aquella primera versión", en: "downloads on Google Play since that first release" }, company: true },
       { value: { es: "5", en: "5" }, label: { es: "flujos principales construidos, del registro al pago con NFC", en: "main flows built, from registration to NFC payments" } },
       { value: { es: "Visa", en: "Visa" }, label: { es: "prepaga propia, de las primeras de una fintech argentina", en: "prepaid card, among the first from an Argentine fintech" }, company: true },
     ],
-    // Figures from: https://infonegocios.info/y-ademas/nubi-digital-una-tarjeta-prepaga-para-la-inclusion-financiera-como-una-uala-pero-con-visa
+    // Figures from: https://play.google.com/store/apps/details?id=com.tunubi.wallet (December 2026) , https://infonegocios.info/y-ademas/nubi-digital-una-tarjeta-prepaga-para-la-inclusion-financiera-como-una-uala-pero-con-visa
     learned: [
       { es: "El mundo fintech desde adentro y lo que implica llevar un producto financiero a su primera versión. En lo técnico, afiancé MVVM, Dagger y las pruebas unitarias.", en: "The fintech world from the inside and what it takes to bring a financial product to its first release. On the technical side, I consolidated MVVM, Dagger and unit testing." },
     ],
@@ -177,7 +177,7 @@ export const WORK: Work[] = [
   {
     id: "cbs", name: "CBS", year: 2019, logo: { size: [24, 24] }, brand: { color: "#0281fe", on: "#17171a" },
     when: { es: "2018 a 2021", en: "2018 to 2021" },
-    role: { es: "Desarrollador Android sénior, con Coorva", en: "Senior Android Engineer, with Coorva" },
+    role: { es: "Ingeniero Android senior, con Coorva", en: "Senior Android engineer, with Coorva" },
     team: { es: "Estados Unidos", en: "United States" },
     sector: { es: "Medios y streaming", en: "Media and streaming" },
     what: { es: "El streaming de Smithsonian Channel, del teléfono al televisor.", en: "Smithsonian Channel streaming, from the phone to the television." },
@@ -193,7 +193,7 @@ export const WORK: Work[] = [
     ],
     results: [
       { value: { es: "5", en: "5" }, label: { es: "plataformas: teléfono, dos tipos de tablet, Android TV y Fire TV", en: "platforms: phone, two kinds of tablet, Android TV and Fire TV" } },
-      { value: { es: "1 → todos", en: "1 → all" }, label: { es: "un reproductor adoptado luego por los demás productos de CBS", en: "one player later adopted by the other CBS products" } },
+      { value: { es: "1", en: "1" }, label: { es: "reproductor de video que luego adoptaron los demás productos de CBS", en: "video player later adopted by the other CBS products" } },
       { value: { es: "39 M", en: "39M" }, label: { es: "de hogares en Estados Unidos reciben el canal (2023)", en: "homes in the United States receive the channel (2023)" }, company: true },
     ],
     // Figures from: https://en.wikipedia.org/wiki/Smithsonian_Channel
@@ -211,7 +211,7 @@ export const WORK: Work[] = [
   {
     id: "mercadolibre", name: "Mercado Libre", year: 2018, logo: { size: [885, 613] }, brand: { color: "#ffe600", on: "#17171a" },
     when: { es: "2017 a 2018", en: "2017 to 2018" },
-    role: { es: "Líder de proyecto móvil", en: "Mobile Project Leader" },
+    role: { es: "Líder de proyecto móvil", en: "Mobile project leader" },
     team: { es: "Argentina", en: "Argentina" },
     sector: { es: "E-commerce", en: "E-commerce" },
     what: { es: "El inicio, el producto y el carrito de la mayor tienda en línea de Latinoamérica.", en: "The home, product page and cart of Latin America's largest online store." },
@@ -245,7 +245,7 @@ export const WORK: Work[] = [
   {
     id: "gulfstream", name: "Gulfstream", year: 2014, logo: { size: [7132, 1051], word: .92 }, brand: { color: "#003767", on: "#fff" },
     when: { es: "2013 a 2016", en: "2013 to 2016" },
-    role: { es: "Líder técnico, con GlobalLogic", en: "Technical Leader, with GlobalLogic" },
+    role: { es: "Líder técnico, con GlobalLogic", en: "Technical leader, with GlobalLogic" },
     team: { es: "Estados Unidos y Argentina", en: "United States and Argentina" },
     sector: { es: "Aviación de lujo", en: "Luxury aviation" },
     what: { es: "El sistema que controla la cabina de un jet privado, rehecho desde cero.", en: "The system that controls the cabin of a private jet, rebuilt from scratch." },
@@ -257,15 +257,15 @@ export const WORK: Work[] = [
     story: [
       { es: "Propusimos cambiar las dos puntas: una API REST en lugar de Protocol Buffers, y tablets con Android en lugar de las anteriores, hechas en .NET.", en: "We proposed changing both ends: a REST API instead of Protocol Buffers, and Android tablets instead of the previous ones, built in .NET." },
       { es: "La primera versión funcionó bien. Agrandamos el equipo para la segunda, que funcionó aún mejor, y así ganamos el discovery del producto completo.", en: "The first version worked well. We grew the team for the second, which worked even better, and that is how we won the discovery of the complete product." },
-      { es: "El resultado fue una familia de apps. Galley, en las tablets de la tripulación, maneja todo: entretenimiento, ambiente, agua, electricidad y mantenimiento. Ledge, un dispositivo pequeño en cada asiento, controla el ambiente y el entretenimiento. Y las apps para Android y iOS llevan lo mismo al teléfono del pasajero.", en: "The result was a family of apps. Galley, on the crew's tablets, manages everything: entertainment, ambience, water, electricity and maintenance. Ledge, a small device at each seat, controls ambience and entertainment. And the Android and iOS apps bring the same to the passenger's phone." },
+      { es: "El resultado fue una familia de productos. Galley, en las tablets de la tripulación, maneja todo: entretenimiento, ambiente, agua, electricidad y mantenimiento. Ledge, un dispositivo pequeño en cada asiento, controla el ambiente y el entretenimiento. Y las versiones para Android y iOS llevan lo mismo al teléfono del pasajero.", en: "The result was a family of products. Galley, on the crew's tablets, manages everything: entertainment, ambience, water, electricity and maintenance. Ledge, a small device at each seat, controls ambience and entertainment. And the Android and iOS versions bring the same to the passenger's phone." },
     ],
     results: [
       { value: { es: "20+", en: "20+" }, label: { es: "personas en el equipo que lideré", en: "people on the team I led" } },
       { value: { es: "3", en: "3" }, label: { es: "etapas ganadas: primera versión, segunda versión y producto completo", en: "stages won: first version, second version and the complete product" } },
-      { value: { es: "5", en: "5" }, label: { es: "sistemas del avión en una sola app para la tripulación", en: "aircraft systems in a single app for the crew" } },
+      { value: { es: "5", en: "5" }, label: { es: "sistemas del avión en una sola herramienta para la tripulación", en: "aircraft systems in a single tool for the crew" } },
     ],
     learned: [
-      { es: "A liderar un equipo grande y a cuidar la calidad que pide un avión de lujo, con pruebas y puestas en marcha en la propia fábrica. En lo técnico: Clean Architecture, Dagger, RxJava y una modularización que permitía crear todas las apps desde una base común.", en: "To lead a large team and to look after the quality a luxury aircraft demands, with testing and deployment at the factory itself. On the technical side: Clean Architecture, Dagger, RxJava and a modularization that made it possible to create all the apps from a common base." },
+      { es: "A liderar un equipo grande y a cuidar la calidad que pide un avión de lujo, con pruebas y puestas en marcha en la propia fábrica. En lo técnico: Clean Architecture, Dagger, RxJava y una modularización que permitía crear todos los productos desde una base común.", en: "To lead a large team and to look after the quality a luxury aircraft demands, with testing and deployment at the factory itself. On the technical side: Clean Architecture, Dagger, RxJava and a modularization that made it possible to create all the products from a common base." },
     ],
     tags: {
       "Clean Architecture": 4, RxJava: 4, "Android SDK": 4,
@@ -278,7 +278,7 @@ export const WORK: Work[] = [
   {
     id: "acronis", name: "Acronis", year: 2012, logo: { size: [158, 32], word: .74 }, brand: { color: "#00204d", on: "#fff" },
     when: { es: "2012 a 2013", en: "2012 to 2013" },
-    role: { es: "Desarrollador Android sénior, con GlobalLogic", en: "Senior Android Engineer, with GlobalLogic" },
+    role: { es: "Ingeniero Android senior, con GlobalLogic", en: "Senior Android engineer, with GlobalLogic" },
     team: { es: "Estados Unidos y Argentina", en: "United States and Argentina" },
     sector: { es: "Seguridad y archivos", en: "Security and files" },
     what: { es: "Los archivos de la empresa en el teléfono, con la seguridad como prioridad.", en: "Company files on the phone, with security first." },
@@ -290,11 +290,11 @@ export const WORK: Work[] = [
     story: [
       { es: "Primero trabajé en la evolución de mobilEcho. Después de la compra, participé en la creación del nuevo producto de Acronis desde cero.", en: "First I worked on the evolution of mobilEcho. After the acquisition, I took part in creating the new Acronis product from scratch." },
       { es: "La decisión más interesante fue escribir el dominio una sola vez, en C++, e incluirlo en cada plataforma. En Android lo conectamos mediante JNI.", en: "The most interesting decision was to write the domain only once, in C++, and include it in each platform. On Android we connected it through JNI." },
-      { es: "Años antes de que compartir código entre Android y iOS fuera habitual, ambas apps ya usaban la misma lógica.", en: "Years before sharing code between Android and iOS was common, both apps already used the same logic." },
+      { es: "Años antes de que compartir código entre Android y iOS fuera habitual, las dos versiones ya usaban la misma lógica.", en: "Years before sharing code between Android and iOS was common, both versions already used the same logic." },
     ],
     results: [
       { value: { es: "1", en: "1" }, label: { es: "núcleo en C++ compartido entre Android y iOS", en: "C++ core shared between Android and iOS" } },
-      { value: { es: "0 → 1", en: "0 → 1" }, label: { es: "un producto nuevo, creado tras la compra", en: "a new product, created after the acquisition" } },
+      { value: { es: "25 mil", en: "25K" }, label: { es: "socios de distribución en todo el mundo", en: "channel partners around the world" }, company: true },
       { value: { es: "175 mil", en: "175K" }, label: { es: "clientes tenía Acronis en 2012", en: "customers at Acronis in 2012" }, company: true },
     ],
     // Figures from: https://www.eweek.com/storage/acronis-acquires-file-sharing-company-grouplogic
@@ -312,7 +312,7 @@ export const WORK: Work[] = [
   {
     id: "swiftkey", name: "SwiftKey", year: 2010, logo: { size: [108, 108] }, brand: { color: "#385bd6", on: "#fff" },
     when: { es: "2010", en: "2010" },
-    role: { es: "Líder técnico Android, con TeraCode", en: "Android Technical Leader, with TeraCode" },
+    role: { es: "Líder técnico Android, con TeraCode", en: "Android technical leader, with TeraCode" },
     team: { es: "Argentina, con cliente en Inglaterra", en: "Argentina, with a client in England" },
     sector: { es: "Inteligencia artificial", en: "Artificial intelligence" },
     what: { es: "La primera versión del teclado predictivo que años después compró Microsoft.", en: "The first version of the predictive keyboard that Microsoft later acquired." },
@@ -333,7 +333,7 @@ export const WORK: Work[] = [
     ],
     // Figures from: https://phandroid.com/2010/07/21/swiftkey-beta-breaks-100000-downloads-in-first-week/ , https://www.gov.uk/government/news/keyboard-app-developer-swiftkey-bought-by-microsoft , https://techcrunch.com/2016/02/03/microsoft-confirms-swiftkey-acquisition-for-250m-in-cash
     learned: [
-      { es: "Cómo integrar un modelo de lenguaje en una app, más de una década antes de que fuera algo de todos los días. Y que un equipo muy pequeño puede iniciar algo muy grande.", en: "How to integrate a language model into an app, more than a decade before it became an everyday thing. And that a very small team can start something very big." },
+      { es: "Cómo integrar un modelo de lenguaje en un producto móvil, más de una década antes de que fuera algo de todos los días. Y que un equipo muy pequeño puede iniciar algo muy grande.", en: "How to integrate a language model into a mobile product, more than a decade before it became an everyday thing. And that a very small team can start something very big." },
     ],
     tags: {
       "Language models": 4, JNI: 4, "Android SDK": 4,

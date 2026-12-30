@@ -110,6 +110,35 @@ body { -webkit-font-smoothing: antialiased; }
 .case__results h2 { font-size: clamp(28px, 2.8vw, 38px); }
 .case__results ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(28px, 4vw, 64px); margin-top: clamp(28px, 4vw, 48px); }
 .case__results b { display: block; font-size: clamp(40px, 4.6vw, 62px); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; white-space: nowrap; } .case__results li span { display: block; max-width: 17em; margin-top: 10px; text-wrap: pretty; }
+/* Case animations: each product shows, slowly and in a loop, what it does. */
+.m-only { opacity: 0; }
+.case__show { --loop: 7s; }
+.case__show .m-flow { stroke: var(--hot); stroke-width: 5; stroke-dasharray: 16 100; animation: flow var(--loop) .8s linear infinite both; } .case__show .m-flow--out { animation-name: flow-out; }
+@keyframes flow { 0% { stroke-dashoffset: -100; opacity: 0; } 3%, 29% { opacity: 1; } 32%, 100% { stroke-dashoffset: 16; opacity: 0; } }
+@keyframes flow-out { 0%, 42% { stroke-dashoffset: -100; opacity: 0; } 45%, 71% { opacity: 1; } 74%, 100% { stroke-dashoffset: 16; opacity: 0; } }
+.case__show :is(.m-beat, .m-press, .m-ripple, .m-tap, .m-check, .m-button) { transform-box: fill-box; transform-origin: center; }
+.case__show .m-beat { animation: beat var(--loop) .8s var(--ease) infinite; } @keyframes beat { 0%, 28%, 48%, 100% { transform: none; } 36% { transform: scale(1.07); } }
+.case__show .m-press { animation: press var(--loop) var(--ease) infinite; } @keyframes press { 0%, 20%, 34%, 100% { transform: none; } 27% { transform: scale(.94); } }
+.case__show .m-ripple { animation: ripple var(--loop) ease-out infinite; } @keyframes ripple { 0%, 28% { transform: none; opacity: .3; } 52%, 100% { transform: scale(1.42); opacity: 0; } }
+.case__show .m-open { animation: opened var(--loop) infinite; } @keyframes opened { 0%, 27%, 98%, 100% { opacity: 0; } 32%, 93% { opacity: 1; } }
+.case__show .m-closed { animation: closed var(--loop) infinite; } @keyframes closed { 0%, 25%, 100% { opacity: 1; } 29%, 96% { opacity: 0; } }
+.case__show .m-pick { animation: pick var(--loop) var(--ease) infinite; } @keyframes pick { 0%, 12% { transform: translate(-176px, 58px); } 24%, 36% { transform: translate(-88px, 0); } 48%, 94% { transform: none; } 100% { transform: translate(-176px, 58px); } }
+.case__show .m-tap { animation: tap var(--loop) var(--ease) infinite; } @keyframes tap { 0%, 62%, 74%, 100% { transform: none; } 67% { transform: scale(.95); } }
+.case__show .m-add { animation: add var(--loop) calc(var(--i) * .35s) var(--ease) infinite both; } @keyframes add { 0% { transform: translateX(40px); opacity: 0; } 12%, 86% { transform: none; opacity: 1; } 93%, 100% { transform: none; opacity: 0; } }
+.case__show :is(.m-level, .m-knob) { animation: level calc(var(--loop) * 1.2) calc(var(--i) * .5s) ease-in-out infinite; } .case__show .m-level { transform-box: fill-box; transform-origin: left; }
+.case__show .m-knob { animation-name: knob; } @keyframes level { 0%, 15%, 85%, 100% { transform: none; } 45%, 58% { transform: scaleX(var(--scale)); } } @keyframes knob { 0%, 15%, 85%, 100% { transform: none; } 45%, 58% { transform: translateX(var(--move)); } }
+.case__show .m-light { animation: light calc(var(--loop) * 1.2) ease-in-out infinite; } @keyframes light { 0%, 15%, 85%, 100% { opacity: .6; } 45%, 58% { opacity: .2; } }
+.case__show .m-key { animation: key var(--loop) calc(var(--i) * .22s) infinite; } @keyframes key { 0%, 4%, 100% { fill: #fff; } 1.5% { fill: #c3c3ca; } }
+.case__show .m-choose { animation: choose var(--loop) infinite; } @keyframes choose { 0%, 38%, 52%, 100% { opacity: 0; } 43%, 46% { opacity: .22; } }
+.case__show .m-word { animation: word var(--loop) infinite; } @keyframes word { 0%, 46%, 98%, 100% { opacity: 0; } 49%, 94% { opacity: 1; } }
+.case__show .m-shift { animation: shift var(--loop) steps(1) infinite; } @keyframes shift { 0%, 98% { transform: none; } 47% { transform: translateX(var(--move)); } }
+.case__show .m-draw { stroke-dasharray: 100; animation: draw var(--loop) ease-in-out infinite; } @keyframes draw { 0%, 4% { stroke-dashoffset: 100; opacity: 0; } 7% { opacity: 1; } 28%, 92% { stroke-dashoffset: 0; opacity: 1; } 98%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.case__show .m-notice { animation: notice var(--loop) var(--ease) infinite; } @keyframes notice { 0%, 34% { transform: translateY(-124px); } 44%, 92% { transform: none; } 100% { transform: translateY(-124px); } }
+.case__show .m-pan { animation: pan calc(var(--loop) * 2) ease-in-out infinite alternate; } @keyframes pan { to { transform: translateX(46px); } } .case__show .m-sun { animation: sun calc(var(--loop) * 2) ease-in-out infinite alternate; } @keyframes sun { to { transform: translate(-30px, 16px); } }
+.case__show .m-play { transform-box: fill-box; transform-origin: left; animation: play calc(var(--loop) * 2) linear infinite; } @keyframes play { 0%, 100% { transform: none; } 94% { transform: scaleX(1.6); } } .case__show .m-playhead { animation: playhead calc(var(--loop) * 2) linear infinite; } @keyframes playhead { 0%, 100% { transform: none; } 94% { transform: translateX(171.6px); } }
+.case__show .m-button { animation: press var(--loop) var(--ease) infinite; }
+.case__show .m-check { animation: check var(--loop) calc(var(--i) * .4s) var(--ease) infinite both; } @keyframes check { 0%, 6% { transform: scale(0); } 14%, 84% { transform: none; } 90%, 100% { transform: scale(0); } }
+.case__show .m-lock { animation: lock var(--loop) var(--ease) infinite; } @keyframes lock { 0%, 30% { transform: translateY(-9px); } 38%, 92% { transform: none; } 100% { transform: translateY(-9px); } }
 .site__path:has(.cloud) { align-items: center; } .cloud { container-type: inline-size; }
 .cloud ul { --unit: calc(min(100cqw, 600px) / 600); position: relative; width: calc(var(--w) * var(--unit)); aspect-ratio: var(--wide); }
 .cloud li { box-sizing: border-box; padding-inline: calc(var(--r) * .2 * var(--unit)); position: absolute; left: var(--x); top: var(--y); display: grid; place-items: center; place-content: center; width: calc(var(--r) * 2 * var(--unit)); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--pale); font-size: calc(var(--font) * var(--unit)); font-weight: 500; line-height: 1.1; text-align: center; transition: scale .4s var(--ease); }

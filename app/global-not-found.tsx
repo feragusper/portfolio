@@ -14,9 +14,8 @@ export default function GlobalNotFound() {
         <main>
           {LANGS.map((lang) => (
             <section key={lang} lang={lang}>
-              <h1>{UI[lang].notFound.title}</h1>
-              <p>{UI[lang].notFound.line}</p>
-              <a className="card-open" href={`/${lang}`}>{UI[lang].notFound.back}</a>
+              <h2>{UI.lost[lang]}</h2>
+              <a className="site__link" href={`/${lang}`}>{UI.back[lang]}</a>
             </section>
           ))}
         </main>

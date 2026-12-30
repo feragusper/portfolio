@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { OLD_PAGES } from "@/lib/old-pages";
 
 /** Sends URLs without a language to /es or /en: saved choice first, then the browser's preference. */
 function pickLang(request: NextRequest): "es" | "en" {
@@ -18,12 +19,9 @@ function pickLang(request: NextRequest): "es" | "en" {
 }
 
 export function proxy(request: NextRequest) {
-  const lang = pickLang(request);
   const { pathname, search } = request.nextUrl;
-  // The old pet projects page now lives in the workshop.
-  const path = pathname === "/projects" ? "/vida" : pathname === "/" ? "" : pathname;
-  const target = new URL(`/${lang}${path}${search}`, request.url);
-  if (pathname === "/projects") target.hash = "taller";
+  const target = new URL(`/${pickLang(request)}${search}`, request.url);
+  target.hash = OLD_PAGES[pathname] ?? "";
   const response = NextResponse.redirect(target);
   response.headers.set("Vary", "Accept-Language, Cookie");
   return response;

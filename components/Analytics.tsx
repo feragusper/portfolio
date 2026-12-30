@@ -32,7 +32,6 @@ export default function Analytics() {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     // Section views: fire once per [data-section] when 10% visible.
-    // The work story scrolls sideways and reports its own stops.
     const seen = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {

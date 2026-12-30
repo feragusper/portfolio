@@ -1,16 +1,7 @@
-import type { Lang, Text } from "./types";
+import type { Lang } from "./types";
 
+/** The CV for people, the plain one for hiring systems, and two cover letters. All in both languages. */
 export type DocId = "cv" | "cv-ats" | "letter-engineer" | "letter-lead";
-
-export type Doc = { id: DocId; kind: "cv" | "letter"; color: string; title: Text; note: Text };
-
-/** What people can take home. Every one exists in both languages. */
-export const DOCS: Doc[] = [
-  { id: "cv", kind: "cv", color: "#ffd23f", title: { es: "CV ilustrado", en: "Illustrated CV" }, note: { es: "Una página con color, para personas.", en: "One colourful page, for people." } },
-  { id: "cv-ats", kind: "cv", color: "#cfd6e4", title: { es: "CV para ATS", en: "ATS CV" }, note: { es: "Texto simple, para portales de empleo.", en: "Plain text, for job portals." } },
-  { id: "letter-engineer", kind: "letter", color: "#6fe0c1", title: { es: "Carta: ingeniero", en: "Letter: engineer" }, note: { es: "Para equipos que crean producto.", en: "For teams building a product." } },
-  { id: "letter-lead", kind: "letter", color: "#ff8a4c", title: { es: "Carta: líder e IA", en: "Letter: lead and AI" }, note: { es: "Para equipos que quieren dar un salto.", en: "For teams ready for a leap." } },
-];
 
 export const docFile = (id: DocId, lang: Lang) => `fernando-perez-${id}-${lang}.pdf`;
 export const docUrl = (id: DocId, lang: Lang) => `/cv/${docFile(id, lang)}`;

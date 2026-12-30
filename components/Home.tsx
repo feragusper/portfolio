@@ -1,101 +1,135 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { CHAPTERS, type ChapterId } from "@/content/chapters";
-import { useLang, useUi } from "@/lib/client";
-import { href } from "@/lib/routes";
-import Avatar from "./Avatar";
+import { useEffect, useRef, useState } from "react";
+import { docUrl } from "@/content/documents";
+import { EXPERIENCE } from "@/content/experience";
+import { ME } from "@/content/profile";
+import { PROJECTS } from "@/content/projects";
+import { SKILLS } from "@/content/skills";
+import type { Lang } from "@/content/types";
+import { UI } from "@/content/ui";
+import { HELP, WORK } from "@/content/work";
+import Screen, { SHAPES } from "./Screen";
 
-type Side = "work" | "life" | null;
+const OWN = PROJECTS.filter((p) => ["SmokeAnalytics", "Calendar Insights", "TuneVid"].includes(p.name));
+const year = (date?: string) => date?.slice(3);
 
-function WorkRoom() {
-  return (
-    <svg viewBox="0 0 200 320" preserveAspectRatio="xMidYMax slice" aria-hidden>
-      <rect width="200" height="320" fill="#ffd23f" />
-      <circle cx="140" cy="80" r="34" fill="#ff7b3d" />
-      <path d="M0 230 L50 150 L90 210 L130 130 L200 240 V320 H0 Z" fill="#2f9e8f" />
-      <g className="float"><path d="M30 92 l58 -16 l-20 34 l-10 -14 z" fill="#fff" /><path d="M88 76 l-30 20 l4 14 z" fill="#cfd6e4" /></g>
-      <rect x="34" y="244" width="132" height="10" rx="4" fill="#7a4526" />
-      <path d="M50 254 v66 M150 254 v66" stroke="#7a4526" strokeWidth="9" />
-      <rect x="66" y="196" width="66" height="44" rx="5" fill="#14213d" />
-      <path d="M78 210 h24 M78 220 h38 M78 230 h18" stroke="#6fe0c1" strokeWidth="4" strokeLinecap="round" />
-      <rect x="58" y="238" width="82" height="7" rx="3" fill="#cfd6e4" />
-    </svg>
-  );
-}
+export default function Home({ lang }: { lang: Lang }) {
+  const other = lang === "es" ? "en" : "es";
+  const [active, setActive] = useState(0);
+  const list = useRef<HTMLDivElement>(null);
 
-function LifeRoom() {
-  return (
-    <svg viewBox="0 0 200 320" preserveAspectRatio="xMidYMax slice" aria-hidden>
-      <rect width="200" height="320" fill="#6fe0c1" />
-      <rect y="272" width="200" height="48" fill="#2f9e8f" />
-      <path d="M28 190 h120 v90 h-120 z" fill="#14213d" />
-      <path d="M20 224 h136 v18 h-136 z" fill="#fff" />
-      <path d="M36 224 v11 M50 224 v11 M64 224 v11 M86 224 v11 M100 224 v11 M122 224 v11 M136 224 v11" stroke="#14213d" strokeWidth="7" />
-      <g className="float" fill="#e5383b"><circle cx="60" cy="140" r="11" /><rect x="67" y="92" width="5" height="50" /><path d="M67 92 q26 4 20 28 q-4 -12 -20 -12 z" /></g>
-      <g className="float float--late" fill="#ffd23f"><circle cx="128" cy="112" r="9" /><rect x="133" y="70" width="5" height="44" /></g>
-    </svg>
-  );
-}
-
-export default function Home() {
-  const lang = useLang();
-  const { home, nav } = useUi();
-  const [age, setAge] = useState<ChapterId>("experto");
-  const [near, setNear] = useState<Side>(null);
-  const stage = useRef<HTMLElement>(null);
-
-  const look = (x: number) => {
-    const w = window.innerWidth;
-    stage.current?.style.setProperty("--look", String(((x / w) * 2 - 1).toFixed(2)));
-  };
-  const approach = (side: Side) => ({
-    onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType === "mouse") setNear(side); },
-    onPointerLeave: () => setNear(null),
-    onFocus: () => setNear(side),
-    onBlur: () => setNear(null),
-  });
+  /** The project crossing the middle of the window decides what the device shows. */
+  useEffect(() => {
+    const items = [...list.current!.children];
+    const seen = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(items.indexOf(e.target)); }),
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    items.forEach((item) => seen.observe(item));
+    return () => seen.disconnect();
+  }, []);
 
   return (
-    <main id="main" tabIndex={-1} ref={stage} className="home" data-near={near ?? "none"} onPointerMove={(e) => look(e.clientX)}>
-      <div className="home__wall home__wall--work" aria-hidden />
-      <div className="home__wall home__wall--life" aria-hidden />
+    <>
+      <header className="site__bar">
+        <a className="site__name" href="#main">{ME.name}</a>
+        <nav aria-label={UI.sections[lang]}>
+          <a href="#projects">{UI.projects[lang]}</a>
+          <a href="#experience">{UI.experience[lang]}</a>
+          <a href="#contact">{UI.contact[lang]}</a>
+          <Link href={`/${other}`} hrefLang={other} lang={other} data-umami-event="language-toggle" data-umami-event-to={other}
+            onClick={() => { document.cookie = `lang=${other}; path=/; max-age=31536000; samesite=lax`; }}>{other.toUpperCase()}</Link>
+        </nav>
+      </header>
 
-      <h1 className="home__title">
-        <span>{home.title[0]}</span>
-        <span>{home.title[1]}</span>
-      </h1>
+      <main id="main" tabIndex={-1}>
+        <section className="site__hero">
+          <h1>{ME.name}{" "}<span>{UI.headline[lang]}</span></h1>
+          <p>{UI.intro[lang]}</p>
+          <p className="site__go">
+            <a className="site__button" href={`mailto:${ME.email}`} data-umami-event="social-click" data-umami-event-network="email">{UI.write[lang]}</a>
+            <a className="site__link" href={docUrl("cv", lang)} data-umami-event="cv-download" data-umami-event-format={`cv-${lang}`} target="_blank" rel="noopener">{UI.cv[lang]}</a>
+          </p>
+          <div className="site__lineup" aria-hidden>
+            <div className="device" data-shape="phone"><Screen id="swiftkey" lang={lang} /></div>
+            <div className="device" data-shape="wide"><Screen id="gulfstream" lang={lang} /></div>
+            <div className="device" data-shape="phone"><Screen id="mercadolibre" lang={lang} /></div>
+          </div>
+        </section>
 
-      <Link href={href(lang, "work")} className="door door--work" data-umami-event="door" data-umami-event-door="work" {...approach("work")}>
-        <span className="door__room"><WorkRoom /></span>
-        <span className="door__leaf"><b>{home.work}</b><i aria-hidden /></span>
-      </Link>
+        <section id="projects" data-section="projects" className="site__work">
+          <div className="site__head"><h2>{UI.work[lang]}</h2><p><i aria-hidden />{UI.key[lang]}</p></div>
+          <div className="site__cols">
+            <div className="site__stage" aria-hidden>
+              <div className="device" data-shape={SHAPES[WORK[active].id]}>
+                {WORK.map((w, i) => <Screen key={w.id} id={w.id} lang={lang} on={i === active} />)}
+              </div>
+            </div>
+            <div ref={list}>
+              {WORK.map((w, i) => (
+                <article key={w.id} data-on={i === active}>
+                  <div className="site__inline" aria-hidden><div className="device" data-shape={SHAPES[w.id]}><Screen id={w.id} lang={lang} /></div></div>
+                  <h3>{w.name}</h3>
+                  <p className="site__role">{w.role[lang]}<span>{w.when[lang]}</span></p>
+                  <p className="site__what">{w.what[lang]}</p>
+                  <h4>{UI.did[lang]}</h4>
+                  <ul>{w.did.map((d) => <li key={d.en}>{d[lang]}</li>)}</ul>
+                  <p className="site__tags">{w.tags.join(", ")}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+          <p className="site__note">{UI.note[lang]}</p>
+        </section>
 
-      <Link href={href(lang, "life")} className="door door--life" data-umami-event="door" data-umami-event-door="life" {...approach("life")}>
-        <span className="door__room"><LifeRoom /></span>
-        <span className="door__leaf"><b>{home.life}</b><i aria-hidden /></span>
-      </Link>
+        <section className="site__help">
+          <h2>{UI.help[lang]}</h2>
+          <div>{HELP.map((h) => <div key={h.title.en}><h3>{h.title[lang]}</h3><p>{h.body[lang]}</p></div>)}</div>
+        </section>
 
-      <Link href={href(lang, "contact")} className="home__letter" data-umami-event="door" data-umami-event-door="contact">
-        <svg viewBox="0 0 60 42" aria-hidden><rect width="60" height="42" rx="5" fill="#fff" /><path d="M2 3 L30 25 L58 3" fill="none" stroke="#14213d" strokeWidth="4" strokeLinejoin="round" /><circle cx="30" cy="25" r="7" fill="#e5383b" /></svg>
-        <span>{nav.contact}</span>
-      </Link>
+        <section id="experience" data-section="experience" className="site__path">
+          <h2>{UI.experience[lang]}</h2>
+          <div>
+            {EXPERIENCE.map((job, i) => (
+              <details key={job.id} name="job" open={i === 0}>
+                <summary>
+                  <span className="site__years">{year(job.from)} – {year(job.to) ?? UI.now[lang]}</span>
+                  <b>{job.company}</b><span>{job.role[lang]}</span><i aria-hidden />
+                </summary>
+                <div><ul>{job.bullets.map((b) => <li key={b.en}>{b[lang]}</li>)}</ul><p className="site__tags">{job.tags.join(", ")}</p></div>
+              </details>
+            ))}
+          </div>
+        </section>
 
-      <div className="home__floor" aria-hidden />
-      <div className="home__avatar">
-        <div className="home__turn">
-          <Avatar key={age} age={age} className="pop" title={home.avatar} />
-        </div>
-      </div>
+        <section className="site__path">
+          <h2>{UI.tech[lang]}</h2>
+          <dl>{SKILLS.map((s) => <div key={s.label.en}><dt>{s.label[lang]}</dt><dd>{s.items.join(", ")}</dd></div>)}</dl>
+        </section>
 
-      <div className="ages" role="group" aria-label={home.ages}>
-        {CHAPTERS.map((a) => (
-          <button key={a.id} type="button" aria-pressed={age === a.id} onClick={() => setAge(a.id)}>
-            <b>{a.name[lang]}</b><span>{a.from}</span>
-          </button>
-        ))}
-      </div>
-    </main>
+        <section id="own" data-section="own" className="site__path">
+          <h2>{UI.own[lang]}</h2>
+          <ul className="site__own">
+            {OWN.map((p) => (
+              <li key={p.name}><a data-umami-event="project-link" data-umami-event-project={p.name} href={p.links.site ?? p.links.press ?? p.links.code} target="_blank" rel="noopener"><b>{p.name}</b><span>{p.description[lang].split(" — ")[0].replace(/\.?$/, ".")}</span></a></li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="contact" data-section="contact" className="site__contact">
+          <h2>{UI.talk[lang]}</h2>
+          <a className="site__mail" href={`mailto:${ME.email}`} data-umami-event="social-click" data-umami-event-network="email">{ME.email}</a>
+          <p>
+            <a className="site__link" href={`https://${ME.linkedin}`} data-umami-event="social-click" data-umami-event-network="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+            <a className="site__link" href={`https://${ME.github}`} data-umami-event="social-click" data-umami-event-network="github" target="_blank" rel="noopener">GitHub</a>
+            <a className="site__link" href={docUrl("cv", lang)} data-umami-event="cv-download" data-umami-event-format={`cv-${lang}`} target="_blank" rel="noopener">{UI.cv[lang]}</a>
+            <a className="site__link" href={docUrl("cv-ats", lang)} data-umami-event="cv-download" data-umami-event-format={`cv-ats-${lang}`} target="_blank" rel="noopener">{UI.cvAts[lang]}</a>
+          </p>
+          <p>{UI.place[lang]}</p>
+        </section>
+      </main>
+    </>
   );
 }

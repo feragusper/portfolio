@@ -1,6 +1,6 @@
 # Portfolio — Fernando Pérez
 
-Personal portfolio of Fernando Pérez, told as an illustrated story: one character, two doors (work and life), and a world you walk through by scrolling. Spanish and English, with CVs generated as PDFs.
+Professional site of Fernando Pérez, senior software engineer: the products he worked on, what he brought to each one, and his full experience. Spanish and English, with CVs generated as PDFs.
 
 🔗 **Live:** https://feragusper.vercel.app
 
@@ -8,14 +8,13 @@ Personal portfolio of Fernando Pérez, told as an illustrated story: one charact
 
 ## What it does
 
-- **Two doors**: the home page leads to work (`/trabajo`) and life (`/vida`), with an envelope that goes straight to contact.
-- **Work**: four stages (learn, lead, explore, orchestrate) told as one scroll-driven walk with a toy at each stop. The first stop of a stage sums it up and its projects hang from it as smaller stops. Between lead and explore, one press flips the org chart and carries on into the next stage.
-- **Life**: a house with six rooms, each with something to play with: piano, workshop (personal projects), grill, sports, travel map with a drawing sheet, and nursery. The piano is silent until the visitor turns the sound on.
-- **In a hurry** (`/resumen`): the visitor says how long they have (10 s, 30 s or 1 min) and gets only what fits.
-- **Contact** (`/contacto`): email, links, two CVs (illustrated and ATS) and two cover letters, each in Spanish and English. It is also the last scene of the work story.
-- **Languages in the URL**: every page exists under `/es` and `/en`. [`proxy.ts`](proxy.ts) redirects URLs without a language, using the saved choice first and then the browser's preference. `/projects` redirects to the workshop.
+- **One page per language** (`/es`, `/en`): hero, six products, what he brings to a team, experience, technologies, personal projects and contact.
+- **One device, six products**: on wide screens a single device stays in place and changes shape and screen as you scroll. Everything is gray except the part Fernando worked on. The screens are drawings, not screenshots.
+- **One accent color**, used for his own work and for what responds to the pointer.
+- **Languages in the URL**: [`proxy.ts`](proxy.ts) redirects URLs without a language, using the saved choice first and then the browser's preference.
+- **Old addresses**: pages of earlier versions go to the matching section ([`lib/old-pages.ts`](lib/old-pages.ts)).
 - **One content source**: [`content/`](content) feeds the site, the CVs and the cover letters.
-- **Reduced motion**: visitors who ask for less motion get the same stops stacked, without the moving world.
+- **Reduced motion**: visitors who ask for less motion get no transitions.
 
 ---
 
@@ -27,7 +26,7 @@ Personal portfolio of Fernando Pérez, told as an illustrated story: one charact
 | UI | [React 19](https://react.dev) |
 | Language | [TypeScript 5](https://www.typescriptlang.org) |
 | Styling | [Tailwind CSS 4](https://tailwindcss.com) (via `@tailwindcss/postcss`) |
-| Animation | [Framer Motion](https://www.framer.com/motion/) |
+| Animation | CSS transitions |
 | PDF generation | Headless Google Chrome |
 | Linting | ESLint 9 + `eslint-config-next` |
 | Hosting | [Vercel](https://vercel.com) |
@@ -40,15 +39,14 @@ Personal portfolio of Fernando Pérez, told as an illustrated story: one charact
 
 ```
 proxy.ts             Redirects to /es or /en
-app/[lang]/          Root layout and pages (home, trabajo, vida, resumen, contacto)
+app/[lang]/          Root layout and the page
 app/global-not-found.tsx   404 page, in both languages
-components/          Avatar, Home, Summary, Contact, Documents, Mate, TopBar, Analytics
-components/story/    Work story: shared engine (Trip), flying board (Flip), one file per chapter
-components/life/     The house (Life), shared room (Room), one file per room, piano sound (music)
-content/             Profile, experience, documents (letters), products, projects, skills, stories, UI copy
-lib/                 Language and motion hooks, routes and metadata, fonts, Umami
+components/          Home (the page), Screen (the drawn interfaces), Analytics
+content/             work (the six products), experience, projects, skills, profile, documents (letters), UI copy;
+                     products is the full record of past products, kept as the source for work
+lib/                 Routes and metadata, old addresses, font, Umami
 scripts/             generate-cv.tsx prints the CVs and cover letters from content/
-                     generate-share.tsx draws the share images and icons with the avatar
+                     generate-share.tsx draws the share images and icons
 public/cv/           Output PDFs, `fernando-perez-{cv,cv-ats,letter-engineer,letter-lead}-{es,en}.pdf`
 public/share/        Output share images, one per language
 ```
@@ -92,7 +90,7 @@ No environment variables are required to run or build the site — it is fully s
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami website ID. If unset, no analytics script is rendered. |
 | `NEXT_PUBLIC_UMAMI_SRC` | Optional script URL override for self-hosted Umami (defaults to Umami Cloud). |
 
-Tracking lives in `components/Analytics.tsx` (script, scroll depth, `data-section` views) and `lib/umami.ts` (typed `track()` helper). Events: `scroll-depth`, `section-view`, `door`, `toy`, `postcard`, `project-link`, `cv-download`, `hurry`, `social-click`, `language-toggle`.
+Tracking lives in `components/Analytics.tsx` (script, scroll depth, `data-section` views) and `lib/umami.ts` (typed `track()` helper). Events: `scroll-depth`, `section-view`, `project-link`, `cv-download`, `social-click`, `language-toggle`.
 
 `.env*` files are gitignored, so any future secrets stay out of version control.
 

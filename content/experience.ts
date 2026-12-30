@@ -1,4 +1,3 @@
-import type { ChapterId } from "./chapters";
 import type { Text } from "./types";
 
 export type JobId =
@@ -8,7 +7,6 @@ export type JobId =
 /** One job. Dates are MM/YYYY, the format hiring systems read best; no `to` means it is the current one. */
 export type Job = {
   id: JobId;
-  chapter: ChapterId;
   company: string;
   role: Text;
   from: string;
@@ -25,7 +23,6 @@ const REMOTE = { es: "España (remoto)", en: "Spain (remote)" };
 export const EXPERIENCE: Job[] = [
   {
     id: "rewe",
-    chapter: "experto",
     company: "REWE digital",
     role: { es: "Ingeniero de software sénior", en: "Senior Software Engineer" },
     from: "04/2025",
@@ -40,7 +37,6 @@ export const EXPERIENCE: Job[] = [
   },
   {
     id: "latch",
-    chapter: "nomada",
     company: "Latch",
     role: { es: "Desarrollador Android sénior (contrato)", en: "Senior Android Engineer (Contract)" },
     from: "11/2023", to: "04/2025",
@@ -54,7 +50,6 @@ export const EXPERIENCE: Job[] = [
   },
   {
     id: "thefork",
-    chapter: "nomada",
     company: "TheFork (TripAdvisor)",
     role: { es: "Desarrollador Android sénior (contrato)", en: "Senior Android Engineer (Contract)" },
     from: "09/2021", to: "02/2024",
@@ -68,7 +63,6 @@ export const EXPERIENCE: Job[] = [
   },
   {
     id: "intive",
-    chapter: "nomada",
     company: "intive",
     role: { es: "Desarrollador Android sénior (contrato)", en: "Senior Android Engineer (Contract)" },
     from: "11/2019", to: "09/2021",
@@ -80,7 +74,6 @@ export const EXPERIENCE: Job[] = [
   },
   {
     id: "coorva",
-    chapter: "nomada",
     company: "Coorva",
     role: { es: "Desarrollador Android sénior (contrato)", en: "Senior Android Engineer (Contract)" },
     from: "09/2018", to: "09/2021",
@@ -93,7 +86,6 @@ export const EXPERIENCE: Job[] = [
   },
   {
     id: "cardumen",
-    chapter: "lider",
     company: "Cardumen",
     role: { es: "Cofundador y líder técnico", en: "Co-founder and Technical Lead" },
     from: "04/2016", to: "04/2019",
@@ -106,7 +98,6 @@ export const EXPERIENCE: Job[] = [
   },
   {
     id: "mercadolibre",
-    chapter: "lider",
     company: "Mercado Libre",
     role: { es: "Líder de proyecto móvil", en: "Mobile Project Leader" },
     from: "10/2017", to: "09/2018",
@@ -119,7 +110,6 @@ export const EXPERIENCE: Job[] = [
   },
   {
     id: "globallogic",
-    chapter: "lider",
     company: "GlobalLogic",
     role: { es: "Líder técnico, líder de práctica y gerente técnico", en: "Technical Leader, Practice Leader and Technical Manager" },
     from: "04/2012", to: "10/2017",
@@ -133,7 +123,6 @@ export const EXPERIENCE: Job[] = [
   },
   {
     id: "teracode",
-    chapter: "aprendiz",
     company: "TeraCode",
     role: { es: "Desarrollador PHP y luego líder técnico Android", en: "PHP Developer, then Android Technical Leader" },
     from: "04/2007", to: "04/2012",

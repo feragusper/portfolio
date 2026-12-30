@@ -28,7 +28,6 @@ export const UI = {
   challenge: { es: "El desafío", en: "The challenge" },
   story: { es: "Lo que hicimos", en: "What we did" },
   results: { es: "En cifras", en: "In numbers" },
-  sources: { es: "Fuentes de las cifras públicas:", en: "Sources for the public figures:" },
   learned: { es: "Lo que aprendí", en: "What I learned" },
   links: { es: "Enlaces", en: "Links" },
   next: { es: "Siguiente caso", en: "Next case" },

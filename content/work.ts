@@ -22,7 +22,6 @@ export type Work = {
   story: Text[];
   /** Real figures only. `company` marks the ones about the company or the product as a whole, which need a source. */
   results: { value: Text; label: Text; company?: boolean }[];
-  sources: { label: Text; url: string }[];
   learned: Text[];
   /** Technologies, tools and practices, drawn as a cloud of circles. */
   tags: Record<string, Weight>;
@@ -57,11 +56,11 @@ export const WORK: Work[] = [
       { es: "También creamos proyectos fullstack que miden distintas métricas dentro de REWE, para ver con datos el estado de los proyectos.", en: "We also create fullstack projects that measure different metrics inside REWE, to see the state of the projects with data." },
     ],
     results: [
-      { value: { es: "6+", en: "6+" }, label: { es: "áreas cubiertas por bibliotecas compartidas, de autenticación a escaneo", en: "areas covered by shared libraries, from authentication to scanning" } },
-      { value: { es: "€100.400 M", en: "€100.4B" }, label: { es: "facturó REWE Group en 2025", en: "in REWE Group revenue in 2025" }, company: true },
-      { value: { es: "380.000", en: "380,000" }, label: { es: "personas trabajan en el grupo", en: "people work at the group" }, company: true },
+      { value: { es: "6+", en: "6+" }, label: { es: "áreas del desarrollo que se aceleran y mejoran con lo que hacemos", en: "areas of development made faster and better by what we build" } },
+      { value: { es: "100+", en: "€100B+" }, label: { es: "mil millones de euros facturó REWE Group en 2025", en: "in REWE Group revenue in 2025" }, company: true },
+      { value: { es: "380 mil", en: "380K" }, label: { es: "personas trabajan en el grupo", en: "people work at the group" }, company: true },
     ],
-    sources: [{ label: { es: "REWE Group, 2025", en: "REWE Group, 2025" }, url: "https://www.rewe-group.com/en/annual-report-rewe-group-2025/" }],
+    // Figures from: https://www.rewe-group.com/en/annual-report-rewe-group-2025/
     learned: [
       { es: "Cómo llevar la IA al trabajo diario de muchos equipos, con criterio y estándares comunes. Y cómo funciona el retail a una escala enorme, donde cada decisión técnica llega a operaciones reales.", en: "How to bring AI into the daily work of many teams, with judgment and common standards. And how retail works at an enormous scale, where every technical decision reaches real operations." },
     ],
@@ -93,9 +92,9 @@ export const WORK: Work[] = [
     results: [
       { value: { es: "0 → 1", en: "0 → 1" }, label: { es: "de un proyecto vacío a edificios usándolo en producción", en: "from an empty project to buildings using it in production" } },
       { value: { es: "6", en: "6" }, label: { es: "capas de base construidas como bibliotecas", en: "foundation layers built as libraries" } },
-      { value: { es: "US$ 1.560 M", en: "$1.56B" }, label: { es: "fue la valuación de Latch al anunciar su salida a bolsa, en 2021", en: "was Latch's valuation when it announced its listing, in 2021" }, company: true },
+      { value: { es: "1,5+", en: "$1.5B+" }, label: { es: "mil millones de dólares fue la valuación de Latch al anunciar su salida a bolsa, en 2021", en: "was Latch's valuation when it announced its listing, in 2021" }, company: true },
     ],
-    sources: [{ label: { es: "Latham & Watkins, 2021", en: "Latham & Watkins, 2021" }, url: "https://www.lw.com/news/latham-watkins-advises-latch-proposed-billion-merger-innovation-acquisitions-corp" }, { label: { es: "TechCrunch, 2023", en: "TechCrunch, 2023" }, url: "https://techcrunch.com/2023/09/05/latch-is-becoming-door-com" }],
+    // Figures from: https://www.lw.com/news/latham-watkins-advises-latch-proposed-billion-merger-innovation-acquisitions-corp , https://techcrunch.com/2023/09/05/latch-is-becoming-door-com
     learned: [
       { es: "A diseñar los cimientos de un producto pensado para crecer, y a trabajar con dispositivos físicos, donde un error deja a alguien en la puerta. También fue donde profundicé en MVI, Flow y corrutinas.", en: "To design the foundations of a product meant to grow, and to work with physical devices, where a bug leaves somebody at the door. It is also where I went deep into MVI, Flow and coroutines." },
     ],
@@ -129,7 +128,7 @@ export const WORK: Work[] = [
       { value: { es: "20 M+", en: "20M+" }, label: { es: "de reseñas verificadas reúne TheFork", en: "verified reviews on TheFork" }, company: true },
       { value: { es: "40 M+", en: "40M+" }, label: { es: "de descargas suma la app", en: "downloads of the app" }, company: true },
     ],
-    sources: [{ label: { es: "TheFork en Trustpilot", en: "TheFork on Trustpilot" }, url: "https://uk.trustpilot.com/review/thefork.com" }],
+    // Figures from: https://uk.trustpilot.com/review/thefork.com
     learned: [
       { es: "A evolucionar un producto grande y en marcha con iniciativas ambiciosas y refactors profundos. Aprendí mucho de testing y RxJava, y di mis primeros pasos con Compose.", en: "To evolve a large, live product with ambitious initiatives and deep refactors. I learned a lot about testing and RxJava, and took my first steps with Compose." },
     ],
@@ -161,9 +160,9 @@ export const WORK: Work[] = [
     results: [
       { value: { es: "0 → 1", en: "0 → 1" }, label: { es: "de las primeras etapas a la salida a producción", en: "from the early stages to going live" } },
       { value: { es: "5", en: "5" }, label: { es: "flujos principales construidos, del registro al pago con NFC", en: "main flows built, from registration to NFC payments" } },
-      { value: { es: "1.ª", en: "1st" }, label: { es: "fintech argentina en anunciar una Visa prepaga, según Nubi", en: "Argentine fintech to announce a prepaid Visa, according to Nubi" }, company: true },
+      { value: { es: "Visa", en: "Visa" }, label: { es: "prepaga propia, de las primeras de una fintech argentina", en: "prepaid card, among the first from an Argentine fintech" }, company: true },
     ],
-    sources: [{ label: { es: "InfoNegocios, 2020", en: "InfoNegocios, 2020" }, url: "https://infonegocios.info/y-ademas/nubi-digital-una-tarjeta-prepaga-para-la-inclusion-financiera-como-una-uala-pero-con-visa" }],
+    // Figures from: https://infonegocios.info/y-ademas/nubi-digital-una-tarjeta-prepaga-para-la-inclusion-financiera-como-una-uala-pero-con-visa
     learned: [
       { es: "El mundo fintech desde adentro y lo que implica llevar un producto financiero a su primera versión. En lo técnico, afiancé MVVM, Dagger y las pruebas unitarias.", en: "The fintech world from the inside and what it takes to bring a financial product to its first release. On the technical side, I consolidated MVVM, Dagger and unit testing." },
     ],
@@ -197,7 +196,7 @@ export const WORK: Work[] = [
       { value: { es: "1 → todos", en: "1 → all" }, label: { es: "un reproductor adoptado luego por los demás productos de CBS", en: "one player later adopted by the other CBS products" } },
       { value: { es: "39 M", en: "39M" }, label: { es: "de hogares en Estados Unidos reciben el canal (2023)", en: "homes in the United States receive the channel (2023)" }, company: true },
     ],
-    sources: [{ label: { es: "Wikipedia", en: "Wikipedia" }, url: "https://en.wikipedia.org/wiki/Smithsonian_Channel" }],
+    // Figures from: https://en.wikipedia.org/wiki/Smithsonian_Channel
     learned: [
       { es: "Cómo funciona el streaming por dentro, y ExoPlayer en profundidad. Fue también mi primer contacto fuerte con Kotlin, en la época de las vistas XML y ConstraintLayout.", en: "How streaming works on the inside, and ExoPlayer in depth. It was also my first serious contact with Kotlin, in the days of XML views and ConstraintLayout." },
     ],
@@ -231,7 +230,7 @@ export const WORK: Work[] = [
       { value: { es: "267 M", en: "267M" }, label: { es: "de usuarios registrados tenía la compañía en 2018", en: "registered users at the company in 2018" }, company: true },
       { value: { es: "+24 %", en: "+24%" }, label: { es: "más productos vendidos en 2018 que en 2017 en toda la plataforma", en: "more items sold in 2018 than in 2017 across the platform" }, company: true },
     ],
-    sources: [{ label: { es: "Mercado Libre, informe anual 2018", en: "Mercado Libre, 2018 annual report" }, url: "https://www.sec.gov/Archives/edgar/data/1099590/000156276219000047/meli-20181231x10k.htm" }],
+    // Figures from: https://www.sec.gov/Archives/edgar/data/1099590/000156276219000047/meli-20181231x10k.htm
     learned: [
       { es: "Lo que exige un producto con un impacto enorme: publicar con cautela, responder rápido y competir todos los días. Y mucho de e-commerce, un mundo al que volví años después en REWE.", en: "What a product with enormous impact demands: releasing with care, responding fast and competing every day. And a lot about e-commerce and retail, a world I returned to years later at REWE." },
     ],
@@ -265,7 +264,6 @@ export const WORK: Work[] = [
       { value: { es: "3", en: "3" }, label: { es: "etapas ganadas: primera versión, segunda versión y producto completo", en: "stages won: first version, second version and the complete product" } },
       { value: { es: "5", en: "5" }, label: { es: "sistemas del avión en una sola app para la tripulación", en: "aircraft systems in a single app for the crew" } },
     ],
-    sources: [],
     learned: [
       { es: "A liderar un equipo grande y a cuidar la calidad que pide un avión de lujo, con pruebas y puestas en marcha en la propia fábrica. En lo técnico: Clean Architecture, Dagger, RxJava y una modularización que permitía crear todas las apps desde una base común.", en: "To lead a large team and to look after the quality a luxury aircraft demands, with testing and deployment at the factory itself. On the technical side: Clean Architecture, Dagger, RxJava and a modularization that made it possible to create all the apps from a common base." },
     ],
@@ -297,9 +295,9 @@ export const WORK: Work[] = [
     results: [
       { value: { es: "1", en: "1" }, label: { es: "núcleo en C++ compartido entre Android y iOS", en: "C++ core shared between Android and iOS" } },
       { value: { es: "0 → 1", en: "0 → 1" }, label: { es: "un producto nuevo, creado tras la compra", en: "a new product, created after the acquisition" } },
-      { value: { es: "175.000", en: "175,000" }, label: { es: "clientes tenía Acronis en 2012", en: "customers at Acronis in 2012" }, company: true },
+      { value: { es: "175 mil", en: "175K" }, label: { es: "clientes tenía Acronis en 2012", en: "customers at Acronis in 2012" }, company: true },
     ],
-    sources: [{ label: { es: "eWeek, 2012", en: "eWeek, 2012" }, url: "https://www.eweek.com/storage/acronis-acquires-file-sharing-company-grouplogic" }],
+    // Figures from: https://www.eweek.com/storage/acronis-acquires-file-sharing-company-grouplogic
     learned: [
       { es: "Criptografía, sistemas de archivos y cómo compartir código entre plataformas. También, cómo cambia un producto cuando una empresa grande compra a una pequeña.", en: "Cryptography, file systems and how to share code between platforms. Also, how a product changes when a large company acquires a small one." },
     ],
@@ -329,11 +327,11 @@ export const WORK: Work[] = [
       { es: "El teclado creció hasta que, en 2016, Microsoft compró la compañía. Hoy sigue disponible como Microsoft SwiftKey.", en: "The keyboard grew until, in 2016, Microsoft acquired the company. It is still available today as Microsoft SwiftKey." },
     ],
     results: [
-      { value: { es: "100.000", en: "100,000" }, label: { es: "descargas en la primera semana de la beta, en julio de 2010", en: "downloads in the first week of the beta, in July 2010" }, company: true },
+      { value: { es: "100 mil", en: "100K" }, label: { es: "descargas en la primera semana de la beta, en julio de 2010", en: "downloads in the first week of the beta, in July 2010" }, company: true },
       { value: { es: "300 M+", en: "300M+" }, label: { es: "de dispositivos lo tenían en 2016", en: "devices had it by 2016" }, company: true },
-      { value: { es: "US$ 250 M", en: "$250M" }, label: { es: "pagó Microsoft por la compañía, según la prensa", en: "paid by Microsoft for the company, according to the press" }, company: true },
+      { value: { es: "US$ 250 M", en: "$250M" }, label: { es: "pagó Microsoft, aproximadamente, por la compañía", en: "paid by Microsoft, approximately, for the company" }, company: true },
     ],
-    sources: [{ label: { es: "Phandroid, 2010", en: "Phandroid, 2010" }, url: "https://phandroid.com/2010/07/21/swiftkey-beta-breaks-100000-downloads-in-first-week/" }, { label: { es: "Gobierno del Reino Unido, 2016", en: "UK Government, 2016" }, url: "https://www.gov.uk/government/news/keyboard-app-developer-swiftkey-bought-by-microsoft" }, { label: { es: "TechCrunch, 2016", en: "TechCrunch, 2016" }, url: "https://techcrunch.com/2016/02/03/microsoft-confirms-swiftkey-acquisition-for-250m-in-cash" }],
+    // Figures from: https://phandroid.com/2010/07/21/swiftkey-beta-breaks-100000-downloads-in-first-week/ , https://www.gov.uk/government/news/keyboard-app-developer-swiftkey-bought-by-microsoft , https://techcrunch.com/2016/02/03/microsoft-confirms-swiftkey-acquisition-for-250m-in-cash
     learned: [
       { es: "Cómo integrar un modelo de lenguaje en una app, más de una década antes de que fuera algo de todos los días. Y que un equipo muy pequeño puede iniciar algo muy grande.", en: "How to integrate a language model into an app, more than a decade before it became an everyday thing. And that a very small team can start something very big." },
     ],

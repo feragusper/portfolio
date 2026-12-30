@@ -57,9 +57,6 @@ export default async function Case({ params }: Props) {
         <section className="case__results">
           <h2>{UI.results[lang]}</h2>
           <ul>{work.results.map((r) => <li key={r.label.en}><b>{r.value[lang]}</b><span>{r.label[lang]}</span></li>)}</ul>
-          {work.sources.length > 0 && (
-            <p>{UI.sources[lang]}{" "}{work.sources.map((s, i) => <span key={s.url}>{i > 0 && "; "}<a href={s.url} target="_blank" rel="noopener">{s.label[lang]}</a></span>)}.</p>
-          )}
         </section>
         <Chapter title={UI.learned[lang]} text={work.learned} lang={lang} />
         <section className="site__path">

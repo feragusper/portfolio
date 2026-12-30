@@ -2,6 +2,9 @@ import type { Text } from "./types";
 
 export type ScreenId = "rewe" | "door" | "thefork" | "comafi" | "cbs" | "mercadolibre" | "gulfstream" | "acronis" | "swiftkey";
 
+/** How much something mattered in a project: 4 is the most. */
+export type Weight = 1 | 2 | 3 | 4;
+
 export type Work = {
   /** Also the address of the case: /es/swiftkey. */
   id: ScreenId;
@@ -21,7 +24,8 @@ export type Work = {
   results: { value: Text; label: Text; company?: boolean }[];
   sources: { label: Text; url: string }[];
   learned: Text[];
-  tags: string[];
+  /** Technologies, tools and practices, drawn as a cloud of circles. */
+  tags: Record<string, Weight>;
   /** Files in public/logos: <id>.svg in color and <id>-ink.svg. `word` means that the logo already spells the name, and is its height relative to the title. */
   logo?: { size: [number, number]; word?: number; png?: boolean };
   /** The brand's color for its case page, and the color that reads on top of it. */
@@ -61,7 +65,12 @@ export const WORK: Work[] = [
     learned: [
       { es: "Cómo llevar la IA al trabajo diario de muchos equipos, con criterio y estándares comunes. Y cómo funciona el retail a una escala enorme, donde cada decisión técnica llega a operaciones reales.", en: "How to bring AI into the daily work of many teams, with judgment and common standards. And how retail works at an enormous scale, where every technical decision reaches real operations." },
     ],
-    tags: ["Kotlin", "Jetpack Compose", "Compose Multiplatform", "Kotlin Multiplatform", "MVI", "Coroutines", "Flow", "Hilt", "MCP", "AI agents", "TypeScript", "Angular", "Cypress", "GitLab CI/CD", "Helm", "Kubernetes", "Figma", "Skills", "Blueprints", "Design systems"],
+    tags: {
+      Kotlin: 4, "Jetpack Compose": 4, "AI agents": 4, MCP: 4,
+      "AI skills": 3, KMP: 3, "Compose Multiplatform": 3, "Atomic Design": 3, GitLab: 3,
+      Koin: 2, promptfoo: 2, Coroutines: 2, Flow: 2, MVI: 2, "CI/CD": 2, TypeScript: 2, PostgreSQL: 2, Scrum: 2,
+      Hilt: 1, Angular: 1, Cypress: 1, JFrog: 1, Helm: 1, Kubernetes: 1, Figma: 1, Jira: 1, Confluence: 1,
+    },
     links: [{ label: SITE, url: "https://www.rewe-digital.com" }],
   },
   {
@@ -90,7 +99,12 @@ export const WORK: Work[] = [
     learned: [
       { es: "A diseñar los cimientos de un producto pensado para crecer, y a trabajar con dispositivos físicos, donde un error deja a alguien en la puerta. También fue donde profundicé en MVI, Flow y corrutinas.", en: "To design the foundations of a product meant to grow, and to work with physical devices, where a bug leaves somebody at the door. It is also where I went deep into MVI, Flow and coroutines." },
     ],
-    tags: ["Kotlin", "Jetpack Compose", "Coroutines", "Flow", "Ktor", "OkHttp", "VIPER", "MVI", "Clean Architecture", "IoT", "OpenAPI", "JUnit", "MockK", "Turbine", "Bugsnag", "Datadog", "GitHub Actions", "CircleCI", "Bitrise", "WebViews"],
+    tags: {
+      Kotlin: 4, MVI: 4, Flow: 4, Coroutines: 4,
+      "Jetpack Compose": 3, IoT: 3, "Clean Architecture": 3, Datadog: 3,
+      Ktor: 2, WebViews: 2, VIPER: 2, Bitrise: 2, Bugsnag: 2, "GitHub Actions": 2, OpenAPI: 2,
+      OkHttp: 1, JUnit: 1, MockK: 1, Turbine: 1, CircleCI: 1,
+    },
     links: [play("com.latch.android.latchapp"), { label: SITE, url: "https://door.com" }],
   },
   {
@@ -119,7 +133,12 @@ export const WORK: Work[] = [
     learned: [
       { es: "A evolucionar un producto grande y en marcha con iniciativas ambiciosas y refactors profundos. Aprendí mucho de testing y RxJava, y di mis primeros pasos con Compose.", en: "To evolve a large, live product with ambitious initiatives and deep refactors. I learned a lot about testing and RxJava, and took my first steps with Compose." },
     ],
-    tags: ["Kotlin", "Jetpack Compose", "RxJava", "Apollo GraphQL", "Retrofit", "OkHttp", "MVP", "Clean Architecture", "Firebase", "A/B testing", "Remote Config", "JUnit", "Mockito", "Spek", "GitHub Actions", "Jenkins", "Figma"],
+    tags: {
+      Kotlin: 4, RxJava: 4, "A/B testing": 4,
+      "Jetpack Compose": 3, "Apollo GraphQL": 3, "Clean Architecture": 3, Firebase: 3,
+      MVP: 2, JUnit: 2, Mockito: 2, Spek: 2, "Remote Config": 2, Jenkins: 2, "GitHub Actions": 2,
+      Retrofit: 1, OkHttp: 1, Figma: 1,
+    },
     links: [play("com.lafourchette.lafourchette"), { label: SITE, url: "https://www.thefork.com" }],
   },
   {
@@ -148,7 +167,12 @@ export const WORK: Work[] = [
     learned: [
       { es: "El mundo fintech desde adentro y lo que implica llevar un producto financiero a su primera versión. En lo técnico, afiancé MVVM, Dagger y las pruebas unitarias.", en: "The fintech world from the inside and what it takes to bring a financial product to its first release. On the technical side, I consolidated MVVM, Dagger and unit testing." },
     ],
-    tags: ["Kotlin", "MVVM", "Clean Architecture", "Biometrics", "Facephi", "RxJava", "Retrofit", "OkHttp", "React Native", "Firebase", "A/B testing", "JUnit", "Mockito", "CleverTap", "Zendesk", "Dagger", "NFC"],
+    tags: {
+      Kotlin: 4, MVVM: 4, Biometrics: 4,
+      NFC: 3, Firebase: 3, "Clean Architecture": 3, Dagger: 3,
+      RxJava: 2, Facephi: 2, JUnit: 2, Mockito: 2, "A/B testing": 2,
+      Retrofit: 1, OkHttp: 1, "React Native": 1, CleverTap: 1, Zendesk: 1,
+    },
     links: [play("com.tunubi.wallet"), { label: SITE, url: "https://www.tunubi.com" }],
   },
   {
@@ -177,7 +201,12 @@ export const WORK: Work[] = [
     learned: [
       { es: "Cómo funciona el streaming por dentro, y ExoPlayer en profundidad. Fue también mi primer contacto fuerte con Kotlin, en la época de las vistas XML y ConstraintLayout.", en: "How streaming works on the inside, and ExoPlayer in depth. It was also my first serious contact with Kotlin, in the days of XML views and ConstraintLayout." },
     ],
-    tags: ["Kotlin", "ExoPlayer", "Android TV", "Fire TV", "MVVM", "Architecture Components", "RxJava", "Coroutines", "GraphQL", "Retrofit", "Google IAP", "Amazon IAP", "Crashlytics", "Braze", "Kochava", "Adobe Analytics", "ConstraintLayout"],
+    tags: {
+      Kotlin: 4, ExoPlayer: 4, "Android TV": 4,
+      "Fire TV": 3, MVVM: 3, "Constraint Layout": 3, "Amazon IAP": 3, "Google IAP": 3,
+      "Architecture Components": 2, RxJava: 2, Coroutines: 2, GraphQL: 2, "Adobe Analytics": 2,
+      Retrofit: 1, Crashlytics: 1, Braze: 1, Kochava: 1,
+    },
     links: [{ label: SITE, url: "https://www.smithsonianchannel.com" }],
   },
   {
@@ -206,7 +235,12 @@ export const WORK: Work[] = [
     learned: [
       { es: "Lo que exige un producto con un impacto enorme: publicar con cautela, responder rápido y competir todos los días. Y mucho de e-commerce, un mundo al que volví años después en REWE.", en: "What a product with enormous impact demands: releasing with care, responding fast and competing every day. And a lot about e-commerce and retail, a world I returned to years later at REWE." },
     ],
-    tags: ["Java", "Android SDK", "Node.js", "JUnit", "Gradle", "CircleCI", "Codecov", "Bugsnag", "Google Analytics", "Scrum", "Mentoring", "Release trains"],
+    tags: {
+      "Release trains": 4, Mentoring: 4, "Android SDK": 4,
+      Java: 3, Scrum: 3, "Node.js": 3,
+      CircleCI: 2, Bugsnag: 2, "Google Analytics": 2, JUnit: 2,
+      Gradle: 1, Codecov: 1,
+    },
     links: [play("com.mercadolibre"), { label: SITE, url: "https://www.mercadolibre.com" }],
   },
   {
@@ -235,7 +269,12 @@ export const WORK: Work[] = [
     learned: [
       { es: "A liderar un equipo grande y a cuidar la calidad que pide un avión de lujo, con pruebas y puestas en marcha en la propia fábrica. En lo técnico: Clean Architecture, Dagger, RxJava y una modularización que permitía crear todas las apps desde una base común.", en: "To lead a large team and to look after the quality a luxury aircraft demands, with testing and deployment at the factory itself. On the technical side: Clean Architecture, Dagger, RxJava and a modularization that made it possible to create all the apps from a common base." },
     ],
-    tags: ["Java", "Android SDK", "MVP", "Clean Architecture", "RxJava", "Dagger 2", "Retrofit", "OkHttp", "Swagger", "Apiary", "Gradle", "Jenkins", "GitLab", "Modularization", "REST APIs"],
+    tags: {
+      "Clean Architecture": 4, RxJava: 4, "Android SDK": 4,
+      Java: 3, "Dagger 2": 3, Modularization: 3, "REST APIs": 3,
+      MVP: 2, Swagger: 2, Jenkins: 2, Retrofit: 2,
+      OkHttp: 1, Apiary: 1, Gradle: 1, GitLab: 1,
+    },
     links: [{ label: { es: "Gulfstream My Cabin", en: "Gulfstream My Cabin" }, url: "https://play.google.com/store/apps/details?id=com.gulfstream.gcms.client.cabincomfort" }, { label: { es: "Gulfstream Cabin Control", en: "Gulfstream Cabin Control" }, url: "https://play.google.com/store/apps/details?id=com.gulfstream.gcms.client.atouch" }, { label: SITE, url: "https://www.gulfstream.com" }],
   },
   {
@@ -264,7 +303,12 @@ export const WORK: Work[] = [
     learned: [
       { es: "Criptografía, sistemas de archivos y cómo compartir código entre plataformas. También, cómo cambia un producto cuando una empresa grande compra a una pequeña.", en: "Cryptography, file systems and how to share code between platforms. Also, how a product changes when a large company acquires a small one." },
     ],
-    tags: ["Java", "Android SDK", "C++", "JNI", "JavaCPP", "MVC", "SharePoint", "ORMLite", "JUnit", "Mockito", "Robolectric", "Maven", "TeamCity", "Cryptography"],
+    tags: {
+      "C++": 4, JNI: 4, "Android SDK": 4,
+      Java: 3, Cryptography: 3, JavaCPP: 3,
+      SharePoint: 2, MVC: 2, ORMLite: 2, JUnit: 2,
+      Mockito: 1, Robolectric: 1, Maven: 1, TeamCity: 1,
+    },
     links: [{ label: SITE, url: "https://www.acronis.com/products/files" }],
   },
   {
@@ -293,7 +337,12 @@ export const WORK: Work[] = [
     learned: [
       { es: "Cómo integrar un modelo de lenguaje en una app, más de una década antes de que fuera algo de todos los días. Y que un equipo muy pequeño puede iniciar algo muy grande.", en: "How to integrate a language model into an app, more than a decade before it became an everyday thing. And that a very small team can start something very big." },
     ],
-    tags: ["Java", "Android SDK", "Android Services", "JNI", "Maven", "Git", "Gerrit", "TeamCity", "Language models"],
+    tags: {
+      "Language models": 4, JNI: 4, "Android SDK": 4,
+      Java: 3, "Android Services": 3,
+      Maven: 2, Git: 2,
+      Gerrit: 1, TeamCity: 1,
+    },
     links: [play("com.touchtype.swiftkey"), { label: SITE, url: "https://www.microsoft.com/swiftkey" }],
   },
 ];

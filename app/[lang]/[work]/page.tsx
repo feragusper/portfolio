@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Bar from "@/components/Bar";
+import Cloud from "@/components/Cloud";
 import Logo from "@/components/Logo";
 import Screen, { SHAPES } from "@/components/Screen";
 import { isLang, type Lang, type Text } from "@/content/types";
@@ -40,7 +41,7 @@ export default async function Case({ params }: Props) {
   return (
     <>
       <Bar lang={lang} path={`/${work.id}`} />
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} style={work.brand && { "--hot": work.brand.color, "--on-hot": work.brand.on, "--tick": work.brand.color } as React.CSSProperties}>
         <section className="case__top">
           <h1><Logo work={work} color /></h1>
           <p className="site__what">{work.what[lang]}</p>
@@ -48,7 +49,7 @@ export default async function Case({ params }: Props) {
             {FACTS.map((key) => <div key={key}><dt>{UI[key][lang]}</dt><dd>{work[key][lang]}</dd></div>)}
           </dl>
         </section>
-        <section className="case__show" aria-hidden style={work.brand && { "--hot": work.brand.color, "--on-hot": work.brand.on, "--tick": work.brand.color } as React.CSSProperties}>
+        <section className="case__show" aria-hidden>
           <div className="device" data-shape={SHAPES[work.id]}><Screen id={work.id} lang={lang} /></div>
         </section>
         <Chapter title={UI.challenge[lang]} text={work.challenge} lang={lang} />
@@ -62,8 +63,8 @@ export default async function Case({ params }: Props) {
         </section>
         <Chapter title={UI.learned[lang]} text={work.learned} lang={lang} />
         <section className="site__path">
-          <h2>{UI.tech[lang]}</h2>
-          <ul className="case__tags">{work.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+          <h2>{UI.stack[lang]}</h2>
+          <Cloud tags={work.tags} />
         </section>
         <section className="site__path">
           <h2>{UI.links[lang]}</h2>

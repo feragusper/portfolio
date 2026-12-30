@@ -4,11 +4,10 @@ import type { Text } from "./types";
 export const ME = {
   name: "Fernando Pérez",
   title: { es: "Ingeniero de software", en: "Software Engineer" },
-  email: "feragusper@gmail.com",
+  email: "fernancho@gmail.com",
   linkedin: "linkedin.com/in/fernandoagustinperez",
   github: "github.com/feragusper",
   site: "feragusper.vercel.app",
-  location: { es: "Málaga, España", en: "Málaga, Spain" },
 };
 
 /** Opening paragraph of the ATS CV: says who, how long, in what, and what for. */

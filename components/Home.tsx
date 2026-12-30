@@ -5,18 +5,17 @@ import { useEffect, useRef, useState } from "react";
 import { docUrl } from "@/content/documents";
 import { EXPERIENCE } from "@/content/experience";
 import { ME } from "@/content/profile";
-import { PROJECTS } from "@/content/projects";
+import { TOOLBOX_URL } from "@/content/projects";
 import { SKILLS } from "@/content/skills";
 import type { Lang } from "@/content/types";
 import { UI } from "@/content/ui";
-import { HELP, WORK } from "@/content/work";
+import { STRENGTHS, WORK } from "@/content/work";
+import Bar from "./Bar";
 import Screen, { SHAPES } from "./Screen";
 
-const OWN = PROJECTS.filter((p) => ["SmokeAnalytics", "Calendar Insights", "TuneVid"].includes(p.name));
 const year = (date?: string) => date?.slice(3);
 
 export default function Home({ lang }: { lang: Lang }) {
-  const other = lang === "es" ? "en" : "es";
   const [active, setActive] = useState(0);
   const list = useRef<HTMLDivElement>(null);
 
@@ -33,16 +32,7 @@ export default function Home({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <header className="site__bar">
-        <a className="site__name" href="#main">{ME.name}</a>
-        <nav aria-label={UI.sections[lang]}>
-          <a href="#projects">{UI.projects[lang]}</a>
-          <a href="#experience">{UI.experience[lang]}</a>
-          <a href="#contact">{UI.contact[lang]}</a>
-          <Link href={`/${other}`} hrefLang={other} lang={other} data-umami-event="language-toggle" data-umami-event-to={other}
-            onClick={() => { document.cookie = `lang=${other}; path=/; max-age=31536000; samesite=lax`; }}>{other.toUpperCase()}</Link>
-        </nav>
-      </header>
+      <Bar lang={lang} />
 
       <main id="main" tabIndex={-1}>
         <section className="site__hero">
@@ -60,7 +50,7 @@ export default function Home({ lang }: { lang: Lang }) {
         </section>
 
         <section id="projects" data-section="projects" className="site__work">
-          <div className="site__head"><h2>{UI.work[lang]}</h2><p><i aria-hidden />{UI.key[lang]}</p></div>
+          <h2>{UI.work[lang]}</h2>
           <div className="site__cols">
             <div className="site__stage" aria-hidden>
               <div className="device" data-shape={SHAPES[WORK[active].id]}>
@@ -74,9 +64,8 @@ export default function Home({ lang }: { lang: Lang }) {
                   <h3>{w.name}</h3>
                   <p className="site__role">{w.role[lang]}<span>{w.when[lang]}</span></p>
                   <p className="site__what">{w.what[lang]}</p>
-                  <h4>{UI.did[lang]}</h4>
-                  <ul>{w.did.map((d) => <li key={d.en}>{d[lang]}</li>)}</ul>
-                  <p className="site__tags">{w.tags.join(", ")}</p>
+                  <p className="site__mine">{w.mine[lang]}</p>
+                  <Link className="site__link" href={`/${lang}/${w.id}`} aria-label={`${UI.more[lang]}: ${w.name}`} data-umami-event="case-open" data-umami-event-case={w.id}>{UI.more[lang]}</Link>
                 </article>
               ))}
             </div>
@@ -85,8 +74,8 @@ export default function Home({ lang }: { lang: Lang }) {
         </section>
 
         <section className="site__help">
-          <h2>{UI.help[lang]}</h2>
-          <div>{HELP.map((h) => <div key={h.title.en}><h3>{h.title[lang]}</h3><p>{h.body[lang]}</p></div>)}</div>
+          <h2>{UI.strengths[lang]}</h2>
+          <div>{STRENGTHS.map((h) => <div key={h.title.en}><h3>{h.title[lang]}</h3><p>{h.body[lang]}</p></div>)}</div>
         </section>
 
         <section id="experience" data-section="experience" className="site__path">
@@ -111,11 +100,10 @@ export default function Home({ lang }: { lang: Lang }) {
 
         <section id="own" data-section="own" className="site__path">
           <h2>{UI.own[lang]}</h2>
-          <ul className="site__own">
-            {OWN.map((p) => (
-              <li key={p.name}><a data-umami-event="project-link" data-umami-event-project={p.name} href={p.links.site ?? p.links.press ?? p.links.code} target="_blank" rel="noopener"><b>{p.name}</b><span>{p.description[lang].split(" — ")[0].replace(/\.?$/, ".")}</span></a></li>
-            ))}
-          </ul>
+          <div className="site__prose">
+            <p>{UI.passion[lang]}</p>
+            <a className="site__link" href={TOOLBOX_URL} data-umami-event="project-link" data-umami-event-project="Toolbox" target="_blank" rel="noopener">{UI.toolbox[lang]}</a>
+          </div>
         </section>
 
         <section id="contact" data-section="contact" className="site__contact">
@@ -127,7 +115,7 @@ export default function Home({ lang }: { lang: Lang }) {
             <a className="site__link" href={docUrl("cv", lang)} data-umami-event="cv-download" data-umami-event-format={`cv-${lang}`} target="_blank" rel="noopener">{UI.cv[lang]}</a>
             <a className="site__link" href={docUrl("cv-ats", lang)} data-umami-event="cv-download" data-umami-event-format={`cv-ats-${lang}`} target="_blank" rel="noopener">{UI.cvAts[lang]}</a>
           </p>
-          <p>{UI.place[lang]}</p>
+          <p>{UI.speaks[lang]}</p>
         </section>
       </main>
     </>

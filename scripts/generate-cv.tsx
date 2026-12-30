@@ -50,7 +50,7 @@ function Ats({ lang }: { lang: Lang }) {
     <>
       <h1>{ME.name}</h1>
       <p>{ME.title[lang]}</p>
-      <p>{ME.location[lang]} | <a href={`mailto:${ME.email}`}>{ME.email}</a></p>
+      <p><a href={`mailto:${ME.email}`}>{ME.email}</a></p>
       <p>{link(ME.linkedin)} | {link(ME.github)} | {link(ME.site)}</p>
       <h2>{t.summary}</h2>
       <p>{PROFILE[lang]}</p>
@@ -85,21 +85,21 @@ header { display: flex; justify-content: space-between; align-items: end; }
 header h1 { font-size: 23pt; font-weight: 600; letter-spacing: -.01em; word-spacing: .1em; white-space: nowrap; line-height: 1.04; } header h1 span { display: block; color: #65656d; }
 header div { text-align: right; color: #65656d; }
 .pitch { font-size: 11pt; line-height: 1.4; max-width: 158mm; }
-h2 { font-size: 8.7pt; font-weight: 600; color: #dc3c05; }
+h2 { font-size: 8.7pt; font-weight: 600; } h2, .sheet--letter li b { justify-self: start; align-self: start; width: fit-content; padding: 0 1.8mm; border-radius: 3mm; background: #a5e0b5; }
 .gig { display: grid; grid-template-columns: 33mm 1fr; padding: 1.7mm 0; border-top: .25mm solid #dedee3; break-inside: avoid; }
 .gig > p { color: #65656d; } .gig h3 { font-size: 9.8pt; font-weight: 600; } .gig h3 span { font-weight: 400; color: #65656d; }
 .pair { display: grid; grid-template-columns: 33mm 1fr; row-gap: 1.2mm; border-top: .25mm solid #dedee3; padding-top: 2.6mm; }
 .sheet--letter { justify-content: flex-start; padding: 20mm 24mm; font-size: 11.4pt; line-height: 1.55; }
 .sheet--letter header { margin-bottom: 18mm; } .sheet--letter h1 { font-size: 20pt; } .sheet--letter header div { font-size: 9.4pt; line-height: 1.45; }
 .sheet--letter > p { margin-bottom: 4.6mm; } .sheet--letter ul { margin: 1mm 0 6mm; border-bottom: .25mm solid #dedee3; }
-.sheet--letter li { display: grid; grid-template-columns: 33mm 1fr; padding: 2.6mm 0; border-top: .25mm solid #dedee3; } .sheet--letter li b { font-weight: 600; color: #dc3c05; }
+.sheet--letter li { display: grid; grid-template-columns: 33mm 1fr; padding: 2.6mm 0; border-top: .25mm solid #dedee3; } .sheet--letter li b { font-weight: 600; }
 .sheet--letter .sign { font-weight: 600; font-size: 13pt; }`;
 
 function Top({ lang }: { lang: Lang }) {
   return (
     <header>
       <h1>{ME.name}<span>{UI.headline[lang]}</span></h1>
-      <div><p>{ME.location[lang]}</p><p><a href={`mailto:${ME.email}`}>{ME.email}</a></p><p>{link(ME.linkedin)}</p><p>{link(ME.github)}</p><p>{link(ME.site)}</p></div>
+      <div><p><a href={`mailto:${ME.email}`}>{ME.email}</a></p><p>{link(ME.linkedin)}</p><p>{link(ME.github)}</p><p>{link(ME.site)}</p></div>
     </header>
   );
 }

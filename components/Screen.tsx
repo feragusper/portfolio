@@ -100,7 +100,7 @@ function MercadoLibre(t: Say) {
       <rect className="hot" x="22" y="472" width="256" height="52" rx="14" />
       <text className="on-hot" x="150" y="504" textAnchor="middle" fontSize="17">{t("Continuar compra", "Checkout")}</text>
       {[t("Inicio", "Home"), t("Producto", "Product"), t("Carrito", "Cart")].map((name, i) =>
-        <text key={name} className="hot-text" x={58 + i * 92} y="580" textAnchor="middle" fontSize="15">{name}</text>)}
+        <g key={name}><rect className="hot" x={16 + i * 92} y="558" width="84" height="34" rx="17" /><text className="on-hot" x={58 + i * 92} y="580" textAnchor="middle" fontSize="15">{name}</text></g>)}
     </>
   );
 }
@@ -137,7 +137,7 @@ function SwiftKey(t: Say) {
       <rect className="g1" x="96" y="146" width="182" height="46" rx="18" /><Line x={116} y={165} w={132} />
       <rect className="g0" x="22" y="292" width="256" height="50" rx="25" />
       <text className="ink" x="42" y="323" fontSize="17">{t("Te espero en el", "See you at the")}</text>
-      <rect className="hot caret" x={t("164", "158")} y="306" width="2.5" height="22" />
+      <rect className="ink caret" x={t("164", "158")} y="306" width="2.5" height="22" />
       <rect className="hot" y="362" width="300" height="54" />
       {[t("centro", "park"), t("aeropuerto", "airport"), t("hotel", "hotel")].map((word, i) =>
         <text key={word} className="on-hot" x={50 + i * 100} y="395" textAnchor="middle" fontSize={i === 1 ? 18 : 16}>{word}</text>)}

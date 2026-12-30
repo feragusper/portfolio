@@ -8,9 +8,10 @@ Professional site of Fernando Pérez, senior software engineer: the products he 
 
 ## What it does
 
-- **One page per language** (`/es`, `/en`): hero, six products, what he brings to a team, experience, technologies, personal projects and contact.
+- **One page per language** (`/es`, `/en`): hero, case studies, strengths, experience, technologies, his own tools and contact.
+- **One page per case** (`/es/swiftkey`): the project, his contribution, technologies and links to the product.
 - **One device, six products**: on wide screens a single device stays in place and changes shape and screen as you scroll. Everything is gray except the part Fernando worked on. The screens are drawings, not screenshots.
-- **One accent color**, used for his own work and for what responds to the pointer.
+- **One accent color**, a pastel green, used for his own work and for what responds to the pointer.
 - **Languages in the URL**: [`proxy.ts`](proxy.ts) redirects URLs without a language, using the saved choice first and then the browser's preference.
 - **Old addresses**: pages of earlier versions go to the matching section ([`lib/old-pages.ts`](lib/old-pages.ts)).
 - **One content source**: [`content/`](content) feeds the site, the CVs and the cover letters.
@@ -42,7 +43,7 @@ proxy.ts             Redirects to /es or /en
 app/[lang]/          Root layout and the page
 app/global-not-found.tsx   404 page, in both languages
 components/          Home (the page), Screen (the drawn interfaces), Analytics
-content/             work (the six products), experience, projects, skills, profile, documents (letters), UI copy;
+content/             work (the case studies), experience, projects, skills, profile, documents (letters), UI copy;
                      products is the full record of past products, kept as the source for work
 lib/                 Routes and metadata, old addresses, font, Umami
 scripts/             generate-cv.tsx prints the CVs and cover letters from content/
@@ -90,7 +91,7 @@ No environment variables are required to run or build the site — it is fully s
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami website ID. If unset, no analytics script is rendered. |
 | `NEXT_PUBLIC_UMAMI_SRC` | Optional script URL override for self-hosted Umami (defaults to Umami Cloud). |
 
-Tracking lives in `components/Analytics.tsx` (script, scroll depth, `data-section` views) and `lib/umami.ts` (typed `track()` helper). Events: `scroll-depth`, `section-view`, `project-link`, `cv-download`, `social-click`, `language-toggle`.
+Tracking lives in `components/Analytics.tsx` (script, scroll depth, `data-section` views) and `lib/umami.ts` (typed `track()` helper). Events: `scroll-depth`, `section-view`, `project-link`, `case-open`, `cv-download`, `social-click`, `language-toggle`.
 
 `.env*` files are gitignored, so any future secrets stay out of version control.
 

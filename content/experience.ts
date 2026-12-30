@@ -17,7 +17,7 @@ export type Job = {
 };
 
 const BUENOS_AIRES = { es: "Buenos Aires, Argentina", en: "Buenos Aires, Argentina" };
-const REMOTE = { es: "España (remoto)", en: "Spain (remote)" };
+const REMOTE = { es: "Remoto", en: "Remote" };
 
 /** Newest first: the CVs depend on this order. */
 export const EXPERIENCE: Job[] = [
@@ -26,7 +26,7 @@ export const EXPERIENCE: Job[] = [
     company: "REWE digital",
     role: { es: "Ingeniero de software sénior", en: "Senior Software Engineer" },
     from: "04/2025",
-    location: { es: "Málaga, España (híbrido)", en: "Málaga, Spain (hybrid)" },
+    location: { es: "Híbrido", en: "Hybrid" },
     bullets: [
       { es: "Desarrollo herramientas internas y soluciones para clientes de una de las mayores cadenas de supermercados de Alemania.", en: "Build internal tools and customer-facing solutions for one of Germany's largest grocery retailers." },
       { es: "Participo en el grupo de arquitectura que evalúa herramientas de IA para los equipos de desarrollo: estándares, servidor MCP propio y flujos de trabajo con agentes.", en: "Part of the architecture group evaluating AI tools for the development teams: standards, a custom MCP server and agentic workflows." },

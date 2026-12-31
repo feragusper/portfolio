@@ -11,6 +11,7 @@ import type { Lang } from "@/content/types";
 import { UI } from "@/content/ui";
 import { STRENGTHS, WORK } from "@/content/work";
 import Bar from "./Bar";
+import Hobbies from "./Hobbies";
 import Logo from "./Logo";
 import Screen, { HERO, SHAPES } from "./Screen";
 
@@ -103,6 +104,11 @@ export default function Home({ lang }: { lang: Lang }) {
             <p>{UI.passion[lang]}</p>
             <a className="site__link" href={TOOLBOX_URL} data-umami-event="project-link" data-umami-event-project="Toolbox" target="_blank" rel="noopener">{UI.toolbox[lang]}</a>
           </div>
+        </section>
+
+        <section id="hobbies" data-section="hobbies" className="site__hobbies">
+          <h2>{UI.hobbies[lang]}</h2>
+          <Hobbies lang={lang} />
         </section>
 
         <section id="contact" data-section="contact" className="site__contact">

@@ -39,6 +39,7 @@ export const UI = {
     en: "I have been making software for over 20 years and I enjoy it as much as when I started. Outside work I keep building my own tools, to try out ideas, learn new technologies and solve everyday problems.",
   },
   toolbox: { es: "Ver mi toolbox", en: "See my toolbox" },
+  hobbies: { es: "Más allá del trabajo", en: "Beyond work" },
   stack: { es: "Stack y herramientas", en: "Stack and tools" },
   talk: { es: "Conversemos", en: "Let's talk" },
   speaks: { es: "Español nativo e inglés profesional.", en: "Native Spanish and professional English." },

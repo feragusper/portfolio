@@ -18,6 +18,8 @@ export type PetProject = {
 };
 
 export const TOOLBOX_URL = "https://feragusper-toolbox.vercel.app";
+/** The bands Fernando played in and the music he makes. */
+export const SOUNDBOX_URL = "https://feragusper-soundbox.vercel.app";
 
 export const PROJECTS: PetProject[] = [
   {

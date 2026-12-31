@@ -56,13 +56,14 @@ export const WORK: Work[] = [
       { es: "También creamos proyectos fullstack que miden distintas métricas dentro de REWE, para ver con datos el estado de los proyectos.", en: "We also create fullstack projects that measure different metrics inside REWE, to see the state of the projects with data." },
     ],
     results: [
-      { value: { es: "6+", en: "6+" }, label: { es: "áreas del desarrollo que se aceleran y mejoran con lo que hacemos", en: "areas of development made faster and better by what we build" } },
       { value: { es: "100+", en: "€100B+" }, label: { es: "mil millones de euros facturó REWE Group en 2025", en: "in REWE Group revenue in 2025" }, company: true },
       { value: { es: "380 mil", en: "380K" }, label: { es: "personas trabajan en el grupo", en: "people work at the group" }, company: true },
+      { value: { es: "6 mil", en: "6K" }, label: { es: "tiendas en Alemania, aproximadamente", en: "stores in Germany, approximately" }, company: true },
     ],
-    // Figures from: https://www.rewe-group.com/en/annual-report-rewe-group-2025/
+    // Figures from: https://www.rewe-group.com/en/annual-report-rewe-group-2025/ , https://www.rewe-group.com/en/rewe-group-at-a-glance/ (around 6,000 stores in Germany)
     learned: [
-      { es: "Cómo llevar la IA al trabajo diario de muchos equipos, con criterio y estándares comunes. Y cómo funciona el retail a una escala enorme, donde cada decisión técnica llega a operaciones reales.", en: "How to bring AI into the daily work of many teams, with judgment and common standards. And how retail works at an enormous scale, where every technical decision reaches real operations." },
+      { es: "En un grupo de cientos de miles de personas, el impacto se multiplica cuando ayudas a que otros equipos trabajen mejor. Del retail me llevo que cada segundo cuenta: lo que hacemos termina en manos de alguien que atiende una tienda o prepara un pedido.", en: "In a group of hundreds of thousands of people, impact multiplies when you help other teams work better. From retail I take that every second counts: what we make ends up in the hands of somebody running a store or preparing an order." },
+      { es: "También, a llevar la IA al trabajo diario de muchos equipos, con criterio y estándares comunes.", en: "Also, how to bring AI into the daily work of many teams, with judgment and common standards." },
     ],
     tags: {
       Kotlin: 4, "Jetpack Compose": 4, "AI agents": 4, MCP: 4,
@@ -79,24 +80,24 @@ export const WORK: Work[] = [
     team: { es: "Estados Unidos, Europa y Argentina", en: "United States, Europe and Argentina" },
     sector: { es: "Real estate e IoT", en: "Real estate and IoT" },
     what: { es: "Un producto nuevo para edificios inteligentes, desde cero hasta los primeros edificios en producción.", en: "A new product for smart buildings, from scratch to the first buildings in production." },
-    mine: { es: "Primero construimos los cimientos. Después, el producto encima, mientras la solución anterior seguía en marcha.", en: "First we built the foundations. Then the product on top, while the previous solution kept running." },
+    mine: { es: "Primero construimos las bases. Después, el producto completo, mientras la solución anterior seguía en marcha.", en: "First we built the foundations. Then the whole product, while the previous solution kept running." },
     challenge: [
       { es: "Latch abría puertas desde el teléfono en edificios de Estados Unidos. En 2023 asumió la dirección Jamie Siminoff, el fundador de Ring, y la compañía decidió reinventarse como DOOR.", en: "Latch opened doors from the phone in buildings across the United States. In 2023 Jamie Siminoff, the founder of Ring, became its CEO, and the company decided to reinvent itself as DOOR." },
       { es: "Había que mantener el producto existente, del que dependían los residentes para entrar a su casa, y al mismo tiempo crear el nuevo desde cero.", en: "We had to maintain the existing product, which residents depended on to get into their homes, and create the new one from scratch at the same time." },
     ],
     story: [
-      { es: "Empezamos por los cimientos: persistencia, redes, arquitectura, presentación, autenticación y registro de eventos, cada uno como una biblioteca propia.", en: "We started with the foundations: persistence, networking, architecture, presentation, authentication and logging, each one as its own library." },
-      { es: "Sumamos una capa de webviews para publicar funciones rápido y medirlas antes de invertir en la versión nativa. Y armamos todo el pipeline de publicación, con su monitoreo.", en: "We added a webview layer to ship features fast and measure them before investing in the native version. And we built the whole release pipeline, with its monitoring." },
-      { es: "Con esa base lista, construimos el producto encima y publicamos la primera versión, con edificios que ya la usaban.", en: "With that base in place, we built the product on top and shipped the first release, with buildings already using it." },
+      { es: "Empezamos por las bases, con una serie de bibliotecas propias. Algunos ejemplos: persistencia, redes, arquitectura, autenticación, registro de eventos y una capa de webviews para lanzar funciones más rápido.", en: "We started with the foundations, as a set of libraries of our own. Some examples: persistence, networking, architecture, authentication, logging and a webview layer to launch features faster." },
+      { es: "A partir de ahí desarrollamos el producto, desde las primeras pantallas hasta la primera versión publicada, con edificios que ya la usaban.", en: "From there we developed the product, from the first screens to the first release, with buildings already using it." },
     ],
     results: [
       { value: { es: "1 de cada 10", en: "1 in 10" }, label: { es: "apartamentos nuevos de Estados Unidos se construía con Latch en 2019", en: "new apartments in the United States were being built with Latch in 2019" }, company: true },
       { value: { es: "43+", en: "43+" }, label: { es: "estados del país con edificios que usan sus productos", en: "states with buildings that use its products" }, company: true },
       { value: { es: "100 mil+", en: "100K+" }, label: { es: "descargas en Google Play, con 4,7 de 5 en las reseñas", en: "downloads on Google Play, rated 4.7 out of 5" }, company: true },
     ],
-    // Figures from: https://www.prnewswire.com/news-releases/1-in-10-new-apartments-in-the-us-are-being-built-with-latch-300808438.html (2019) , https://www.securityinfowatch.com/access-identity/company/21246869/latch , https://play.google.com/store/apps/details?id=com.latch.android.latchapp (December 2026)
+    // Figures from: https://www.prnewswire.com/news-releases/1-in-10-new-apartments-in-the-us-are-being-built-with-latch-300808438.html (2019) , https://www.securityinfowatch.com/access-identity/company/21246869/latch , https://play.google.com/store/apps/details?id=com.latch.android.latchapp (December 2026) , https://techcrunch.com/2021/01/25/smart-lock-maker-latch-teams-with-real-estate-firm-to-go-public-via-spac (valued at $1.56 billion)
     learned: [
-      { es: "A diseñar los cimientos de un producto pensado para crecer, y a trabajar con dispositivos físicos, donde un error deja a alguien en la puerta. También fue donde profundicé en MVI, Flow y corrutinas.", en: "To design the foundations of a product meant to grow, and to work with physical devices, where a bug leaves somebody at the door. It is also where I went deep into MVI, Flow and coroutines." },
+      { es: "Conocí desde adentro una startup que llegó a valer más de mil millones de dólares, salió a bolsa y después tuvo que reinventarse. Aprendí a construir rápido sin descuidar lo que ya funciona.", en: "I saw from the inside a startup that came to be worth over a billion dollars, went public and then had to reinvent itself. I learned to build fast without neglecting what already works." },
+      { es: "El negocio combina inmuebles, hardware y software: quien compra es el edificio, pero quien lo usa cada día es el residente, y la confiabilidad es lo primero. En lo técnico, profundicé en MVI, Flow y corrutinas.", en: "The business combines real estate, hardware and software: the building is the one that buys, but the resident is the one who uses it every day, and reliability comes first. On the technical side, I went deep into MVI, Flow and coroutines." },
     ],
     tags: {
       Kotlin: 4, MVI: 4, Flow: 4, Coroutines: 4,
@@ -109,28 +110,29 @@ export const WORK: Work[] = [
   {
     id: "thefork", name: "TheFork", year: 2022, logo: { size: [390, 362], png: true }, brand: { color: "#82ff6e", on: "#00645a" },
     when: { es: "2021 a 2024", en: "2021 to 2024" },
-    role: { es: "Ingeniero Android senior", en: "Senior Android engineer" },
+    role: { es: "Ingeniero mobile senior", en: "Senior mobile engineer" },
     team: { es: "Francia, Italia y Argentina", en: "France, Italy and Argentina" },
     sector: { es: "Restaurantes y reservas", en: "Restaurants and bookings" },
-    what: { es: "El crecimiento de una de las mayores plataformas de reservas de restaurantes de Europa.", en: "Growth at one of Europe's largest restaurant booking platforms." },
+    what: { es: "Más usuarios y más reservas para una de las mayores plataformas de restaurantes de Europa.", en: "More users and more bookings for one of Europe's largest restaurant platforms." },
     mine: { es: "Mejoramos cada paso que acerca a una persona a su próxima mesa, hasta renovar por completo la pantalla de inicio.", en: "We improved every step that brings a person closer to their next table, up to a full revamp of the home screen." },
     challenge: [
       { es: "TheFork ya funcionaba, y a gran escala. El reto no era lanzar algo nuevo, sino mejorar un producto que millones de personas usan, sin interrumpirlo.", en: "TheFork already worked, and at a large scale. The challenge was not to launch something new, but to improve a product that millions of people use, without interrupting it." },
-      { es: "Desde el equipo de growth nos ocupamos de los momentos que deciden si alguien vuelve: la primera entrada, el registro, los puntos y las reseñas.", en: "On the growth team we took care of the moments that decide whether somebody comes back: the first visit, signing up, the points and the reviews." },
+      { es: "En el equipo de growth trabajábamos para que la plataforma sumara usuarios: atraer gente nueva, facilitar el registro y la primera reserva, y dar motivos para volver, como los puntos y las reseñas.", en: "On the growth team we worked to grow the number of users: attracting new people, making it easy to sign up and book for the first time, and giving reasons to come back, such as points and reviews." },
     ],
     story: [
       { es: "Mejoramos el flujo de reseñas, el programa de puntos, la autenticación y la bienvenida a los usuarios nuevos, con pruebas A/B para decidir con datos.", en: "We improved the review flow, the loyalty points, authentication and the welcome for new users, with A/B tests to decide with data." },
-      { es: "En la última etapa llegó lo más ambicioso: un revamp completo del inicio, la pantalla por la que pasa todo el mundo.", en: "The last stage brought the most ambitious part: a complete revamp of the home, the screen everybody goes through." },
-      { es: "Lo acompañamos con refactors importantes, la adopción de Jetpack Compose desde su versión beta y automatizaciones para el trabajo diario del equipo.", en: "It came with major refactors, the adoption of Jetpack Compose since its beta and automation for the team's daily work." },
+      { es: "En la última etapa llegó lo más ambicioso: un revamp completo de la pantalla de inicio, la puerta de entrada al producto.", en: "The last stage brought the most ambitious part: a complete revamp of the home screen, the front door of the product." },
+      { es: "Para lograrlo renovamos buena parte del código y adoptamos Jetpack Compose cuando todavía estaba en beta. También automatizamos tareas repetitivas, para que el equipo dedicara más tiempo al producto.", en: "To make it happen we renewed a good part of the code and adopted Jetpack Compose while it was still in beta. We also automated repetitive tasks, so that the team could spend more time on the product." },
     ],
     results: [
-      { value: { es: "5", en: "5" }, label: { es: "flujos clave mejorados: inicio, bienvenida, acceso, puntos y reseñas", en: "key flows improved: home, onboarding, sign-in, points and reviews" } },
-      { value: { es: "20 M+", en: "20M+" }, label: { es: "de reseñas verificadas reúne TheFork", en: "verified reviews on TheFork" }, company: true },
+      { value: { es: "+48 %", en: "+48%" }, label: { es: "crecieron los ingresos de TheFork en 2022", en: "growth in TheFork revenue in 2022" }, company: true },
       { value: { es: "40 M+", en: "40M+" }, label: { es: "de descargas en todo el mundo", en: "downloads worldwide" }, company: true },
+      { value: { es: "20 M+", en: "20M+" }, label: { es: "de reseñas verificadas reúne TheFork", en: "verified reviews on TheFork" }, company: true },
     ],
-    // Figures from: https://uk.trustpilot.com/review/thefork.com
+    // Figures from: https://uk.trustpilot.com/review/thefork.com , https://www.sec.gov/Archives/edgar/data/1526520/000095017023002776/trip-ex99_2.htm (2022 revenue)
     learned: [
-      { es: "A evolucionar un producto grande y en marcha con iniciativas ambiciosas y refactors profundos. Aprendí mucho de testing y RxJava, y di mis primeros pasos con Compose.", en: "To evolve a large, live product with ambitious initiatives and deep refactors. I learned a lot about testing and RxJava, and took my first steps with Compose." },
+      { es: "TheFork tiene el tamaño justo para moverse rápido y el respaldo de un grupo que cotiza en bolsa, Tripadvisor. Ahí aprendí a crecer con método: una hipótesis, una prueba A/B y una decisión basada en datos.", en: "TheFork is the right size to move fast and has the backing of a listed group, Tripadvisor. There I learned to grow with a method: a hypothesis, an A/B test and a decision based on data." },
+      { es: "Su negocio tiene dos clientes, el que reserva y el restaurante, y solo funciona si ganan los dos. En lo técnico, aprendí mucho de testing y RxJava, y di mis primeros pasos con Compose.", en: "Its business has two customers, the diner and the restaurant, and it only works if both win. On the technical side, I learned a lot about testing and RxJava, and took my first steps with Compose." },
     ],
     tags: {
       Kotlin: 4, RxJava: 4, "A/B testing": 4,
@@ -143,7 +145,7 @@ export const WORK: Work[] = [
   {
     id: "comafi", name: "Comafi", year: 2020, logo: { size: [30, 33] }, brand: { color: "#01866c", on: "#fff" },
     when: { es: "2019 a 2021", en: "2019 to 2021" },
-    role: { es: "Ingeniero Android senior, con intive", en: "Senior Android engineer, with intive" },
+    role: { es: "Ingeniero mobile senior, con intive", en: "Senior mobile engineer, with intive" },
     team: { es: "Argentina", en: "Argentina" },
     sector: { es: "Fintech", en: "Fintech" },
     what: { es: "Nubi, la billetera digital del Grupo Comafi, desde antes de su primera versión.", en: "Nubi, the digital wallet of Grupo Comafi, since before its first release." },
@@ -159,12 +161,13 @@ export const WORK: Work[] = [
     ],
     results: [
       { value: { es: "500 mil+", en: "500K+" }, label: { es: "descargas en Google Play desde aquella primera versión", en: "downloads on Google Play since that first release" }, company: true },
-      { value: { es: "5", en: "5" }, label: { es: "flujos principales construidos, del registro al pago con NFC", en: "main flows built, from registration to NFC payments" } },
-      { value: { es: "Visa", en: "Visa" }, label: { es: "prepaga propia, de las primeras de una fintech argentina", en: "prepaid card, among the first from an Argentine fintech" }, company: true },
+      { value: { es: "200 mil+", en: "200K+" }, label: { es: "clientes tenía Nubi en 2020", en: "customers at Nubi in 2020" }, company: true },
+      { value: { es: "1.ª", en: "1st" }, label: { es: "tarjeta Visa emitida fuera de un banco en Argentina", en: "Visa card issued outside a bank in Argentina" }, company: true },
     ],
-    // Figures from: https://play.google.com/store/apps/details?id=com.tunubi.wallet (December 2026) , https://infonegocios.info/y-ademas/nubi-digital-una-tarjeta-prepaga-para-la-inclusion-financiera-como-una-uala-pero-con-visa
+    // Figures from: https://play.google.com/store/apps/details?id=com.tunubi.wallet (December 2026) , https://infonegocios.info/y-ademas/nubi-digital-una-tarjeta-prepaga-para-la-inclusion-financiera-como-una-uala-pero-con-visa , https://www.latamfintech.co/articles/tiembla-el-mercado-de-tarjetas-visa-lanza-en-el-pais-su-primer-plastico-no-bancario-de-la-mano-de-nubi (April 2020)
     learned: [
-      { es: "El mundo fintech desde adentro y lo que implica llevar un producto financiero a su primera versión. En lo técnico, afiancé MVVM, Dagger y las pruebas unitarias.", en: "The fintech world from the inside and what it takes to bring a financial product to its first release. On the technical side, I consolidated MVVM, Dagger and unit testing." },
+      { es: "Una fintech pequeña dentro de un banco vive entre dos mundos: la velocidad de una startup y las reglas del sistema financiero. Aprendí a avanzar rápido respetando esas reglas.", en: "A small fintech inside a bank lives between two worlds: the speed of a startup and the rules of the financial system. I learned to move fast while respecting those rules." },
+      { es: "En este negocio lo que se vende es confianza: cada paso tiene que ser claro, porque se trata del dinero de alguien. En lo técnico, afiancé MVVM, Dagger y las pruebas unitarias.", en: "In this business what you sell is trust: every step has to be clear, because it is somebody's money. On the technical side, I consolidated MVVM, Dagger and unit testing." },
     ],
     tags: {
       Kotlin: 4, MVVM: 4, Biometrics: 4,
@@ -177,7 +180,7 @@ export const WORK: Work[] = [
   {
     id: "cbs", name: "CBS", year: 2019, logo: { size: [24, 24] }, brand: { color: "#0281fe", on: "#17171a" },
     when: { es: "2018 a 2021", en: "2018 to 2021" },
-    role: { es: "Ingeniero Android senior, con Coorva", en: "Senior Android engineer, with Coorva" },
+    role: { es: "Ingeniero mobile senior, con Coorva", en: "Senior mobile engineer, with Coorva" },
     team: { es: "Estados Unidos", en: "United States" },
     sector: { es: "Medios y streaming", en: "Media and streaming" },
     what: { es: "El streaming de Smithsonian Channel, del teléfono al televisor.", en: "Smithsonian Channel streaming, from the phone to the television." },
@@ -192,13 +195,14 @@ export const WORK: Work[] = [
       { es: "La pieza central fue el reproductor de video, con ExoPlayer. Más tarde se usó en todos los productos de CBS.", en: "The central piece was the video player, with ExoPlayer. It was later used in all of CBS's products." },
     ],
     results: [
-      { value: { es: "5", en: "5" }, label: { es: "plataformas: teléfono, dos tipos de tablet, Android TV y Fire TV", en: "platforms: phone, two kinds of tablet, Android TV and Fire TV" } },
-      { value: { es: "1", en: "1" }, label: { es: "reproductor de video que luego adoptaron los demás productos de CBS", en: "video player later adopted by the other CBS products" } },
       { value: { es: "39 M", en: "39M" }, label: { es: "de hogares en Estados Unidos reciben el canal (2023)", en: "homes in the United States receive the channel (2023)" }, company: true },
+      { value: { es: "30 M", en: "30M" }, label: { es: "de suscriptores de streaming, aproximadamente, tenía el grupo a fines de 2020", en: "streaming subscribers, approximately, across the group at the end of 2020" }, company: true },
+      { value: { es: "+56 %", en: "+56%" }, label: { es: "crecieron esos suscriptores en un año", en: "growth in those subscribers in one year" }, company: true },
     ],
-    // Figures from: https://en.wikipedia.org/wiki/Smithsonian_Channel
+    // Figures from: https://en.wikipedia.org/wiki/Smithsonian_Channel , https://www.tvtechnology.com/news/viacomcbs-touts-192m-us-streaming-subscribers-ahead-of-paramount-debut
     learned: [
-      { es: "Cómo funciona el streaming por dentro, y ExoPlayer en profundidad. Fue también mi primer contacto fuerte con Kotlin, en la época de las vistas XML y ConstraintLayout.", en: "How streaming works on the inside, and ExoPlayer in depth. It was also my first serious contact with Kotlin, in the days of XML views and ConstraintLayout." },
+      { es: "Trabajar desde una empresa pequeña para un gigante de los medios me enseñó a ganarme la confianza de una organización enorme con cada entrega.", en: "Working from a small company for a media giant taught me to earn the trust of an enormous organization with every delivery." },
+      { es: "En el streaming el contenido es la estrella, y la tecnología acierta cuando nadie la nota: que cargue rápido, no se corte y se vea bien en cualquier pantalla. También conocí ExoPlayer en profundidad y empecé a trabajar en serio con Kotlin.", en: "In streaming the content is the star, and technology gets it right when nobody notices it: it loads fast, does not stop and looks good on any screen. I also got to know ExoPlayer in depth and started working seriously with Kotlin." },
     ],
     tags: {
       Kotlin: 4, ExoPlayer: 4, "Android TV": 4,
@@ -211,7 +215,7 @@ export const WORK: Work[] = [
   {
     id: "mercadolibre", name: "Mercado Libre", year: 2018, logo: { size: [885, 613] }, brand: { color: "#ffe600", on: "#17171a" },
     when: { es: "2017 a 2018", en: "2017 to 2018" },
-    role: { es: "Líder de proyecto móvil", en: "Mobile project leader" },
+    role: { es: "Líder de proyecto mobile", en: "Mobile project leader" },
     team: { es: "Argentina", en: "Argentina" },
     sector: { es: "E-commerce", en: "E-commerce" },
     what: { es: "El inicio, el producto y el carrito de la mayor tienda en línea de Latinoamérica.", en: "The home, product page and cart of Latin America's largest online store." },
@@ -226,13 +230,14 @@ export const WORK: Work[] = [
       { es: "Cada versión salía en un release train, de a poco y con guardias, para detectar problemas antes de que llegaran a todos.", en: "Every version left on a release train, gradually and with people on call, to catch problems before they reached everybody." },
     ],
     results: [
-      { value: { es: "3", en: "3" }, label: { es: "módulos críticos a cargo del equipo", en: "critical modules owned by the team" } },
       { value: { es: "267 M", en: "267M" }, label: { es: "de usuarios registrados tenía la compañía en 2018", en: "registered users at the company in 2018" }, company: true },
+      { value: { es: "270 M", en: "270M" }, label: { es: "de productos vendidos en 2017", en: "items sold in 2017" }, company: true },
       { value: { es: "+24 %", en: "+24%" }, label: { es: "más productos vendidos en 2018 que en 2017 en toda la plataforma", en: "more items sold in 2018 than in 2017 across the platform" }, company: true },
     ],
-    // Figures from: https://www.sec.gov/Archives/edgar/data/1099590/000156276219000047/meli-20181231x10k.htm
+    // Figures from: https://www.sec.gov/Archives/edgar/data/1099590/000156276219000047/meli-20181231x10k.htm , https://investor.mercadolibre.com/news-and-events/mercadolibre-inc-reports-fourth-quarter-and-full-year-2017-financial-results
     learned: [
-      { es: "Lo que exige un producto con un impacto enorme: publicar con cautela, responder rápido y competir todos los días. Y mucho de e-commerce, un mundo al que volví años después en REWE.", en: "What a product with enormous impact demands: releasing with care, responding fast and competing every day. And a lot about e-commerce and retail, a world I returned to years later at REWE." },
+      { es: "En una de las mayores compañías tecnológicas de Latinoamérica aprendí a moverme entre muchos equipos: acordar prioridades, publicar con cautela y responder rápido.", en: "At one of Latin America's largest technology companies I learned to move among many teams: agreeing on priorities, releasing with care and responding fast." },
+      { es: "Del e-commerce me llevo que los detalles venden: un paso menos o una duda resuelta a tiempo cambian el resultado. Es un mundo al que volví años después, en REWE.", en: "From e-commerce I take that details sell: one step less or a question answered in time changes the result. It is a world I returned to years later, at REWE." },
     ],
     tags: {
       "Release trains": 4, Mentoring: 4, "Android SDK": 4,
@@ -261,11 +266,13 @@ export const WORK: Work[] = [
     ],
     results: [
       { value: { es: "20+", en: "20+" }, label: { es: "personas en el equipo que lideré", en: "people on the team I led" } },
-      { value: { es: "3", en: "3" }, label: { es: "etapas ganadas: primera versión, segunda versión y producto completo", en: "stages won: first version, second version and the complete product" } },
-      { value: { es: "5", en: "5" }, label: { es: "sistemas del avión en una sola herramienta para la tripulación", en: "aircraft systems in a single tool for the crew" } },
+      { value: { es: "2.800", en: "2,800" }, label: { es: "aviones Gulfstream en servicio en el mundo en 2019, aproximadamente", en: "Gulfstream aircraft in service around the world in 2019, approximately" }, company: true },
+      { value: { es: "20 mil+", en: "20K+" }, label: { es: "personas trabajan hoy en la compañía", en: "people work at the company today" }, company: true },
     ],
+    // Figures from: https://investorrelations.gd.com/news/press-release-details/2019/Gulfstream-Opens-Gulfstream-East-Campus-At-Company-Headquarters/default.aspx , https://gulfstream.com/en/our-story/
     learned: [
-      { es: "A liderar un equipo grande y a cuidar la calidad que pide un avión de lujo, con pruebas y puestas en marcha en la propia fábrica. En lo técnico: Clean Architecture, Dagger, RxJava y una modularización que permitía crear todos los productos desde una base común.", en: "To lead a large team and to look after the quality a luxury aircraft demands, with testing and deployment at the factory itself. On the technical side: Clean Architecture, Dagger, RxJava and a modularization that made it possible to create all the products from a common base." },
+      { es: "En una gran industria los tiempos y la exigencia son otros: se prueba en la fábrica, con el avión delante, y nada sale sin estar validado. Ahí aprendí a liderar un equipo grande y a ganar un proyecto etapa por etapa.", en: "In a large industry the timing and the demands are different: you test at the factory, with the aircraft in front of you, and nothing leaves without being validated. There I learned to lead a large team and to win a project stage by stage." },
+      { es: "En el lujo se vende la experiencia completa, y el software es parte de ella. En lo técnico: Clean Architecture, Dagger, RxJava y una base común desde la que creamos todos los productos.", en: "In luxury you sell the complete experience, and software is part of it. On the technical side: Clean Architecture, Dagger, RxJava and a common base from which we created all the products." },
     ],
     tags: {
       "Clean Architecture": 4, RxJava: 4, "Android SDK": 4,
@@ -278,7 +285,7 @@ export const WORK: Work[] = [
   {
     id: "acronis", name: "Acronis", year: 2012, logo: { size: [158, 32], word: .74 }, brand: { color: "#00204d", on: "#fff" },
     when: { es: "2012 a 2013", en: "2012 to 2013" },
-    role: { es: "Ingeniero Android senior, con GlobalLogic", en: "Senior Android engineer, with GlobalLogic" },
+    role: { es: "Ingeniero mobile senior, con GlobalLogic", en: "Senior mobile engineer, with GlobalLogic" },
     team: { es: "Estados Unidos y Argentina", en: "United States and Argentina" },
     sector: { es: "Seguridad y archivos", en: "Security and files" },
     what: { es: "Los archivos de la empresa en el teléfono, con la seguridad como prioridad.", en: "Company files on the phone, with security first." },
@@ -293,13 +300,14 @@ export const WORK: Work[] = [
       { es: "Años antes de que compartir código entre Android y iOS fuera habitual, las dos versiones ya usaban la misma lógica.", en: "Years before sharing code between Android and iOS was common, both versions already used the same logic." },
     ],
     results: [
-      { value: { es: "1", en: "1" }, label: { es: "núcleo en C++ compartido entre Android y iOS", en: "C++ core shared between Android and iOS" } },
-      { value: { es: "25 mil", en: "25K" }, label: { es: "socios de distribución en todo el mundo", en: "channel partners around the world" }, company: true },
       { value: { es: "175 mil", en: "175K" }, label: { es: "clientes tenía Acronis en 2012", en: "customers at Acronis in 2012" }, company: true },
+      { value: { es: "750 mil+", en: "750K+" }, label: { es: "empresas protegen hoy sus datos con Acronis", en: "businesses protect their data with Acronis today" }, company: true },
+      { value: { es: "150", en: "150" }, label: { es: "países en los que está presente", en: "countries where it is present" }, company: true },
     ],
-    // Figures from: https://www.eweek.com/storage/acronis-acquires-file-sharing-company-grouplogic
+    // Figures from: https://www.eweek.com/storage/acronis-acquires-file-sharing-company-grouplogic , https://www.acronis.com/en/pr/ (company description: 750,000 businesses in 150 countries)
     learned: [
-      { es: "Criptografía, sistemas de archivos y cómo compartir código entre plataformas. También, cómo cambia un producto cuando una empresa grande compra a una pequeña.", en: "Cryptography, file systems and how to share code between platforms. Also, how a product changes when a large company acquires a small one." },
+      { es: "Viví una adquisición desde adentro: cómo cambian el producto, las prioridades y la ambición cuando una compañía global compra a una pequeña.", en: "I lived an acquisition from the inside: how the product, the priorities and the ambition change when a global company buys a small one." },
+      { es: "Al vender a empresas, quien decide la compra no siempre es quien usa el producto, y la seguridad tiene que convencer a los dos. En lo técnico: criptografía, sistemas de archivos y cómo compartir código entre plataformas.", en: "When you sell to companies, the one who decides the purchase is not always the one who uses the product, and security has to convince both. On the technical side: cryptography, file systems and how to share code between platforms." },
     ],
     tags: {
       "C++": 4, JNI: 4, "Android SDK": 4,
@@ -312,7 +320,7 @@ export const WORK: Work[] = [
   {
     id: "swiftkey", name: "SwiftKey", year: 2010, logo: { size: [108, 108] }, brand: { color: "#385bd6", on: "#fff" },
     when: { es: "2010", en: "2010" },
-    role: { es: "Líder técnico Android, con TeraCode", en: "Android technical leader, with TeraCode" },
+    role: { es: "Líder técnico mobile, con TeraCode", en: "Mobile technical leader, with TeraCode" },
     team: { es: "Argentina, con cliente en Inglaterra", en: "Argentina, with a client in England" },
     sector: { es: "Inteligencia artificial", en: "Artificial intelligence" },
     what: { es: "La primera versión del teclado predictivo que años después compró Microsoft.", en: "The first version of the predictive keyboard that Microsoft later acquired." },
@@ -333,7 +341,8 @@ export const WORK: Work[] = [
     ],
     // Figures from: https://phandroid.com/2010/07/21/swiftkey-beta-breaks-100000-downloads-in-first-week/ , https://www.gov.uk/government/news/keyboard-app-developer-swiftkey-bought-by-microsoft , https://techcrunch.com/2016/02/03/microsoft-confirms-swiftkey-acquisition-for-250m-in-cash
     learned: [
-      { es: "Cómo integrar un modelo de lenguaje en un producto móvil, más de una década antes de que fuera algo de todos los días. Y que un equipo muy pequeño puede iniciar algo muy grande.", en: "How to integrate a language model into a mobile product, more than a decade before it became an everyday thing. And that a very small team can start something very big." },
+      { es: "Que una startup con una buena idea y un equipo muy pequeño puede llegar a cientos de millones de personas. Y que salir temprano, con algo simple que funciona, vale más que esperar la versión perfecta.", en: "That a startup with a good idea and a very small team can reach hundreds of millions of people. And that going out early, with something simple that works, is worth more than waiting for the perfect version." },
+      { es: "Un teclado se usa todo el día: si tarda o se equivoca, se desinstala. También aprendí a integrar un modelo de lenguaje en un teléfono, más de una década antes de que fuera algo de todos los días.", en: "A keyboard is used all day long: if it is slow or wrong, it gets uninstalled. I also learned to integrate a language model into a phone, more than a decade before it became an everyday thing." },
     ],
     tags: {
       "Language models": 4, JNI: 4, "Android SDK": 4,

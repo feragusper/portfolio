@@ -43,7 +43,7 @@ export const EXPERIENCE: Job[] = [
     location: REMOTE,
     bullets: [
       { es: "Desarrollé con el equipo el nuevo producto de DOOR desde cero, hasta su primera versión en producción con edificios que ya la usaban, mientras manteníamos el de Latch.", en: "Built the new DOOR product from scratch with the team, up to its first production release with buildings already using it, while maintaining the Latch one." },
-      { es: "Construimos sus bibliotecas de base: persistencia, redes, arquitectura, presentación, autenticación y logging.", en: "Built its foundation libraries: persistence, networking, architecture, presentation, authentication and logging." },
+      { es: "Construimos sus bibliotecas de base: redes, persistencia, autenticación y webviews, entre otras.", en: "Built its foundation libraries: networking, persistence, authentication and webviews, among others." },
       { es: "Pipeline de publicación completo y su monitoreo, con GitHub Actions, CircleCI, Bitrise, Bugsnag y Datadog.", en: "Complete release pipeline and its monitoring, with GitHub Actions, CircleCI, Bitrise, Bugsnag and Datadog." },
       { es: "Producto de IoT para edificios: accesos, intercomunicadores y gestión.", en: "IoT product for buildings: access control, intercoms and management." },
     ],
@@ -52,7 +52,7 @@ export const EXPERIENCE: Job[] = [
   {
     id: "thefork",
     company: "TheFork (TripAdvisor)",
-    role: { es: "Ingeniero Android senior (contrato)", en: "Senior Android engineer (contract)" },
+    role: { es: "Ingeniero mobile senior (contrato)", en: "Senior mobile engineer (contract)" },
     from: "09/2021", to: "02/2024",
     location: REMOTE,
     bullets: [
@@ -60,12 +60,12 @@ export const EXPERIENCE: Job[] = [
       { es: "Revamp completo de la pantalla de inicio, con refactors importantes y adopción de Jetpack Compose desde su versión beta.", en: "Complete revamp of the home screen, with major refactors and adoption of Jetpack Compose since its beta." },
       { es: "Pruebas A/B con Firebase, GraphQL, testing y automatizaciones con GitHub Actions y Jenkins.", en: "A/B testing with Firebase, GraphQL, automated tests and automation with GitHub Actions and Jenkins." },
     ],
-    tags: ["Kotlin", "Jetpack Compose", "GraphQL", "RxJava", "Firebase"],
+    tags: ["Android", "Kotlin", "Jetpack Compose", "GraphQL", "RxJava", "Firebase"],
   },
   {
     id: "intive",
     company: "intive",
-    role: { es: "Ingeniero Android senior (contrato)", en: "Senior Android engineer (contract)" },
+    role: { es: "Ingeniero mobile senior (contrato)", en: "Senior mobile engineer (contract)" },
     from: "11/2019", to: "09/2021",
     location: { es: "Argentina (híbrido)", en: "Argentina (hybrid)" },
     bullets: [
@@ -73,12 +73,12 @@ export const EXPERIENCE: Job[] = [
       { es: "Registro y autenticación con biometría, transferencias, pago de servicios, tarjetas y pagos con NFC.", en: "Registration and biometric authentication, transfers, bill payments, card management and NFC payments." },
       { es: "Pipelines de publicación e integración de Firebase.", en: "Release pipelines and Firebase integration." },
     ],
-    tags: ["Kotlin", "MVVM", "Dagger", "Biometrics", "NFC", "RxJava", "Firebase"],
+    tags: ["Android", "Kotlin", "MVVM", "Dagger", "Biometrics", "NFC", "RxJava", "Firebase"],
   },
   {
     id: "coorva",
     company: "Coorva",
-    role: { es: "Ingeniero Android senior (contrato)", en: "Senior Android engineer (contract)" },
+    role: { es: "Ingeniero mobile senior (contrato)", en: "Senior mobile engineer (contract)" },
     from: "09/2018", to: "09/2021",
     location: { es: "Remoto (Europa y América)", en: "Remote (Europe and the Americas)" },
     bullets: [
@@ -103,7 +103,7 @@ export const EXPERIENCE: Job[] = [
   {
     id: "mercadolibre",
     company: "Mercado Libre",
-    role: { es: "Líder de proyecto móvil", en: "Mobile project leader" },
+    role: { es: "Líder de proyecto mobile", en: "Mobile project leader" },
     from: "10/2017", to: "09/2018",
     location: BUENOS_AIRES,
     bullets: [
@@ -129,7 +129,7 @@ export const EXPERIENCE: Job[] = [
   {
     id: "teracode",
     company: "TeraCode",
-    role: { es: "Ingeniero PHP y luego líder técnico Android", en: "PHP engineer, then Android technical leader" },
+    role: { es: "Ingeniero PHP y luego líder técnico mobile", en: "PHP engineer, then mobile technical leader" },
     from: "04/2007", to: "04/2012",
     location: BUENOS_AIRES,
     bullets: [

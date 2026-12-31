@@ -42,5 +42,7 @@ export const UI = {
   hobbies: { es: "Más allá del trabajo", en: "Beyond work" },
   stack: { es: "Stack y herramientas", en: "Stack and tools" },
   talk: { es: "Conversemos", en: "Let's talk" },
+  copy: { es: "Haz clic para copiar", en: "Click to copy" },
+  copied: { es: "Correo copiado", en: "Email copied" },
   speaks: { es: "Español nativo e inglés profesional.", en: "Native Spanish and professional English." },
 } satisfies Record<string, Text>;

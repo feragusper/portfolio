@@ -11,6 +11,7 @@ import type { Lang } from "@/content/types";
 import { UI } from "@/content/ui";
 import { STRENGTHS, WORK } from "@/content/work";
 import Bar from "./Bar";
+import Email from "./Email";
 import Hobbies from "./Hobbies";
 import Logo from "./Logo";
 import Screen, { HERO, SHAPES } from "./Screen";
@@ -41,7 +42,7 @@ export default function Home({ lang }: { lang: Lang }) {
           <h1>{ME.name}{" "}<span>{UI.headline[lang]}</span></h1>
           <p>{UI.intro[lang]}</p>
           <p className="site__go">
-            <a className="site__button" href={`mailto:${ME.email}`} data-umami-event="social-click" data-umami-event-network="email">{UI.write[lang]}</a>
+            <a className="site__button" href="#contact">{UI.write[lang]}</a>
             <a className="site__link" href={docUrl("cv", lang)} data-umami-event="cv-download" data-umami-event-format={`cv-${lang}`} target="_blank" rel="noopener">{UI.cv[lang]}</a>
           </p>
           <div className="site__lineup" aria-hidden>
@@ -113,7 +114,7 @@ export default function Home({ lang }: { lang: Lang }) {
 
         <section id="contact" data-section="contact" className="site__contact">
           <h2>{UI.talk[lang]}</h2>
-          <a className="site__mail" href={`mailto:${ME.email}`} data-umami-event="social-click" data-umami-event-network="email">{ME.email}</a>
+          <Email lang={lang} />
           <p>
             <a className="site__link" href={`https://${ME.linkedin}`} data-umami-event="social-click" data-umami-event-network="linkedin" target="_blank" rel="noopener">LinkedIn</a>
             <a className="site__link" href={`https://${ME.github}`} data-umami-event="social-click" data-umami-event-network="github" target="_blank" rel="noopener">GitHub</a>

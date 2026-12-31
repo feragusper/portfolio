@@ -202,6 +202,8 @@ body { -webkit-font-smoothing: antialiased; }
 
 .site__contact { text-align: center; padding-block: clamp(96px, 14vw, 190px) clamp(72px, 9vw, 120px); }
 .site__mail { display: inline-block; margin-top: 22px; font-size: clamp(22px, 3.4vw, 44px); font-weight: 500; letter-spacing: -.03em; text-decoration: underline .14em var(--hot); text-underline-offset: .2em; text-decoration-skip-ink: none; transition: text-decoration-color .25s; }
+.site__mail { cursor: pointer; user-select: text; }
+.site__copy { display: block; margin-top: 18px; color: var(--soft); font-size: 15px; } .site__copy[data-done] { color: var(--ink); font-weight: 500; }
 .site__mail:hover { text-decoration-color: var(--ink); }
 .site__contact p { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 28px; margin-top: 32px; color: var(--soft); } .site__contact p a { color: var(--ink); }
 

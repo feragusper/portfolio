@@ -44,16 +44,16 @@ export const WORK: Work[] = [
     role: { es: "Ingeniero de software senior", en: "Senior software engineer" },
     team: { es: "España y Alemania", en: "Spain and Germany" },
     sector: { es: "Retail", en: "Retail" },
-    what: { es: "Herramientas de IA y bibliotecas para quienes desarrollan el software de un gigante alemán del retail.", en: "AI tools and libraries for the developers behind a German retail giant." },
-    mine: { es: "Un catálogo de MCP, skills y blueprints, un sistema de diseño y las bases que comparten todos los productos.", en: "A catalog of MCPs, skills and blueprints, a design system and the foundations every product shares." },
+    what: { es: "Bibliotecas, estándares y herramientas de IA para quienes desarrollan el software de un gigante alemán del retail.", en: "Libraries, standards and AI tools for the developers behind a German retail giant." },
+    mine: { es: "Trabajamos para que los equipos móviles desarrollen con más calidad y eficiencia, sobre una base común.", en: "We help the mobile teams develop with more quality and efficiency, on a common base." },
     challenge: [
-      { es: "En REWE, el software mueve tiendas y almacenes en toda Alemania. Muchos equipos construyen productos móviles al mismo tiempo, y cada uno necesita resolver lo mismo: identificar usuarios, conectarse a los servicios, escanear productos, verse como REWE.", en: "At REWE, software runs stores and warehouses all over Germany. Many teams build mobile products at the same time, and each one has to solve the same things: identify users, connect to services, scan products, look like REWE." },
-      { es: "Nuestro equipo de plataforma existe para que lo resuelvan una sola vez. Y ahora, además, para que puedan desarrollar con IA sin que cada uno empiece de cero.", en: "Our platform team exists so that they solve them only once. And now, also, so that they can develop with AI without each one starting from scratch." },
+      { es: "En REWE, el software mueve tiendas y almacenes en toda Alemania. Muchos equipos construyen productos móviles al mismo tiempo y se encuentran con problemáticas comunes, como identificar usuarios, conectarse a los servicios o escanear productos.", en: "At REWE, software runs stores and warehouses all over Germany. Many teams build mobile products at the same time and run into common problems, such as identifying users, connecting to services or scanning products." },
+      { es: "Nuestro equipo de plataforma existe para que esos equipos desarrollen de forma más segura y eficiente, con una calidad estandarizada y que se pueda medir.", en: "Our platform team exists so that those teams can develop more safely and efficiently, with quality that is standardized and can be measured." },
     ],
     story: [
-      { es: "Lo más importante de mi trabajo hoy es la IA. Construimos un catálogo de herramientas para el desarrollo móvil: servidores MCP, skills y blueprints que les dan a los asistentes el contexto y los estándares de la compañía.", en: "The most important part of my work today is AI. We build a catalog of tools for mobile development: MCP servers, skills and blueprints that give assistants the company's context and standards." },
-      { es: "Debajo de eso están las bibliotecas que usan los equipos: autenticación, redes, imágenes, Chromium, escaneo, el sistema de diseño y muchas otras hechas a medida para los almacenes.", en: "Underneath are the libraries the teams rely on: authentication, networking, images, Chromium, scanning, the design system and many others custom-made for the warehouses." },
-      { es: "También creamos proyectos fullstack que miden distintas métricas dentro de REWE, para ver con datos el estado de los proyectos.", en: "We also create fullstack projects that measure different metrics inside REWE, to see the state of the projects with data." },
+      { es: "Mi responsabilidad principal es la calidad y la eficiencia de los equipos de desarrollo. Para eso creamos bibliotecas que resuelven patrones comunes, como la autenticación, las redes, el escaneo o el sistema de diseño, además de otras hechas a medida para los almacenes.", en: "My main responsibility is the quality and efficiency of the development teams. For that we create libraries that solve common patterns, such as authentication, networking, scanning or the design system, plus others custom-made for the warehouses." },
+      { es: "También desarrollamos proyectos fullstack que miden distintas métricas dentro de REWE, para conocer con datos el estado de cada proyecto y saber dónde mejorar.", en: "We also build fullstack projects that measure different metrics inside REWE, to know the state of each project with data and see where to improve." },
+      { es: "Y sumamos la IA a ese trabajo, el cambio más grande que vivo hoy en mi carrera. Construimos un catálogo de herramientas para el desarrollo móvil, con servidores MCP, skills y blueprints que les dan a los asistentes el contexto y los estándares de la compañía.", en: "And we bring AI into that work, the biggest change I am living in my career today. We build a catalog of tools for mobile development, with MCP servers, skills and blueprints that give assistants the company's context and standards." },
     ],
     results: [
       { value: { es: "100+", en: "€100B+" }, label: { es: "mil millones de euros facturó REWE Group en 2025", en: "in REWE Group revenue in 2025" }, company: true },
@@ -62,8 +62,8 @@ export const WORK: Work[] = [
     ],
     // Figures from: https://www.rewe-group.com/en/annual-report-rewe-group-2025/ , https://www.rewe-group.com/en/rewe-group-at-a-glance/ (around 6,000 stores in Germany)
     learned: [
-      { es: "En un grupo de cientos de miles de personas, el impacto se multiplica cuando ayudas a que otros equipos trabajen mejor. Del retail me llevo que cada segundo cuenta: lo que hacemos termina en manos de alguien que atiende una tienda o prepara un pedido.", en: "In a group of hundreds of thousands of people, impact multiplies when you help other teams work better. From retail I take that every second counts: what we make ends up in the hands of somebody running a store or preparing an order." },
-      { es: "También, a llevar la IA al trabajo diario de muchos equipos, con criterio y estándares comunes.", en: "Also, how to bring AI into the daily work of many teams, with judgment and common standards." },
+      { es: "En un grupo de cientos de miles de personas, el mayor impacto no siempre está en construir un producto, sino en lograr que muchos equipos trabajen mejor. Una buena decisión de plataforma se multiplica en cada uno de ellos.", en: "In a group of hundreds of thousands of people, the greatest impact is not always in building a product, but in helping many teams work better. A good platform decision multiplies in each one of them." },
+      { es: "Con la IA sigo en pleno aprendizaje: probamos, ajustamos y vamos descubriendo cómo aprovecharla mejor en el trabajo diario de los equipos.", en: "With AI I am still very much learning: we keep testing, adjusting and discovering how to make better use of it in the daily work of the teams." },
     ],
     tags: {
       Kotlin: 4, "Jetpack Compose": 4, "AI agents": 4, MCP: 4,
@@ -96,8 +96,8 @@ export const WORK: Work[] = [
     ],
     // Figures from: https://www.prnewswire.com/news-releases/1-in-10-new-apartments-in-the-us-are-being-built-with-latch-300808438.html (2019) , https://www.securityinfowatch.com/access-identity/company/21246869/latch , https://play.google.com/store/apps/details?id=com.latch.android.latchapp (December 2026) , https://techcrunch.com/2021/01/25/smart-lock-maker-latch-teams-with-real-estate-firm-to-go-public-via-spac (valued at $1.56 billion)
     learned: [
-      { es: "Conocí desde adentro una startup que llegó a valer más de mil millones de dólares, salió a bolsa y después tuvo que reinventarse. Aprendí a construir rápido sin descuidar lo que ya funciona.", en: "I saw from the inside a startup that came to be worth over a billion dollars, went public and then had to reinvent itself. I learned to build fast without neglecting what already works." },
-      { es: "El negocio combina inmuebles, hardware y software: quien compra es el edificio, pero quien lo usa cada día es el residente, y la confiabilidad es lo primero. En lo técnico, profundicé en MVI, Flow y corrutinas.", en: "The business combines real estate, hardware and software: the building is the one that buys, but the resident is the one who uses it every day, and reliability comes first. On the technical side, I went deep into MVI, Flow and coroutines." },
+      { es: "Viví desde adentro la reinvención de una compañía que había llegado a valer más de mil millones de dólares y a cotizar en bolsa. Cambiar el rumbo exige decidir rápido qué conservar y qué volver a pensar.", en: "I lived from the inside the reinvention of a company that had been worth over a billion dollars and gone public. Changing course means deciding fast what to keep and what to rethink." },
+      { es: "Y hacerlo mientras miles de personas siguen usando el producto cada día enseña a equilibrar la ambición con la responsabilidad.", en: "And doing it while thousands of people keep using the product every day teaches you to balance ambition with responsibility." },
     ],
     tags: {
       Kotlin: 4, MVI: 4, Flow: 4, Coroutines: 4,
@@ -113,16 +113,16 @@ export const WORK: Work[] = [
     role: { es: "Ingeniero mobile senior", en: "Senior mobile engineer" },
     team: { es: "Francia, Italia y Argentina", en: "France, Italy and Argentina" },
     sector: { es: "Restaurantes y reservas", en: "Restaurants and bookings" },
-    what: { es: "Más usuarios y más reservas para una de las mayores plataformas de restaurantes de Europa.", en: "More users and more bookings for one of Europe's largest restaurant platforms." },
+    what: { es: "Acompañamos la evolución de una de las mayores plataformas de reservas de restaurantes de Europa.", en: "Part of the evolution of one of Europe's largest restaurant booking platforms." },
     mine: { es: "Mejoramos cada paso que acerca a una persona a su próxima mesa, hasta renovar por completo la pantalla de inicio.", en: "We improved every step that brings a person closer to their next table, up to a full revamp of the home screen." },
     challenge: [
       { es: "TheFork ya funcionaba, y a gran escala. El reto no era lanzar algo nuevo, sino mejorar un producto que millones de personas usan, sin interrumpirlo.", en: "TheFork already worked, and at a large scale. The challenge was not to launch something new, but to improve a product that millions of people use, without interrupting it." },
-      { es: "En el equipo de growth trabajábamos para que la plataforma sumara usuarios: atraer gente nueva, facilitar el registro y la primera reserva, y dar motivos para volver, como los puntos y las reseñas.", en: "On the growth team we worked to grow the number of users: attracting new people, making it easy to sign up and book for the first time, and giving reasons to come back, such as points and reviews." },
+      { es: "En el equipo de growth trabajábamos para que la plataforma sumara usuarios: atraer gente nueva, facilitar sus primeros pasos y darle buenos motivos para volver.", en: "On the growth team we worked to grow the number of users: attracting new people, making their first steps easy and giving them good reasons to come back." },
     ],
     story: [
       { es: "Mejoramos el flujo de reseñas, el programa de puntos, la autenticación y la bienvenida a los usuarios nuevos, con pruebas A/B para decidir con datos.", en: "We improved the review flow, the loyalty points, authentication and the welcome for new users, with A/B tests to decide with data." },
       { es: "En la última etapa llegó lo más ambicioso: un revamp completo de la pantalla de inicio, la puerta de entrada al producto.", en: "The last stage brought the most ambitious part: a complete revamp of the home screen, the front door of the product." },
-      { es: "Para lograrlo renovamos buena parte del código y adoptamos Jetpack Compose cuando todavía estaba en beta. También automatizamos tareas repetitivas, para que el equipo dedicara más tiempo al producto.", en: "To make it happen we renewed a good part of the code and adopted Jetpack Compose while it was still in beta. We also automated repetitive tasks, so that the team could spend more time on the product." },
+      { es: "Para lograrlo renovamos buena parte del código y adoptamos Jetpack Compose cuando todavía estaba en beta.", en: "To make it happen we renewed a good part of the code and adopted Jetpack Compose while it was still in beta." },
     ],
     results: [
       { value: { es: "+48 %", en: "+48%" }, label: { es: "crecieron los ingresos de TheFork en 2022", en: "growth in TheFork revenue in 2022" }, company: true },
@@ -131,8 +131,8 @@ export const WORK: Work[] = [
     ],
     // Figures from: https://uk.trustpilot.com/review/thefork.com , https://www.sec.gov/Archives/edgar/data/1526520/000095017023002776/trip-ex99_2.htm (2022 revenue)
     learned: [
-      { es: "TheFork tiene el tamaño justo para moverse rápido y el respaldo de un grupo que cotiza en bolsa, Tripadvisor. Ahí aprendí a crecer con método: una hipótesis, una prueba A/B y una decisión basada en datos.", en: "TheFork is the right size to move fast and has the backing of a listed group, Tripadvisor. There I learned to grow with a method: a hypothesis, an A/B test and a decision based on data." },
-      { es: "Su negocio tiene dos clientes, el que reserva y el restaurante, y solo funciona si ganan los dos. En lo técnico, aprendí mucho de testing y RxJava, y di mis primeros pasos con Compose.", en: "Its business has two customers, the diner and the restaurant, and it only works if both win. On the technical side, I learned a lot about testing and RxJava, and took my first steps with Compose." },
+      { es: "Venía de trabajar con experimentos y datos en Mercado Libre, y en TheFork seguí perfeccionando esa forma de crecer: avanzar con mejoras constantes, medir su efecto e invertir donde de verdad se nota.", en: "I had already worked with experiments and data at Mercado Libre, and at TheFork I kept refining that way of growing: moving forward with constant improvements, measuring their effect and investing where it really shows." },
+      { es: "También me llevo la experiencia de trabajar con un equipo repartido entre varios países, en un producto que usan millones de personas.", en: "I also take with me the experience of working with a team spread across several countries, on a product used by millions of people." },
     ],
     tags: {
       Kotlin: 4, RxJava: 4, "A/B testing": 4,
@@ -145,7 +145,7 @@ export const WORK: Work[] = [
   {
     id: "comafi", name: "Comafi", year: 2020, logo: { size: [30, 33] }, brand: { color: "#01866c", on: "#fff" },
     when: { es: "2019 a 2021", en: "2019 to 2021" },
-    role: { es: "Ingeniero mobile senior, con intive", en: "Senior mobile engineer, with intive" },
+    role: { es: "Ingeniero mobile senior", en: "Senior mobile engineer" },
     team: { es: "Argentina", en: "Argentina" },
     sector: { es: "Fintech", en: "Fintech" },
     what: { es: "Nubi, la billetera digital del Grupo Comafi, desde antes de su primera versión.", en: "Nubi, the digital wallet of Grupo Comafi, since before its first release." },
@@ -156,8 +156,8 @@ export const WORK: Work[] = [
     ],
     story: [
       { es: "Construimos el recorrido completo de la billetera: registro y autenticación, transferencias, pago de servicios, gestión de tarjetas y pagos con NFC.", en: "We built the complete journey of the wallet: registration and authentication, transfers, bill payments, card management and NFC payments." },
-      { es: "Participé en las decisiones técnicas y desarrollé el acceso con biometría, para que cada operación fuera simple y segura a la vez.", en: "I took part in the technical decisions and built biometric access, so that every operation was simple and safe at the same time." },
-      { es: "También armamos lo que no se ve: los pipelines de publicación y la integración con Firebase, para llegar a producción con confianza.", en: "We also set up what nobody sees: the release pipelines and the Firebase integration, to go live with confidence." },
+      { es: "Participé en las decisiones que dieron forma al producto, buscando siempre el equilibrio entre una experiencia simple y la seguridad que exige un servicio financiero.", en: "I took part in the decisions that shaped the product, always looking for the balance between a simple experience and the security a financial service demands." },
+      { es: "Acompañamos a Nubi desde esa etapa inicial hasta su llegada al público, con una base preparada para seguir creciendo.", en: "We were with Nubi from that early stage until it reached the public, with a base ready to keep growing." },
     ],
     results: [
       { value: { es: "500 mil+", en: "500K+" }, label: { es: "descargas en Google Play desde aquella primera versión", en: "downloads on Google Play since that first release" }, company: true },
@@ -166,8 +166,8 @@ export const WORK: Work[] = [
     ],
     // Figures from: https://play.google.com/store/apps/details?id=com.tunubi.wallet (December 2026) , https://infonegocios.info/y-ademas/nubi-digital-una-tarjeta-prepaga-para-la-inclusion-financiera-como-una-uala-pero-con-visa , https://www.latamfintech.co/articles/tiembla-el-mercado-de-tarjetas-visa-lanza-en-el-pais-su-primer-plastico-no-bancario-de-la-mano-de-nubi (April 2020)
     learned: [
-      { es: "Una fintech pequeña dentro de un banco vive entre dos mundos: la velocidad de una startup y las reglas del sistema financiero. Aprendí a avanzar rápido respetando esas reglas.", en: "A small fintech inside a bank lives between two worlds: the speed of a startup and the rules of the financial system. I learned to move fast while respecting those rules." },
-      { es: "En este negocio lo que se vende es confianza: cada paso tiene que ser claro, porque se trata del dinero de alguien. En lo técnico, afiancé MVVM, Dagger y las pruebas unitarias.", en: "In this business what you sell is trust: every step has to be clear, because it is somebody's money. On the technical side, I consolidated MVVM, Dagger and unit testing." },
+      { es: "Una fintech pequeña dentro de un banco combina dos mundos: la velocidad de una startup y las reglas del sistema financiero. Ahí aprendí que las restricciones, bien entendidas desde el principio, ayudan a decidir mejor.", en: "A small fintech inside a bank combines two worlds: the speed of a startup and the rules of the financial system. There I learned that constraints, well understood from the start, help you decide better." },
+      { es: "Y que, cuando hay dinero de por medio, la confianza de las personas es el verdadero producto.", en: "And that, when money is involved, people's trust is the real product." },
     ],
     tags: {
       Kotlin: 4, MVVM: 4, Biometrics: 4,
@@ -180,7 +180,7 @@ export const WORK: Work[] = [
   {
     id: "cbs", name: "CBS", year: 2019, logo: { size: [24, 24] }, brand: { color: "#0281fe", on: "#17171a" },
     when: { es: "2018 a 2021", en: "2018 to 2021" },
-    role: { es: "Ingeniero mobile senior, con Coorva", en: "Senior mobile engineer, with Coorva" },
+    role: { es: "Ingeniero mobile senior", en: "Senior mobile engineer" },
     team: { es: "Estados Unidos", en: "United States" },
     sector: { es: "Medios y streaming", en: "Media and streaming" },
     what: { es: "El streaming de Smithsonian Channel, del teléfono al televisor.", en: "Smithsonian Channel streaming, from the phone to the television." },
@@ -201,8 +201,8 @@ export const WORK: Work[] = [
     ],
     // Figures from: https://en.wikipedia.org/wiki/Smithsonian_Channel , https://www.tvtechnology.com/news/viacomcbs-touts-192m-us-streaming-subscribers-ahead-of-paramount-debut
     learned: [
-      { es: "Trabajar desde una empresa pequeña para un gigante de los medios me enseñó a ganarme la confianza de una organización enorme con cada entrega.", en: "Working from a small company for a media giant taught me to earn the trust of an enormous organization with every delivery." },
-      { es: "En el streaming el contenido es la estrella, y la tecnología acierta cuando nadie la nota: que cargue rápido, no se corte y se vea bien en cualquier pantalla. También conocí ExoPlayer en profundidad y empecé a trabajar en serio con Kotlin.", en: "In streaming the content is the star, and technology gets it right when nobody notices it: it loads fast, does not stop and looks good on any screen. I also got to know ExoPlayer in depth and started working seriously with Kotlin." },
+      { es: "Trabajar desde una empresa pequeña para un gigante de los medios me enseñó que la confianza se gana con cada entrega, y que una solución bien hecha puede llegar mucho más lejos que el proyecto para el que nació.", en: "Working from a small company for a media giant taught me that trust is earned with every delivery, and that a well-made solution can go much further than the project it was born for." },
+      { es: "También viví de cerca el paso de la televisión tradicional al streaming, un cambio que transformó a toda una industria.", en: "I also saw up close the shift from traditional television to streaming, a change that transformed a whole industry." },
     ],
     tags: {
       Kotlin: 4, ExoPlayer: 4, "Android TV": 4,
@@ -218,7 +218,7 @@ export const WORK: Work[] = [
     role: { es: "Líder de proyecto mobile", en: "Mobile project leader" },
     team: { es: "Argentina", en: "Argentina" },
     sector: { es: "E-commerce", en: "E-commerce" },
-    what: { es: "El inicio, el producto y el carrito de la mayor tienda en línea de Latinoamérica.", en: "The home, product page and cart of Latin America's largest online store." },
+    what: { es: "La experiencia de compra de millones de personas en la mayor tienda en línea de Latinoamérica.", en: "The shopping experience of millions of people at Latin America's largest online store." },
     mine: { es: "Lideré al equipo a cargo del recorrido de compra y coordiné a los demás equipos que pasaban por él.", en: "I led the team in charge of the purchase journey and coordinated the other teams that went through it." },
     challenge: [
       { es: "En Mercado Libre, casi todo pasa por tres pantallas: el inicio, la página de producto y el carrito. Mi equipo estaba a cargo de las tres.", en: "At Mercado Libre, almost everything goes through three screens: the home, the product page and the cart. My team was in charge of all three." },
@@ -236,8 +236,8 @@ export const WORK: Work[] = [
     ],
     // Figures from: https://www.sec.gov/Archives/edgar/data/1099590/000156276219000047/meli-20181231x10k.htm , https://investor.mercadolibre.com/news-and-events/mercadolibre-inc-reports-fourth-quarter-and-full-year-2017-financial-results
     learned: [
-      { es: "En una de las mayores compañías tecnológicas de Latinoamérica aprendí a moverme entre muchos equipos: acordar prioridades, publicar con cautela y responder rápido.", en: "At one of Latin America's largest technology companies I learned to move among many teams: agreeing on priorities, releasing with care and responding fast." },
-      { es: "Del e-commerce me llevo que los detalles venden: un paso menos o una duda resuelta a tiempo cambian el resultado. Es un mundo al que volví años después, en REWE.", en: "From e-commerce I take that details sell: one step less or a question answered in time changes the result. It is a world I returned to years later, at REWE." },
+      { es: "En una de las mayores compañías tecnológicas de Latinoamérica, una mejora pequeña llega a millones de personas, y un error también. Aprendí a decidir con datos y experimentos, y a crecer sin poner en riesgo lo que ya funciona.", en: "At one of Latin America's largest technology companies, a small improvement reaches millions of people, and so does a mistake. I learned to decide with data and experiments, and to grow without putting at risk what already works." },
+      { es: "Y a liderar más allá de mi propio equipo: a esa escala, los resultados dependen de que muchas personas compartan las mismas prioridades.", en: "And to lead beyond my own team: at that scale, results depend on many people sharing the same priorities." },
     ],
     tags: {
       "Release trains": 4, Mentoring: 4, "Android SDK": 4,
@@ -250,7 +250,7 @@ export const WORK: Work[] = [
   {
     id: "gulfstream", name: "Gulfstream", year: 2014, logo: { size: [7132, 1051], word: .92 }, brand: { color: "#003767", on: "#fff" },
     when: { es: "2013 a 2016", en: "2013 to 2016" },
-    role: { es: "Líder técnico, con GlobalLogic", en: "Technical leader, with GlobalLogic" },
+    role: { es: "Líder técnico", en: "Technical leader" },
     team: { es: "Estados Unidos y Argentina", en: "United States and Argentina" },
     sector: { es: "Aviación de lujo", en: "Luxury aviation" },
     what: { es: "El sistema que controla la cabina de un jet privado, rehecho desde cero.", en: "The system that controls the cabin of a private jet, rebuilt from scratch." },
@@ -260,19 +260,19 @@ export const WORK: Work[] = [
       { es: "Los usuarios tampoco eran los habituales: pasajeros que esperan lo mejor y una tripulación que tiene que manejar todo el avión sin perder tiempo.", en: "The users were not the usual ones either: passengers who expect the best and a crew that has to manage the whole aircraft without losing time." },
     ],
     story: [
-      { es: "Propusimos cambiar las dos puntas: una API REST en lugar de Protocol Buffers, y tablets con Android en lugar de las anteriores, hechas en .NET.", en: "We proposed changing both ends: a REST API instead of Protocol Buffers, and Android tablets instead of the previous ones, built in .NET." },
+      { es: "Propusimos cambiar las dos puntas: una API REST para comunicarse con el avión y tablets con Android para manejar la cabina.", en: "We proposed changing both ends: a REST API to communicate with the aircraft and Android tablets to control the cabin." },
       { es: "La primera versión funcionó bien. Agrandamos el equipo para la segunda, que funcionó aún mejor, y así ganamos el discovery del producto completo.", en: "The first version worked well. We grew the team for the second, which worked even better, and that is how we won the discovery of the complete product." },
       { es: "El resultado fue una familia de productos. Galley, en las tablets de la tripulación, maneja todo: entretenimiento, ambiente, agua, electricidad y mantenimiento. Ledge, un dispositivo pequeño en cada asiento, controla el ambiente y el entretenimiento. Y las versiones para Android y iOS llevan lo mismo al teléfono del pasajero.", en: "The result was a family of products. Galley, on the crew's tablets, manages everything: entertainment, ambience, water, electricity and maintenance. Ledge, a small device at each seat, controls ambience and entertainment. And the Android and iOS versions bring the same to the passenger's phone." },
     ],
     results: [
-      { value: { es: "20+", en: "20+" }, label: { es: "personas en el equipo que lideré", en: "people on the team I led" } },
-      { value: { es: "2.800", en: "2,800" }, label: { es: "aviones Gulfstream en servicio en el mundo en 2019, aproximadamente", en: "Gulfstream aircraft in service around the world in 2019, approximately" }, company: true },
-      { value: { es: "20 mil+", en: "20K+" }, label: { es: "personas trabajan hoy en la compañía", en: "people work at the company today" }, company: true },
+      { value: { es: "US$ 65 M", en: "$65M" }, label: { es: "costaba, aproximadamente, un Gulfstream G650 en 2013", en: "for a Gulfstream G650 in 2013, approximately" }, company: true },
+      { value: { es: "3 años", en: "3 years" }, label: { es: "de lista de espera para estrenar uno", en: "on the waiting list to get a new one" }, company: true },
+      { value: { es: "9 de cada 10", en: "9 in 10" }, label: { es: "compañías del Fortune 500 volaban en un Gulfstream en 2006", en: "Fortune 500 companies flew on a Gulfstream in 2006" }, company: true },
     ],
-    // Figures from: https://investorrelations.gd.com/news/press-release-details/2019/Gulfstream-Opens-Gulfstream-East-Campus-At-Company-Headquarters/default.aspx , https://gulfstream.com/en/our-story/
+    // Figures from: https://en.wikipedia.org/wiki/Gulfstream_G650/G700/G800 (list price of $64.5 million and waiting list, 2013) , https://www.aviationpros.com/home/news/10437452/demand-for-private-jets-keeps-gulfstream-soaring (Fortune 500, December 2006)
     learned: [
-      { es: "En una gran industria los tiempos y la exigencia son otros: se prueba en la fábrica, con el avión delante, y nada sale sin estar validado. Ahí aprendí a liderar un equipo grande y a ganar un proyecto etapa por etapa.", en: "In a large industry the timing and the demands are different: you test at the factory, with the aircraft in front of you, and nothing leaves without being validated. There I learned to lead a large team and to win a project stage by stage." },
-      { es: "En el lujo se vende la experiencia completa, y el software es parte de ella. En lo técnico: Clean Architecture, Dagger, RxJava y una base común desde la que creamos todos los productos.", en: "In luxury you sell the complete experience, and software is part of it. On the technical side: Clean Architecture, Dagger, RxJava and a common base from which we created all the products." },
+      { es: "Un proyecto grande no se gana de una vez. Empezamos con una asesoría y terminamos a cargo del producto completo porque cada etapa demostró su valor antes de pedir la siguiente.", en: "A large project is not won all at once. We started with an advisory visit and ended up in charge of the complete product because each stage proved its value before asking for the next." },
+      { es: "Con un equipo de más de veinte personas y un cliente del mundo del lujo, aprendí que la calidad es una responsabilidad compartida, y que liderar es hacer que todos la sientan propia.", en: "With a team of more than twenty people and a client from the world of luxury, I learned that quality is a shared responsibility, and that leading means making everybody feel it as their own." },
     ],
     tags: {
       "Clean Architecture": 4, RxJava: 4, "Android SDK": 4,
@@ -285,7 +285,7 @@ export const WORK: Work[] = [
   {
     id: "acronis", name: "Acronis", year: 2012, logo: { size: [158, 32], word: .74 }, brand: { color: "#00204d", on: "#fff" },
     when: { es: "2012 a 2013", en: "2012 to 2013" },
-    role: { es: "Ingeniero mobile senior, con GlobalLogic", en: "Senior mobile engineer, with GlobalLogic" },
+    role: { es: "Ingeniero mobile senior", en: "Senior mobile engineer" },
     team: { es: "Estados Unidos y Argentina", en: "United States and Argentina" },
     sector: { es: "Seguridad y archivos", en: "Security and files" },
     what: { es: "Los archivos de la empresa en el teléfono, con la seguridad como prioridad.", en: "Company files on the phone, with security first." },
@@ -306,8 +306,8 @@ export const WORK: Work[] = [
     ],
     // Figures from: https://www.eweek.com/storage/acronis-acquires-file-sharing-company-grouplogic , https://www.acronis.com/en/pr/ (company description: 750,000 businesses in 150 countries)
     learned: [
-      { es: "Viví una adquisición desde adentro: cómo cambian el producto, las prioridades y la ambición cuando una compañía global compra a una pequeña.", en: "I lived an acquisition from the inside: how the product, the priorities and the ambition change when a global company buys a small one." },
-      { es: "Al vender a empresas, quien decide la compra no siempre es quien usa el producto, y la seguridad tiene que convencer a los dos. En lo técnico: criptografía, sistemas de archivos y cómo compartir código entre plataformas.", en: "When you sell to companies, the one who decides the purchase is not always the one who uses the product, and security has to convince both. On the technical side: cryptography, file systems and how to share code between platforms." },
+      { es: "Viví una adquisición desde adentro, y con ella el paso de un producto de nicho a una compañía global: cambian la marca, las prioridades y la ambición, y el equipo tiene que adaptarse sin perder lo que lo hacía valioso.", en: "I lived an acquisition from the inside, and with it the move from a niche product to a global company: the brand, the priorities and the ambition change, and the team has to adapt without losing what made it valuable." },
+      { es: "También aprendí que, para las empresas, la seguridad es parte del valor del producto y no un agregado.", en: "I also learned that, for companies, security is part of the value of the product and not an extra." },
     ],
     tags: {
       "C++": 4, JNI: 4, "Android SDK": 4,
@@ -320,7 +320,7 @@ export const WORK: Work[] = [
   {
     id: "swiftkey", name: "SwiftKey", year: 2010, logo: { size: [108, 108] }, brand: { color: "#385bd6", on: "#fff" },
     when: { es: "2010", en: "2010" },
-    role: { es: "Líder técnico mobile, con TeraCode", en: "Mobile technical leader, with TeraCode" },
+    role: { es: "Líder técnico mobile", en: "Mobile technical leader" },
     team: { es: "Argentina, con cliente en Inglaterra", en: "Argentina, with a client in England" },
     sector: { es: "Inteligencia artificial", en: "Artificial intelligence" },
     what: { es: "La primera versión del teclado predictivo que años después compró Microsoft.", en: "The first version of the predictive keyboard that Microsoft later acquired." },
@@ -341,8 +341,8 @@ export const WORK: Work[] = [
     ],
     // Figures from: https://phandroid.com/2010/07/21/swiftkey-beta-breaks-100000-downloads-in-first-week/ , https://www.gov.uk/government/news/keyboard-app-developer-swiftkey-bought-by-microsoft , https://techcrunch.com/2016/02/03/microsoft-confirms-swiftkey-acquisition-for-250m-in-cash
     learned: [
-      { es: "Que una startup con una buena idea y un equipo muy pequeño puede llegar a cientos de millones de personas. Y que salir temprano, con algo simple que funciona, vale más que esperar la versión perfecta.", en: "That a startup with a good idea and a very small team can reach hundreds of millions of people. And that going out early, with something simple that works, is worth more than waiting for the perfect version." },
-      { es: "Un teclado se usa todo el día: si tarda o se equivoca, se desinstala. También aprendí a integrar un modelo de lenguaje en un teléfono, más de una década antes de que fuera algo de todos los días.", en: "A keyboard is used all day long: if it is slow or wrong, it gets uninstalled. I also learned to integrate a language model into a phone, more than a decade before it became an everyday thing." },
+      { es: "Una startup con una buena idea y un equipo muy pequeño puede llegar a cientos de millones de personas. Verlo desde la primera versión cambió mi forma de medir lo que es posible.", en: "A startup with a good idea and a very small team can reach hundreds of millions of people. Seeing it from the first version changed the way I measure what is possible." },
+      { es: "También me enseñó el valor de apostar temprano por una tecnología: la inteligencia artificial en un teléfono parecía lejana en 2010, y hoy es parte de la vida diaria.", en: "It also taught me the value of betting early on a technology: artificial intelligence on a phone seemed far away in 2010, and today it is part of daily life." },
     ],
     tags: {
       "Language models": 4, JNI: 4, "Android SDK": 4,

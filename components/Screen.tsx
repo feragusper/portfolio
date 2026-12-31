@@ -30,7 +30,7 @@ const Line = ({ x, y, w, h = 9, tone = "g3" }: { x: number; y: number; w: number
 
 function Rewe(t: Say) {
   const left = [120, 270, 420];
-  const right: [number, string][] = [[120, "MCP"], [270, "Skills"], [420, "Blueprints"]];
+  const right: [number, string][] = [[120, t("Bibliotecas", "Libraries")], [270, t("Métricas", "Metrics")], [420, t("IA", "AI")]];
   return (
     <>
       {left.map((y) => <path key={y} className="wire" d={`M176 ${y} C260 ${y} 250 270 318 270`} />)}
@@ -44,8 +44,7 @@ function Rewe(t: Say) {
         </g>
       ))}
       <rect className="hot m-beat" x="318" y="208" width="124" height="124" rx="30" />
-      <text className="on-hot" x="380" y="266" textAnchor="middle" fontSize="17">{t("Catálogo", "AI")}</text>
-      <text className="on-hot" x="380" y="289" textAnchor="middle" fontSize="17">{t("de IA", "catalog")}</text>
+      <text className="on-hot" x="380" y="276" textAnchor="middle" fontSize="18">{t("Plataforma", "Platform")}</text>
       {right.map(([y, name]) => (
         <g key={y}>
           <rect className="g0" x="560" y={y - 34} width="148" height="68" rx="16" />

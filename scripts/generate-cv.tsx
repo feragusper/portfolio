@@ -30,6 +30,7 @@ const TITLES: Record<DocId, Record<Lang, string>> = {
   "letter-lead": { es: "Carta de presentación", en: "Cover letter" },
 };
 
+const JOBS = EXPERIENCE.filter((job) => job.bullets.length);
 const year = (date?: string) => date?.slice(3);
 const link = (address: string) => <a href={`https://${address.startsWith("linkedin") ? "www." : ""}${address}`}>{address}</a>;
 
@@ -55,7 +56,7 @@ function Ats({ lang }: { lang: Lang }) {
       <h2>{t.summary}</h2>
       <p>{PROFILE[lang]}</p>
       <h2>{t.experience}</h2>
-      {EXPERIENCE.map((job) => (
+      {JOBS.map((job) => (
         <div key={job.id} className="job">
           <h3>{job.role[lang]}</h3>
           <p>{`${job.company}, ${job.location[lang]} | ${job.from} - ${job.to ?? t.today}`}</p>
@@ -122,7 +123,7 @@ function Pretty({ lang }: { lang: Lang }) {
     <div className="sheet">
       <Top lang={lang} />
       <p className="pitch">{UI.intro[lang]}</p>
-      <div><h2 style={{ marginBottom: "2mm" }}>{t.experience}</h2>{EXPERIENCE.map((job) => <Gig key={job.id} job={job} lang={lang} />)}</div>
+      <div><h2 style={{ marginBottom: "2mm" }}>{t.experience}</h2>{JOBS.map((job) => <Gig key={job.id} job={job} lang={lang} />)}</div>
       <div className="pair">
         <h2>{t.skills}</h2><p>{TOP_SKILLS.join(", ")}</p>
         <h2>{t.education}</h2><p>{`${EDUCATION.degree[lang]}, UADE (${EDUCATION.from} - ${EDUCATION.to})`}</p>

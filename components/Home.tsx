@@ -86,9 +86,9 @@ export default function Home({ lang }: { lang: Lang }) {
               <details key={job.id} name="job" open={i === 0}>
                 <summary>
                   <span className="site__years">{year(job.from)} – {year(job.to) ?? UI.now[lang]}</span>
-                  <b>{job.company}</b><span>{job.role[lang]}</span><i aria-hidden />
+                  <b>{job.company}</b><span>{(job.path ?? job.role)[lang].replace(/ \(.*\)/, "")}</span><i aria-hidden />
                 </summary>
-                <div><ul>{job.bullets.map((b) => <li key={b.en}>{b[lang]}</li>)}</ul><p className="site__tags">{job.tags.join(", ")}</p></div>
+                <div className="site__story"><p>{job.story[lang]}</p><p className="site__tags">{job.place[lang]}</p></div>
               </details>
             ))}
           </div>

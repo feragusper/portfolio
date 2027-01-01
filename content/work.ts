@@ -357,7 +357,7 @@ export const WORK: Work[] = [
 export const STRENGTHS: { title: Text; body: Text }[] = [
   {
     title: { es: "Producto de principio a fin", en: "Product, end to end" },
-    body: { es: "Arquitectura, desarrollo, pruebas y publicación, desde la primera idea hasta que la gente lo usa.", en: "Architecture, development, testing and release, from the first idea until people use it." },
+    body: { es: "Product discovery, arquitectura, desarrollo, pruebas y publicación: desde entender el problema y validar la idea hasta que la gente usa el producto.", en: "Product discovery, architecture, development, testing and release: from understanding the problem and validating the idea until people use the product." },
   },
   {
     title: { es: "Liderazgo", en: "Leadership" },
